@@ -26,10 +26,10 @@
 /* screens.js 用 .hidden 切显隐；必须保留优先级 */
 .aiw-admin.hidden { display: none; }
 
-/* 中和旧像素皮：新 ui-* / admin.css 接管外观 */
+/* 中和旧像素皮的纯包装类（无 ui- 等价物）。
+   注意：不要 unset .pixel-input / .pixel-button —— 它们与 .ui-input / .ui-btn 同元素共存，
+   .aiw-admin .pixel-input 特异性(0,2,0) 会压过 .ui-input--dark(0,1,0)，导致控件"消失"。 */
 .aiw-admin .pixel-frame,
-.aiw-admin .pixel-input,
-.aiw-admin .pixel-button,
 .aiw-admin .pixel-sky { all: unset; }
 
 /* ---- 背景大图 + 金晕（低调，别抢表格） ---- */
