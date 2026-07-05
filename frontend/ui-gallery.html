@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>组件画廊 · Codex Arcanum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/ui/index.css">
+  <style>
+    /* 画廊页自身的展示骨架（不属于组件库） */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      color: var(--text-hi);
+      background:
+        radial-gradient(120% 80% at 50% -10%, rgba(255, 214, 138, 0.14), transparent 60%),
+        radial-gradient(90% 60% at 50% 110%, rgba(255, 200, 105, 0.08), transparent 60%),
+        linear-gradient(180deg, var(--hall-950), var(--hall-900) 40%, var(--hall-950));
+      min-height: 100vh;
+    }
+    /* 漂浮金尘 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 235, 180, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 70% 60%, rgba(255, 235, 180, 0.5), transparent),
+        radial-gradient(2px 2px at 40% 80%, rgba(255, 235, 180, 0.4), transparent),
+        radial-gradient(1px 1px at 85% 20%, rgba(255, 235, 180, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 55% 15%, rgba(255, 235, 180, 0.45), transparent);
+      background-size: 100% 100%;
+      animation: dust 12s ease-in-out infinite alternate;
+      opacity: 0.6;
+      z-index: 0;
+    }
+    @keyframes dust {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-16px); }
+    }
+    .gallery {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+    .gallery-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .gallery-head h1 {
+      font-family: var(--font-display);
+      font-size: 46px;
+      margin: 0;
+    }
+    .gallery-head .sub {
+      font-family: var(--font-script);
+      font-size: 22px;
+      color: var(--gold-200);
+      letter-spacing: 0.2em;
+    }
+    .gallery-head .kicker {
+      font-family: var(--font-display);
+      letter-spacing: 0.4em;
+      color: var(--text-low);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .sec {
+      margin: 56px 0 0;
+    }
+    .sec > h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      color: var(--gold-300);
+      border-bottom: var(--line-gold-faint);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-low);
+      width: 100%;
+    }
+    /* 地图示意（16 关 4×4 S 形） */
+    .map-demo {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px 12px;
+      padding: 32px 24px;
+      justify-items: center;
+    }
+    .vol-label {
+      grid-column: 1 / -1;
+      font-family: var(--font-display);
+      color: var(--gold-300);
+      letter-spacing: 0.2em;
+      font-size: 15px;
+      margin-top: 8px;
+      justify-self: start;
+    }
+  </style>
+</head>
+<body data-theme="dusk">
+  <div class="gallery">
+
+    <header class="gallery-head">
+      <p class="kicker">Academy of AI Wizards</p>
+      <h1 class="ui-text-gilded">AI 魔法师学院</h1>
+      <p class="sub">组件画廊 · Component Gallery</p>
+      <div class="toolbar">
+        <button class="ui-btn ui-btn--wood ui-btn--sm" onclick="document.body.dataset.theme='day'">日光大殿</button>
+        <button class="ui-btn ui-btn--wood ui-btn--sm" onclick="document.body.dataset.theme='dusk'">鎏金黄昏</button>
+        <button class="ui-btn ui-btn--wood ui-btn--sm" onclick="document.body.dataset.theme='night'">星夜档案馆</button>
+      </div>
+    </header>
+
+    <!-- 按钮 -->
+    <section class="sec">
+      <h2>按钮 · Buttons</h2>
+      <div class="row">
+        <button class="ui-btn ui-btn--gilded">鎏金 · 登录并进入</button>
+        <button class="ui-btn ui-btn--wood">暗木 · 次要操作</button>
+        <button class="ui-btn ui-btn--seal">蜡封 · 危险操作</button>
+      </div>
+      <div class="row">
+        <button class="ui-btn ui-btn--gilded is-loading">加载中</button>
+        <button class="ui-btn ui-btn--gilded" disabled>禁用</button>
+        <button class="ui-btn ui-btn--gilded ui-btn--sm">小</button>
+        <button class="ui-btn ui-btn--gilded ui-btn--lg">大 · 施法</button>
+      </div>
+    </section>
+
+    <!-- 面板与卡片 -->
+    <section class="sec">
+      <h2>面板与卡片 · Panels & Cards</h2>
+      <div class="grid">
+        <div class="ui-panel">
+          <h3 class="ui-panel__title">殿堂面板</h3>
+          <p class="ui-panel__body">深色殿堂底 + 双层鎏金镶边，用于登录、AI 面板等仪式感容器。</p>
+        </div>
+        <div class="ui-card--parchment">
+          <h3>羊皮纸卡片</h3>
+          <p>内容承载面。长篇正文放在羊皮纸上保证可读性——课程简报、地图说明、表格都用它。</p>
+        </div>
+        <div class="ui-card--parchment ui-card--rare">
+          <h3>稀有辉光</h3>
+          <p>奖励展示用，带烛光辉光边。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 蜡封徽记 -->
+    <section class="sec">
+      <h2>蜡封徽记 · Wax Seals</h2>
+      <div class="row">
+        <span class="ui-seal-item"><span class="ui-seal ui-seal--bronze">壹</span>青铜</span>
+        <span class="ui-seal-item"><span class="ui-seal ui-seal--silver">贰</span>白银</span>
+        <span class="ui-seal-item"><span class="ui-seal ui-seal--gold">叁</span>黄金</span>
+        <span class="ui-seal-item"><span class="ui-seal ui-seal--locked">?</span>未获得</span>
+        <button class="ui-btn ui-btn--wood ui-btn--sm" onclick="stampDemo(this)">▶ 播放压印动画</button>
+      </div>
+    </section>
+
+    <!-- 进度与 HUD -->
+    <section class="sec">
+      <h2>进度条与 HUD · Meters & HUD</h2>
+      <div class="row" style="flex-direction:column; align-items:stretch; max-width:520px;">
+        <span class="tag">学识（鎏金流光）</span>
+        <div class="ui-meter"><div class="ui-meter__fill" style="--meter-fill:68%"></div></div>
+        <span class="tag">灯火连击（暖焰）</span>
+        <div class="ui-meter ui-meter--candle"><div class="ui-meter__fill" style="--meter-fill:40%"></div></div>
+        <span class="tag">以太能量（AI）</span>
+        <div class="ui-meter ui-meter--aether"><div class="ui-meter__fill" style="--meter-fill:85%"></div></div>
+      </div>
+      <div class="row">
+        <div class="ui-hud">
+          <span class="ui-hud__stat">
+            <svg class="ui-hud__icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 5 6 8 6 12a6 6 0 1 1-12 0c0-4 3-7 6-12z"/></svg>
+            <span class="ui-hud__value">1280</span>
+          </span>
+          <span class="ui-hud__sep"></span>
+          <span class="ui-hud__stat">
+            <svg class="ui-hud__icon ui-hud__icon--candle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2 3 4 4.5 4 7a4 4 0 1 1-8 0c0-2.5 2-4 4-7z"/><rect x="11" y="12" width="2" height="8"/></svg>
+            <span class="ui-hud__value">7</span>
+          </span>
+        </div>
+        <span class="tag">HUD：墨滴+数字 / 烛火+数字，无 “XP” 文字标签</span>
+      </div>
+    </section>
+
+    <!-- 输入 -->
+    <section class="sec">
+      <h2>输入 · Inputs</h2>
+      <div class="grid">
+        <div>
+          <label class="ui-field-label">暗殿输入</label>
+          <input class="ui-input ui-input--dark" placeholder="student / teacher / admin">
+        </div>
+        <div>
+          <label class="ui-field-label">羊皮纸输入</label>
+          <input class="ui-input ui-input--paper" placeholder="在羊皮纸上书写…">
+        </div>
+        <div>
+          <label class="ui-field-label">错误态</label>
+          <input class="ui-input ui-input--dark is-error" value="邀请码无效">
+          <p class="ui-form-error">邀请码无效，请重新输入。</p>
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px;">
+        <span class="ui-chip">学生</span>
+        <span class="ui-chip ui-chip--gilded">指挥官 Lv.9</span>
+        <span class="ui-chip ui-chip--paper">学堂 · 三年二班</span>
+        <span class="ui-loader"></span>
+      </div>
+    </section>
+
+    <!-- 关卡节点 -->
+    <section class="sec">
+      <h2>关卡节点 · Quest Nodes</h2>
+      <div class="row" style="gap:36px; padding:12px 0 28px;">
+        <button class="ui-node ui-node--done"><span class="ui-node__disc"><span class="ui-node__num">1</span></span><span class="ui-node__label">需求表达</span></button>
+        <button class="ui-node ui-node--done"><span class="ui-node__disc"><span class="ui-node__num">2</span></span><span class="ui-node__label">任务分解</span></button>
+        <button class="ui-node ui-node--active"><span class="ui-node__disc"><span class="ui-node__num">3</span></span><span class="ui-node__label">模式识别</span></button>
+        <button class="ui-node ui-node--trial ui-node--locked"><span class="ui-node__disc"><span class="ui-node__num">4</span></span><span class="ui-node__label">试炼 · 卷一</span></button>
+        <button class="ui-node ui-node--locked"><span class="ui-node__disc"><span class="ui-node__num">5</span></span><span class="ui-node__label">符文入门</span></button>
+      </div>
+      <p class="tag">已完成 / 进行中（呼吸辉光）/ 试炼门（更大·拱形）/ 锁定</p>
+    </section>
+
+    <!-- 16 关地图结构示意 -->
+    <section class="sec">
+      <h2>16 关结构 · 四卷 × 四阶</h2>
+      <div class="ui-panel">
+        <div class="map-demo" id="mapDemo"></div>
+      </div>
+      <p class="tag" style="margin-top:12px;">每卷前 3 关循序渐进 + 第 4 关试炼（拱门大节点）。真实地图会铺在 great-map.jpg 羊皮纸底图上，节点沿 S 形路径分布。</p>
+    </section>
+
+    <!-- 图片占位槽 -->
+    <section class="sec">
+      <h2>图片占位槽 · Asset Slots（待出图替换）</h2>
+      <div class="grid">
+        <div class="ui-img-slot" data-img-slot="backgrounds/auth-hall.jpg" data-img-size="2560×1440 · 登录页背景"></div>
+        <div class="ui-img-slot" data-img-slot="backgrounds/great-map.jpg" data-img-size="2560×1600 · 大地图"></div>
+        <div class="ui-img-slot" data-img-slot="characters/oracle-idle.png" data-img-size="1024² · 智灵 AI 导师"></div>
+        <div class="ui-img-slot" data-img-slot="icons/node-trial-gate.png" data-img-size="640² · 试炼之门"></div>
+        <div class="ui-img-slot" data-img-slot="characters/apprentice.png" data-img-size="1024×1536 · 学徒魔法师"></div>
+        <div class="ui-img-slot" data-img-slot="icons/dome-orb.png" data-img-size="800² · 玻璃穹罩法器"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // 16 关地图结构示意
+    const vols = [
+      { name: "卷一 · 思维基石", base: 0 },
+      { name: "卷二 · 符文入门", base: 4 },
+      { name: "卷三 · 机关运转", base: 8 },
+      { name: "卷四 · AI 协作", base: 12 }
+    ];
+    const map = document.getElementById("mapDemo");
+    vols.forEach((v, vi) => {
+      const label = document.createElement("div");
+      label.className = "vol-label";
+      label.textContent = v.name;
+      map.appendChild(label);
+      for (let i = 1; i <= 4; i++) {
+        const n = v.base + i;
+        const isTrial = i === 4;
+        const state = n === 1 ? "ui-node--done" : n <= 2 ? "ui-node--done" : n === 3 ? "ui-node--active" : "ui-node--locked";
+        const btn = document.createElement("button");
+        btn.className = "ui-node " + (isTrial ? "ui-node--trial " : "") + (vi === 0 ? state : "ui-node--locked");
+        btn.innerHTML = `<span class="ui-node__disc"><span class="ui-node__num">${n}</span></span><span class="ui-node__label">${isTrial ? "试炼" : "第 " + n + " 关"}</span>`;
+        map.appendChild(btn);
+      }
+    });
+
+    // 压印动画演示
+    function stampDemo(btn) {
+      document.querySelectorAll(".ui-seal").forEach((s) => {
+        s.classList.remove("is-stamping");
+        void s.offsetWidth;
+        s.classList.add("is-stamping");
+      });
+    }
+  </script>
+</body>
+</html>
