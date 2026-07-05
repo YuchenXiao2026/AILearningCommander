@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Coding Platform Account and Class Workflow</title>
+    <style>
+      :root {
+        --bg: #f7fafc;
+        --panel: #ffffff;
+        --ink: #122033;
+        --muted: #657386;
+        --line: #aebdcd;
+        --admin: #7c3aed;
+        --admin-soft: #f3edff;
+        --teacher: #d97706;
+        --teacher-soft: #fff4df;
+        --student: #1f9d65;
+        --student-soft: #eaf8f1;
+        --frontend: #4866e8;
+        --frontend-soft: #edf1ff;
+        --backend: #0f766e;
+        --backend-soft: #e6f7f5;
+        --database: #475569;
+        --database-soft: #f1f5f9;
+        --shared: #0ea5e9;
+        --shared-soft: #e8f7ff;
+        --future: #b45309;
+        --future-soft: #fff7ed;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 28px;
+        background:
+          radial-gradient(circle at 1px 1px, #d8e1ec 1px, transparent 0),
+          var(--bg);
+        background-size: 22px 22px;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .page {
+        max-width: 1640px;
+        margin: 0 auto;
+      }
+
+      .hero,
+      .toolbar,
+      .note-card {
+        border: 1px solid #d7e0ea;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 18px 50px rgba(18, 32, 51, 0.08);
+      }
+
+      .hero {
+        margin-bottom: 16px;
+        padding: 24px;
+        border-radius: 24px;
+      }
+
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: 34px;
+        letter-spacing: -0.03em;
+      }
+
+      .hero p {
+        max-width: 1040px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        margin-top: 18px;
+      }
+
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        display: inline-block;
+      }
+
+      .admin-color {
+        background: var(--admin);
+      }
+
+      .teacher-color {
+        background: var(--teacher);
+      }
+
+      .student-color {
+        background: var(--student);
+      }
+
+      .frontend-color {
+        background: var(--frontend);
+      }
+
+      .backend-color {
+        background: var(--backend);
+      }
+
+      .database-color {
+        background: var(--database);
+      }
+
+      .shared-color {
+        background: var(--shared);
+      }
+
+      .toolbar {
+        position: sticky;
+        top: 12px;
+        z-index: 20;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 12px 14px;
+        border-radius: 18px;
+      }
+
+      .toolbar-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .toolbar button {
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 800;
+        padding: 9px 12px;
+      }
+
+      .toolbar button:hover {
+        border-color: var(--frontend);
+        color: var(--frontend);
+      }
+
+      .zoom-readout {
+        min-width: 72px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .toolbar-note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .canvas-wrap {
+        height: 760px;
+        overflow: auto;
+        border: 1px solid #d7e0ea;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      }
+
+      .canvas-spacer {
+        position: relative;
+        width: 2600px;
+        height: 1320px;
+      }
+
+      .canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2600px;
+        height: 1320px;
+        transform-origin: top left;
+        border-radius: 28px;
+        background:
+          radial-gradient(circle at 1px 1px, #dbe4ef 1px, transparent 0),
+          rgba(255, 255, 255, 0.96);
+        background-size: 24px 24px;
+      }
+
+      .cluster {
+        position: absolute;
+        border: 1px dashed rgba(148, 163, 184, 0.75);
+        border-radius: 26px;
+        background: rgba(248, 250, 252, 0.48);
+      }
+
+      .component-title {
+        position: absolute;
+        color: #718096;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .node {
+        position: absolute;
+        z-index: 2;
+        width: 260px;
+        padding: 16px 16px 15px;
+        border: 1px solid #d7e0ea;
+        border-radius: 18px;
+        background: var(--panel);
+        box-shadow: 0 12px 30px rgba(18, 32, 51, 0.08);
+        cursor: grab;
+        user-select: none;
+      }
+
+      .node.dragging {
+        cursor: grabbing;
+        opacity: 0.92;
+        z-index: 5;
+      }
+
+      .node h2,
+      .node h3 {
+        margin: 0 0 7px;
+        font-size: 18px;
+      }
+
+      .node p,
+      .node li {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.48;
+      }
+
+      .node p {
+        margin: 0;
+      }
+
+      .node ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .node small {
+        display: inline-block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .actor {
+        width: 190px;
+        min-height: 98px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        text-align: center;
+      }
+
+      .actor h2 {
+        margin: 0;
+        font-size: 25px;
+      }
+
+      .hub {
+        width: 310px;
+        padding: 20px;
+        border-width: 2px;
+        box-shadow: 0 18px 42px rgba(18, 32, 51, 0.13);
+      }
+
+      .admin-node {
+        background: var(--admin-soft);
+        border-color: #d8c5ff;
+      }
+
+      .teacher-node {
+        background: var(--teacher-soft);
+        border-color: #ffd89d;
+      }
+
+      .student-node {
+        background: var(--student-soft);
+        border-color: #afe2c6;
+      }
+
+      .frontend-node {
+        background: var(--frontend-soft);
+        border-color: #bdc8ff;
+      }
+
+      .backend-node {
+        background: var(--backend-soft);
+        border-color: #aadbd5;
+      }
+
+      .database-node {
+        background: var(--database-soft);
+        border-color: #cbd5e1;
+      }
+
+      .shared-node {
+        background: var(--shared-soft);
+        border-color: #9bdcff;
+      }
+
+      .future-node {
+        background: var(--future-soft);
+        border-color: #fed7aa;
+      }
+
+      .admin-actor {
+        background: var(--admin);
+      }
+
+      .teacher-actor {
+        background: var(--teacher);
+      }
+
+      .student-actor {
+        background: var(--student);
+      }
+
+      .connector-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .connector {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 2.3;
+        cursor: pointer;
+        pointer-events: stroke;
+      }
+
+      .connector.selected {
+        stroke-width: 4.4;
+        filter: drop-shadow(0 0 5px rgba(72, 102, 232, 0.42));
+      }
+
+      .connector.strong {
+        stroke-width: 3.2;
+      }
+
+      .connector.admin {
+        stroke: rgba(124, 58, 237, 0.72);
+      }
+
+      .connector.teacher {
+        stroke: rgba(217, 119, 6, 0.72);
+      }
+
+      .connector.student {
+        stroke: rgba(31, 157, 101, 0.72);
+      }
+
+      .connector.frontend {
+        stroke: rgba(72, 102, 232, 0.72);
+      }
+
+      .connector.backend {
+        stroke: rgba(15, 118, 110, 0.72);
+      }
+
+      .connector.database {
+        stroke: rgba(71, 85, 105, 0.72);
+      }
+
+      .connector.future {
+        stroke: rgba(180, 83, 9, 0.65);
+        stroke-dasharray: 8 7;
+      }
+
+      .line-label {
+        fill: #607086;
+        font-size: 13px;
+        font-weight: 800;
+        paint-order: stroke;
+        stroke: #fff;
+        stroke-width: 6px;
+        stroke-linejoin: round;
+        pointer-events: none;
+      }
+
+      .anchor-panel {
+        display: none;
+        gap: 8px;
+        align-items: center;
+        padding: 10px;
+        border: 1px solid #d7e0ea;
+        border-radius: 14px;
+        background: #f8fafc;
+      }
+
+      .anchor-panel.visible {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .anchor-panel strong {
+        color: var(--ink);
+        font-size: 13px;
+      }
+
+      .anchor-panel label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .anchor-panel select {
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 13px;
+        padding: 8px 9px;
+      }
+
+      .note-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .note-card {
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .note-card h2 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+
+      .note-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 900px) {
+        body {
+          padding: 16px;
+        }
+
+        .hero h1 {
+          font-size: 27px;
+        }
+
+        .canvas-wrap {
+          height: 680px;
+        }
+
+        .note-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <h1>Account and Class Workflow</h1>
+        <p>
+          Current implemented logic for the prototype: admins create invitation
+          codes, users register and log in with server-side sessions, teachers
+          create classes, students enroll with class codes, and admins control
+          accounts and classes. Lesson, AI, and log systems will be added later.
+        </p>
+        <div class="legend" aria-label="Diagram legend">
+          <span><i class="dot admin-color"></i> Admin</span>
+          <span><i class="dot teacher-color"></i> Teacher</span>
+          <span><i class="dot student-color"></i> Student</span>
+          <span><i class="dot frontend-color"></i> Frontend</span>
+          <span><i class="dot backend-color"></i> Backend API</span>
+          <span><i class="dot database-color"></i> Database</span>
+          <span><i class="dot shared-color"></i> Shared interaction node</span>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Diagram controls">
+        <div class="toolbar-group">
+          <button type="button" data-zoom-action="out">Zoom Out</button>
+          <button type="button" data-zoom-action="in">Zoom In</button>
+          <button type="button" data-zoom-action="fit">Fit</button>
+          <button type="button" data-zoom-action="reset">100%</button>
+          <span class="zoom-readout" id="zoomReadout">54%</span>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" id="resetLayoutButton">Reset Layout</button>
+          <button type="button" id="exportHtmlButton">Export HTML</button>
+        </div>
+        <div class="anchor-panel visible" id="anchorPanel" aria-label="Selected connector anchors">
+          <strong id="selectedConnectionLabel">teacher role</strong>
+          <label for="fromSideSelect">From</label>
+          <select id="fromSideSelect">
+            <option value="">Auto</option>
+            <option value="top">Top</option>
+            <option value="right">Right</option>
+            <option value="bottom">Bottom</option>
+            <option value="left">Left</option>
+          </select>
+          <label for="toSideSelect">To</label>
+          <select id="toSideSelect">
+            <option value="">Auto</option>
+            <option value="top">Top</option>
+            <option value="right">Right</option>
+            <option value="bottom">Bottom</option>
+            <option value="left">Left</option>
+          </select>
+          <button type="button" id="clearAnchorButton">Clear Line</button>
+        </div>
+        <div class="toolbar-note">
+          Drag cards to refine the diagram. Click a line to choose its edge anchors. Export HTML saves the current positions into a new file.
+        </div>
+      </section>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="canvas-spacer" id="canvasSpacer" style="width: 1414.24px; height: 718px;">
+          <section class="canvas" id="workflowCanvas" aria-label="Account and class workflow canvas" style="transform: scale(0.543939);">
+            <div class="cluster" style="left: 55px; top: 88px; width: 275px; height: 830px;"></div>
+            <div class="cluster" style="left: 420px; top: 70px; width: 700px; height: 1160px;"></div>
+            <div class="cluster" style="left: 1240px; top: 70px; width: 425px; height: 1160px;"></div>
+            <div class="cluster" style="left: 1530px; top: 88px; width: 390px; height: 1160px;"></div>
+            <div class="cluster" style="left: 2110px; top: 88px; width: 360px; height: 360px;"></div>
+
+            <div class="component-title" style="left: 120px; top: 48px;">Actors</div>
+            <div class="component-title" style="left: 715px; top: 38px;">Frontend</div>
+            <div class="component-title" style="left: 1332px; top: 38px;">Backend + Shared Logic</div>
+            <div class="component-title" style="left: 1635px; top: 48px;">SQLite Database</div>
+            <div class="component-title" style="left: 2192px; top: 48px;">Later Version</div>
+
+            <svg class="connector-layer" viewBox="0 0 2600 1320" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#8fa0b4"></path>
+                </marker>
+                <marker id="admin-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b5cf6"></path>
+                </marker>
+                <marker id="teacher-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc8b2d"></path>
+                </marker>
+                <marker id="student-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#58b47d"></path>
+                </marker>
+                <marker id="frontend-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#6177ec"></path>
+                </marker>
+                <marker id="backend-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#398d86"></path>
+                </marker>
+                <marker id="database-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"></path>
+                </marker>
+              </defs>
+              <g id="connectorGroup"><path class="connector admin strong" data-connection-id="admin-create-invitation" marker-end="url(#admin-arrow)" d="M 280 161 C 361 161, 379 158, 460 158"></path><text class="line-label" x="340" y="149.5">admin creates</text><path class="connector admin" data-connection-id="create-invitation-api" marker-end="url(#admin-arrow)" d="M 720 158 C 899.2035000000001 158, 939.0264999999999 134.8887, 1118.23 134.8887"></path><text class="line-label" x="889.115" y="136.44435">create invitation code</text><path class="connector database" data-connection-id="invitation-api-table" marker-end="url(#database-arrow)" d="M 1378.23 134.8887 C 1656.1725000000001 134.8887, 1717.9375 109.1699, 1995.88 109.1699"></path><text class="line-label" x="1657.055" y="112.0293">store code</text><path class="connector teacher" data-connection-id="teacher-register" marker-end="url(#teacher-arrow)" d="M 280 475 C 366.99985000000004 475, 386.33315000000005 356.778, 473.333 356.778"></path><text class="line-label" x="346.66650000000004" y="405.889">teacher registers</text><path class="connector student" data-connection-id="student-register" marker-end="url(#student-arrow)" d="M 280 780 C 366.99985000000004 780, 386.33315000000005 356.778, 473.333 356.778"></path><text class="line-label" x="346.66650000000004" y="558.389">student registers</text><path class="connector frontend" data-connection-id="register-api" marker-end="url(#frontend-arrow)" d="M 733.3330000000001 356.778 C 907.33315 356.778, 945.99985 301.055, 1120 301.055"></path><text class="line-label" x="896.6665" y="318.91650000000004">POST /api/users</text><path class="connector database" data-connection-id="register-api-users" marker-end="url(#database-arrow)" d="M 1430 301.055 C 1686.23 301.055, 1743.17 275.97900000000004, 1999.4 275.97900000000004"></path><text class="line-label" x="1684.7" y="278.51700000000005">write users</text><path class="connector teacher selected" data-connection-id="register-teacher-route" marker-end="url(#teacher-arrow)" d="M 716.444 844 C 861.2432 844, 893.4208 708.555, 1038.22 708.555"></path><text class="line-label" x="847.332" y="766.2774999999999">teacher role</text><path class="connector student" data-connection-id="register-student-route" marker-end="url(#student-arrow)" d="M 716.444 844 C 828.4445 844, 853.3335 868.89, 965.334 868.89"></path><text class="line-label" x="810.8889999999999" y="846.4449999999999">student role</text><path class="connector admin" data-connection-id="register-admin-route" marker-end="url(#admin-arrow)" d="M 716.444 844 C 799.24445 844, 817.64455 1045.223, 900.445 1045.223"></path><text class="line-label" x="778.4445000000001" y="934.6115">admin role</text><path class="connector admin" data-connection-id="admin-login" marker-end="url(#admin-arrow)" d="M 280 161 C 359.3998 161, 377.0442 844, 456.444 844"></path><text class="line-label" x="338.222" y="492.5">login</text><path class="connector teacher" data-connection-id="teacher-login" marker-end="url(#teacher-arrow)" d="M 280 475 C 359.3998 475, 377.0442 844, 456.444 844"></path><text class="line-label" x="338.222" y="649.5">login</text><path class="connector student" data-connection-id="student-login" marker-end="url(#student-arrow)" d="M 280 780 C 359.3998 780, 377.0442 844, 456.444 844"></path><text class="line-label" x="338.222" y="802">login</text><path class="connector frontend strong" data-connection-id="login-session" marker-end="url(#frontend-arrow)" d="M 716.444 844 C 864.4427 844, 897.3312999999999 487.945, 1045.33 487.945"></path><text class="line-label" x="850.887" y="655.9725">POST /api/login</text><path class="connector database" data-connection-id="session-table" marker-end="url(#database-arrow)" d="M 1355.33 487.945 C 1650.359 487.945, 1715.921 447.237, 2010.95 447.237"></path><text class="line-label" x="1653.1399999999999" y="457.591">server-side session</text><path class="connector teacher strong" data-connection-id="teacher-class" marker-end="url(#teacher-arrow)" d="M 1298.22 708.555 C 1368.8205 708.555, 1384.5095 792.611, 1455.11 792.611"></path><text class="line-label" x="1346.665" y="740.583">teacher creates class</text><path class="connector backend" data-connection-id="class-classes-table" marker-end="url(#backend-arrow)" d="M 1765.11 792.611 C 1882.011 792.611, 1907.989 622.281, 2024.89 622.281"></path><text class="line-label" x="1865" y="697.4459999999999">generate 6-char code</text><path class="connector student strong" data-connection-id="student-class" marker-end="url(#student-arrow)" d="M 1225.3339999999998 868.89 C 1328.7332 868.89, 1351.7107999999998 792.611, 1455.11 792.611"></path><text class="line-label" x="1310.2219999999998" y="820.7505">student enrolls</text><path class="connector backend" data-connection-id="class-members-table" marker-end="url(#backend-arrow)" d="M 1765.11 792.611 C 1868.9835 792.611, 1892.0665 831.337, 1995.94 831.337"></path><text class="line-label" x="1850.525" y="801.9739999999999">write membership</text><path class="connector admin strong" data-connection-id="admin-control" marker-end="url(#admin-arrow)" d="M 1160.4450000000002 1045.223 C 1290.2452500000002 1045.223, 1319.08975 1071.278, 1448.89 1071.278"></path><text class="line-label" x="1274.6675" y="1048.2505">admin controls</text><path class="connector backend" data-connection-id="admin-write" marker-end="url(#backend-arrow)" d="M 1758.89 1071.278 C 1880.885 1071.278, 1907.9950000000001 1043.4679999999998, 2029.99 1043.4679999999998"></path><text class="line-label" x="1864.44" y="1047.373">update users/classes</text><path class="connector future" data-connection-id="admin-future" marker-end="url(#arrow)" d="M 1758.89 1071.278 C 1944.2135 1071.278, 1985.3964999999998 1248, 2170.72 1248"></path><text class="line-label" x="1934.8049999999998" y="1149.6390000000001">later versions</text></g>
+            </svg>
+
+            <article class="node actor admin-actor" data-node-id="admin" data-default-left="90" data-default-top="112" style="left: 90px; top: 112px;">
+              <h2>Admin</h2>
+            </article>
+
+            <article class="node actor teacher-actor" data-node-id="teacher" data-default-left="90" data-default-top="426" style="left: 90px; top: 426px;">
+              <h2>Teacher</h2>
+            </article>
+
+            <article class="node actor student-actor" data-node-id="student" data-default-left="90" data-default-top="731" style="left: 90px; top: 731px;">
+              <h2>Student</h2>
+            </article>
+
+            <article class="node frontend-node" data-node-id="create-invitation" data-default-left="460" data-default-top="96" style="left: 460px; top: 96px;">
+              <small>Admin setup</small>
+              <h3>Create Invitation Code</h3>
+              <p>Admin creates account invitation codes for teachers and students.</p>
+            </article>
+
+            <article class="node frontend-node" data-node-id="registration-page" data-default-left="473.333" data-default-top="284.778" style="left: 473.333px; top: 284.778px;">
+              <small>Teacher + Student</small>
+              <h3>Registration Page</h3>
+              <p>Teachers and students register with an invitation code and personal information.</p>
+            </article>
+
+            <article class="node frontend-node" data-node-id="login-page" data-default-left="456.444" data-default-top="782" style="left: 456.444px; top: 782px;">
+              <small>All roles</small>
+              <h3>Login Page</h3>
+              <p>Admin, teachers, and students log in with username and password.</p>
+            </article>
+
+            <article class="node frontend-node" data-node-id="class-management" data-default-left="1038.22" data-default-top="646.555" style="left: 1038.22px; top: 646.555px;">
+              <small>Teacher</small>
+              <h3>Class Management Page</h3>
+              <p>Teacher can create and manage multiple classes.</p>
+            </article>
+
+            <article class="node frontend-node" data-node-id="student-class-page" data-default-left="965.334" data-default-top="806.89" style="left: 965.334px; top: 806.89px;">
+              <small>Student</small>
+              <h3>Student Class Page</h3>
+              <p>Student can enroll in multiple classes with class codes.</p>
+            </article>
+
+            <article class="node frontend-node" data-node-id="admin-control-page" data-default-left="900.445" data-default-top="983.223" style="left: 900.445px; top: 983.223px;">
+              <small>Admin</small>
+              <h3>Admin Control Page</h3>
+              <p>Admin can control accounts, invitation codes, and classes.</p>
+            </article>
+
+            <article class="node backend-node" data-node-id="invitation-api" data-default-left="1118.23" data-default-top="72.8887" style="left: 1118.23px; top: 72.8887px;">
+              <small>Invitation API</small>
+              <h3>Invitation Code Logic</h3>
+              <p>Account invitation codes are separate from class codes.</p>
+            </article>
+
+            <article class="node backend-node hub" data-node-id="session-api" data-default-left="1045.33" data-default-top="410.445" style="left: 1045.33px; top: 410.445px;">
+              <small>Authentication</small>
+              <h2>Server-Side Session</h2>
+              <p>Successful login creates a server-side session and HTTP-only cookie for admin, teacher, and student accounts.</p>
+            </article>
+
+            <article class="node backend-node hub" data-node-id="register-api" data-default-left="1120" data-default-top="223.555" style="left: 1120px; top: 223.555px;">
+              <small>Account API</small>
+              <h2>Register + Activate</h2>
+              <p>Invitation codes activate accounts. Invalid or missing valid codes leave accounts pending for admin approval.</p>
+            </article>
+
+            <article class="node shared-node hub" data-node-id="class-hub" data-default-left="1455.11" data-default-top="705.111" style="left: 1455.11px; top: 705.111px;">
+              <small>Shared interaction</small>
+              <h2>Class</h2>
+              <ul>
+                <li>Teacher creates class.</li>
+                <li>System generates one 6-character code.</li>
+                <li>Student enrolls with class code.</li>
+                <li>Admin can manage class and members.</li>
+              </ul>
+            </article>
+
+            <article class="node admin-node hub" data-node-id="admin-api" data-default-left="1448.89" data-default-top="983.778" style="left: 1448.89px; top: 983.778px;">
+              <small>Admin API</small>
+              <h2>Account + Class Control</h2>
+              <p>Admin can create, view, update, activate/deactivate accounts, manage classes, assign teachers/students, and move students.</p>
+            </article>
+
+            <article class="node database-node" data-node-id="invitation-table" data-default-left="1995.88" data-default-top="37.1699" style="left: 1995.88px; top: 37.1699px;">
+              <small>Invitation table</small>
+              <h3>invitation_codes</h3>
+              <p>Stores account invitation codes, school, province, inviter, and created time.</p>
+            </article>
+
+            <article class="node database-node" data-node-id="sessions-table" data-default-left="2010.95" data-default-top="375.237" style="left: 2010.95px; top: 375.237px;">
+              <small>Login table</small>
+              <h3>sessions</h3>
+              <p>Stores server-side session ids and expiration. Browser keeps only the secure cookie.</p>
+            </article>
+
+            <article class="node database-node" data-node-id="users-table" data-default-left="1999.4" data-default-top="203.979" style="left: 1999.4px; top: 203.979px;">
+              <small>Account table</small>
+              <h3>users</h3>
+              <p>Stores username, password hash, personal information, role, active state, and expiry.</p>
+            </article>
+
+            <article class="node database-node" data-node-id="classes-table" data-default-left="2024.89" data-default-top="550.281" style="left: 2024.89px; top: 550.281px;">
+              <small>Class table</small>
+              <h3>classes</h3>
+              <p>Stores class name, teacher owner, active/archive/delete state, and unique 6-character class code.</p>
+            </article>
+
+            <article class="node database-node" data-node-id="class-members-table" data-default-left="1995.94" data-default-top="749.837" style="left: 1995.94px; top: 749.837px;">
+              <small>Membership table</small>
+              <h3>class_members</h3>
+              <p>Stores many-to-many class membership. Teachers can have multiple classes; students can enroll in multiple classes.</p>
+            </article>
+
+            <article class="node database-node" data-node-id="admin-write-tables" data-default-left="2029.99" data-default-top="971.468" style="left: 2029.99px; top: 971.468px;">
+              <small>Admin writes</small>
+              <h3>users + classes</h3>
+              <p>Admin operations update account status, class state, teacher assignment, and student membership.</p>
+            </article>
+
+            <article class="node future-node" data-node-id="future-systems" data-default-left="2170.72" data-default-top="1176" style="left: 2170.72px; top: 1176px; width: 330px;">
+              <small>Later version</small>
+              <h3>Lessons, AI Help, Logs</h3>
+              <p>Lesson content, AI assistant calls, code run logs, error logs, submissions, and exports will be added gradually.</p>
+            </article>
+          </section>
+        </div>
+      </div>
+
+      <section class="note-grid" aria-label="Workflow notes">
+        <article class="note-card">
+          <h2>Current Scope</h2>
+          <p>
+            This diagram now focuses only on the account and class prototype:
+            invitation codes, registration, login sessions, class creation,
+            enrollment, and admin control.
+          </p>
+        </article>
+        <article class="note-card">
+          <h2>Main Interaction</h2>
+          <p>
+            The Class node is the key meeting point. Teachers create classes,
+            students join them, admins manage them, and the database stores the
+            relationship through classes and class_members.
+          </p>
+        </article>
+        <article class="note-card">
+          <h2>Layout Editing</h2>
+          <p>
+            Drag cards to revise the diagram. Use Export HTML to download a new
+            copy with the current positions embedded in the source.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const canvasWidth = 2600;
+      const canvasHeight = 1320;
+      const minZoom = 0.45;
+      const maxZoom = 1.45;
+      const zoomStep = 0.1;
+
+      const connections = [
+        {
+                "id": "admin-create-invitation",
+                "from": "admin",
+                "to": "create-invitation",
+                "kind": "admin strong",
+                "label": "admin creates",
+                "marker": "admin-arrow"
+        },
+        {
+                "id": "create-invitation-api",
+                "from": "create-invitation",
+                "to": "invitation-api",
+                "kind": "admin",
+                "label": "create invitation code",
+                "marker": "admin-arrow"
+        },
+        {
+                "id": "invitation-api-table",
+                "from": "invitation-api",
+                "to": "invitation-table",
+                "kind": "database",
+                "label": "store code",
+                "marker": "database-arrow"
+        },
+        {
+                "id": "teacher-register",
+                "from": "teacher",
+                "to": "registration-page",
+                "kind": "teacher",
+                "label": "teacher registers",
+                "marker": "teacher-arrow"
+        },
+        {
+                "id": "student-register",
+                "from": "student",
+                "to": "registration-page",
+                "kind": "student",
+                "label": "student registers",
+                "marker": "student-arrow",
+                "fromSide": "right",
+                "toSide": "left"
+        },
+        {
+                "id": "register-api",
+                "from": "registration-page",
+                "to": "register-api",
+                "kind": "frontend",
+                "label": "POST /api/users",
+                "marker": "frontend-arrow"
+        },
+        {
+                "id": "register-api-users",
+                "from": "register-api",
+                "to": "users-table",
+                "kind": "database",
+                "label": "write users",
+                "marker": "database-arrow"
+        },
+        {
+                "id": "register-teacher-route",
+                "from": "login-page",
+                "to": "class-management",
+                "kind": "teacher",
+                "label": "teacher role",
+                "marker": "teacher-arrow",
+                "toSide": "left",
+                "fromSide": "right"
+        },
+        {
+                "id": "register-student-route",
+                "from": "login-page",
+                "to": "student-class-page",
+                "kind": "student",
+                "label": "student role",
+                "marker": "student-arrow"
+        },
+        {
+                "id": "register-admin-route",
+                "from": "login-page",
+                "to": "admin-control-page",
+                "kind": "admin",
+                "label": "admin role",
+                "marker": "admin-arrow"
+        },
+        {
+                "id": "admin-login",
+                "from": "admin",
+                "to": "login-page",
+                "kind": "admin",
+                "label": "login",
+                "marker": "admin-arrow",
+                "fromSide": "right",
+                "toSide": "left"
+        },
+        {
+                "id": "teacher-login",
+                "from": "teacher",
+                "to": "login-page",
+                "kind": "teacher",
+                "label": "login",
+                "marker": "teacher-arrow"
+        },
+        {
+                "id": "student-login",
+                "from": "student",
+                "to": "login-page",
+                "kind": "student",
+                "label": "login",
+                "marker": "student-arrow"
+        },
+        {
+                "id": "login-session",
+                "from": "login-page",
+                "to": "session-api",
+                "kind": "frontend strong",
+                "label": "POST /api/login",
+                "marker": "frontend-arrow"
+        },
+        {
+                "id": "session-table",
+                "from": "session-api",
+                "to": "sessions-table",
+                "kind": "database",
+                "label": "server-side session",
+                "marker": "database-arrow"
+        },
+        {
+                "id": "teacher-class",
+                "from": "class-management",
+                "to": "class-hub",
+                "kind": "teacher strong",
+                "label": "teacher creates class",
+                "marker": "teacher-arrow"
+        },
+        {
+                "id": "class-classes-table",
+                "from": "class-hub",
+                "to": "classes-table",
+                "kind": "backend",
+                "label": "generate 6-char code",
+                "marker": "backend-arrow"
+        },
+        {
+                "id": "student-class",
+                "from": "student-class-page",
+                "to": "class-hub",
+                "kind": "student strong",
+                "label": "student enrolls",
+                "marker": "student-arrow"
+        },
+        {
+                "id": "class-members-table",
+                "from": "class-hub",
+                "to": "class-members-table",
+                "kind": "backend",
+                "label": "write membership",
+                "marker": "backend-arrow"
+        },
+        {
+                "id": "admin-control",
+                "from": "admin-control-page",
+                "to": "admin-api",
+                "kind": "admin strong",
+                "label": "admin controls",
+                "marker": "admin-arrow"
+        },
+        {
+                "id": "admin-write",
+                "from": "admin-api",
+                "to": "admin-write-tables",
+                "kind": "backend",
+                "label": "update users/classes",
+                "marker": "backend-arrow"
+        },
+        {
+                "id": "admin-future",
+                "from": "admin-api",
+                "to": "future-systems",
+                "kind": "future",
+                "label": "later versions",
+                "marker": "arrow"
+        }
+];
+
+      const canvas = document.getElementById("workflowCanvas");
+      const spacer = document.getElementById("canvasSpacer");
+      const wrap = document.getElementById("canvasWrap");
+      const readout = document.getElementById("zoomReadout");
+      const connectorGroup = document.getElementById("connectorGroup");
+      const nodes = Array.from(document.querySelectorAll("[data-node-id]"));
+      const anchorPanel = document.getElementById("anchorPanel");
+      const selectedConnectionLabel = document.getElementById("selectedConnectionLabel");
+      const fromSideSelect = document.getElementById("fromSideSelect");
+      const toSideSelect = document.getElementById("toSideSelect");
+
+      let zoom = 0.75;
+      let activeDrag = null;
+      let selectedConnectionId = null;
+
+      function getNumberStyle(element, propertyName) {
+        return parseFloat(element.style[propertyName]) || 0;
+      }
+
+      function getNode(nodeId) {
+        return document.querySelector(`[data-node-id="${nodeId}"]`);
+      }
+
+      function getPort(element, side) {
+        const left = getNumberStyle(element, "left");
+        const top = getNumberStyle(element, "top");
+        const width = element.offsetWidth;
+        const height = element.offsetHeight;
+
+        if (side === "left") {
+          return { x: left, y: top + height / 2 };
+        }
+
+        if (side === "right") {
+          return { x: left + width, y: top + height / 2 };
+        }
+
+        if (side === "top") {
+          return { x: left + width / 2, y: top };
+        }
+
+        if (side === "bottom") {
+          return { x: left + width / 2, y: top + height };
+        }
+
+        return { x: left + width / 2, y: top + height / 2 };
+      }
+
+      function chooseSides(fromElement, toElement) {
+        const fromLeft = getNumberStyle(fromElement, "left");
+        const toLeft = getNumberStyle(toElement, "left");
+        const fromTop = getNumberStyle(fromElement, "top");
+        const toTop = getNumberStyle(toElement, "top");
+
+        if (Math.abs(fromLeft - toLeft) > Math.abs(fromTop - toTop)) {
+          return fromLeft < toLeft
+            ? { fromSide: "right", toSide: "left" }
+            : { fromSide: "left", toSide: "right" };
+        }
+
+        return fromTop < toTop
+          ? { fromSide: "bottom", toSide: "top" }
+          : { fromSide: "top", toSide: "bottom" };
+      }
+
+      function getConnection(connectionId) {
+        return connections.find((connection) => connection.id === connectionId);
+      }
+
+      function getResolvedSides(connection, fromElement, toElement) {
+        const automaticSides = chooseSides(fromElement, toElement);
+
+        return {
+          fromSide: connection.fromSide || automaticSides.fromSide,
+          toSide: connection.toSide || automaticSides.toSide
+        };
+      }
+
+      function selectConnection(connectionId) {
+        selectedConnectionId = connectionId;
+        const connection = getConnection(connectionId);
+
+        if (!connection) {
+          anchorPanel.classList.remove("visible");
+          selectedConnectionLabel.textContent = "No line selected";
+          return;
+        }
+
+        selectedConnectionLabel.textContent = connection.label || connection.id;
+        fromSideSelect.value = connection.fromSide || "";
+        toSideSelect.value = connection.toSide || "";
+        anchorPanel.classList.add("visible");
+        drawConnectors();
+      }
+
+      function updateSelectedConnectionSide(sideName, value) {
+        const connection = getConnection(selectedConnectionId);
+
+        if (!connection) {
+          return;
+        }
+
+        if (value) {
+          connection[sideName] = value;
+        } else {
+          delete connection[sideName];
+        }
+
+        drawConnectors();
+      }
+
+      function makePath(start, end, fromSide, toSide) {
+        const horizontal = fromSide === "left" || fromSide === "right";
+        const direction = fromSide === "left" || fromSide === "top" ? -1 : 1;
+
+        if (horizontal) {
+          const distance = Math.max(70, Math.abs(end.x - start.x) * 0.45);
+          const c1x = start.x + distance * direction;
+          const c2x = end.x + distance * (toSide === "right" ? 1 : -1);
+          return `M ${start.x} ${start.y} C ${c1x} ${start.y}, ${c2x} ${end.y}, ${end.x} ${end.y}`;
+        }
+
+        const distance = Math.max(70, Math.abs(end.y - start.y) * 0.45);
+        const c1y = start.y + distance * direction;
+        const c2y = end.y + distance * (toSide === "bottom" ? 1 : -1);
+        return `M ${start.x} ${start.y} C ${start.x} ${c1y}, ${end.x} ${c2y}, ${end.x} ${end.y}`;
+      }
+
+      function drawConnectors() {
+        connectorGroup.innerHTML = "";
+
+        connections.forEach((connection) => {
+          const fromElement = getNode(connection.from);
+          const toElement = getNode(connection.to);
+
+          if (!fromElement || !toElement) {
+            return;
+          }
+
+          const sides = getResolvedSides(connection, fromElement, toElement);
+          const start = getPort(fromElement, sides.fromSide);
+          const end = getPort(toElement, sides.toSide);
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute(
+            "class",
+            `connector ${connection.kind}${connection.id === selectedConnectionId ? " selected" : ""}`
+          );
+          path.setAttribute("data-connection-id", connection.id);
+          path.setAttribute("marker-end", `url(#${connection.marker})`);
+          path.setAttribute("d", makePath(start, end, sides.fromSide, sides.toSide));
+          path.addEventListener("click", () => selectConnection(connection.id));
+          connectorGroup.appendChild(path);
+
+          if (connection.label) {
+            const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            label.setAttribute("class", "line-label");
+            label.setAttribute("x", String((start.x + end.x) / 2 - 30));
+            label.setAttribute("y", String((start.y + end.y) / 2 - 10));
+            label.textContent = connection.label;
+            connectorGroup.appendChild(label);
+          }
+        });
+      }
+
+      function applyZoom(nextZoom) {
+        zoom = Math.min(maxZoom, Math.max(minZoom, nextZoom));
+        canvas.style.transform = `scale(${zoom})`;
+        spacer.style.width = `${canvasWidth * zoom}px`;
+        spacer.style.height = `${canvasHeight * zoom}px`;
+        readout.textContent = `${Math.round(zoom * 100)}%`;
+      }
+
+      function fitCanvas() {
+        const horizontalZoom = (wrap.clientWidth - 24) / canvasWidth;
+        const verticalZoom = (wrap.clientHeight - 24) / canvasHeight;
+        applyZoom(Math.min(horizontalZoom, verticalZoom, 1));
+        wrap.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+      }
+
+      function resetLayout() {
+        nodes.forEach((node) => {
+          node.style.left = `${node.dataset.defaultLeft}px`;
+          node.style.top = `${node.dataset.defaultTop}px`;
+        });
+
+        connections.forEach((connection) => {
+          delete connection.fromSide;
+          delete connection.toSide;
+        });
+
+        selectedConnectionId = null;
+        anchorPanel.classList.remove("visible");
+
+        drawConnectors();
+      }
+
+      function exportHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll("[data-node-id]").forEach((node) => {
+          const sourceNode = getNode(node.dataset.nodeId);
+          const left = getNumberStyle(sourceNode, "left");
+          const top = getNumberStyle(sourceNode, "top");
+          node.style.left = `${left}px`;
+          node.style.top = `${top}px`;
+          node.dataset.defaultLeft = String(left);
+          node.dataset.defaultTop = String(top);
+          node.classList.remove("dragging");
+        });
+
+        const exportedConnections = connections.map((connection) => ({ ...connection }));
+        const script = clone.querySelector("script");
+        script.textContent = script.textContent.replace(
+          /const connections = \[[\s\S]*?\];/,
+          `const connections = ${JSON.stringify(exportedConnections, null, 8)};`
+        );
+
+        const html = `<!DOCTYPE html>\n${clone.outerHTML}`;
+        const blob = new Blob([html], { type: "text/html" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "project-workflow-diagram.html";
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function startDrag(event, node) {
+        event.preventDefault();
+        const left = getNumberStyle(node, "left");
+        const top = getNumberStyle(node, "top");
+
+        activeDrag = {
+          node,
+          startX: event.clientX,
+          startY: event.clientY,
+          left,
+          top
+        };
+
+        node.classList.add("dragging");
+      }
+
+      function moveDrag(event) {
+        if (!activeDrag) {
+          return;
+        }
+
+        const deltaX = (event.clientX - activeDrag.startX) / zoom;
+        const deltaY = (event.clientY - activeDrag.startY) / zoom;
+        const nextLeft = Math.max(0, Math.min(canvasWidth - activeDrag.node.offsetWidth, activeDrag.left + deltaX));
+        const nextTop = Math.max(0, Math.min(canvasHeight - activeDrag.node.offsetHeight, activeDrag.top + deltaY));
+
+        activeDrag.node.style.left = `${nextLeft}px`;
+        activeDrag.node.style.top = `${nextTop}px`;
+        drawConnectors();
+      }
+
+      function endDrag() {
+        if (!activeDrag) {
+          return;
+        }
+
+        activeDrag.node.classList.remove("dragging");
+        activeDrag = null;
+      }
+
+      nodes.forEach((node) => {
+        node.addEventListener("pointerdown", (event) => startDrag(event, node));
+      });
+
+      window.addEventListener("pointermove", moveDrag);
+      window.addEventListener("pointerup", endDrag);
+
+      document.querySelectorAll("[data-zoom-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const action = button.dataset.zoomAction;
+
+          if (action === "in") {
+            applyZoom(zoom + zoomStep);
+          }
+
+          if (action === "out") {
+            applyZoom(zoom - zoomStep);
+          }
+
+          if (action === "reset") {
+            applyZoom(1);
+          }
+
+          if (action === "fit") {
+            fitCanvas();
+          }
+        });
+      });
+
+      document.getElementById("resetLayoutButton").addEventListener("click", resetLayout);
+      document.getElementById("exportHtmlButton").addEventListener("click", exportHtml);
+      fromSideSelect.addEventListener("change", () => {
+        updateSelectedConnectionSide("fromSide", fromSideSelect.value);
+      });
+      toSideSelect.addEventListener("change", () => {
+        updateSelectedConnectionSide("toSide", toSideSelect.value);
+      });
+      document.getElementById("clearAnchorButton").addEventListener("click", () => {
+        updateSelectedConnectionSide("fromSide", "");
+        updateSelectedConnectionSide("toSide", "");
+        fromSideSelect.value = "";
+        toSideSelect.value = "";
+      });
+
+      applyZoom(zoom);
+      drawConnectors();
+    </script>
+
+
+
+</body></html>

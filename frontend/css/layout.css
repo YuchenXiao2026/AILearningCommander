@@ -1,0 +1,45 @@
+﻿.editor-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.workspace,
+.code-area,
+.class-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.workspace {
+  grid-template-columns: 2fr 1fr;
+}
+
+.class-layout {
+  grid-template-columns: 1fr;
+}
+
+.task-area {
+  margin: 20px 0 16px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (max-width: 800px) {
+  .workspace,
+  .class-layout,
+  .compact-form {
+    grid-template-columns: 1fr;
+  }
+}

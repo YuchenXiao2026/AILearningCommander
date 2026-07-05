@@ -1,0 +1,40 @@
+﻿input,
+select {
+  width: 100%;
+  margin: 6px 0 14px;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+.form-message {
+  min-height: 20px;
+  color: #b91c1c;
+}
+
+.compact-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr)) auto;
+  gap: 16px;
+  align-items: start;
+}
+
+.form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.compact-form input {
+  margin: 0;
+}
+
+.compact-form button {
+  align-self: end;
+  min-height: 39px;
+}

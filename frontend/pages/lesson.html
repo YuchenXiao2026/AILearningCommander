@@ -1,0 +1,136 @@
+      <section id="lesson-screen" class="lesson-screen hidden" aria-hidden="true">
+        <header class="lesson-topbar pixel-frame">
+          <button id="back-to-editor-from-lesson-button" class="pixel-button register-link" type="button" data-i18n="lesson.actions.backToMap">返回指挥台</button>
+          <div>
+            <p id="lesson-zone" class="pixel-kicker">指挥官入门</p>
+            <h2 id="lesson-title">1. 星火召集：把想法说清</h2>
+          </div>
+          <div class="lesson-actions">
+            <button id="lesson-outline-button" class="pixel-button register-link" type="button" data-i18n="lesson.actions.outline">关卡导航</button>
+            <button id="finish-lesson-button" class="pixel-button primary" type="button" disabled data-i18n="lesson.actions.finish">完成关卡</button>
+          </div>
+        </header>
+
+        <main class="lesson-workbench">
+          <section class="lesson-left pixel-frame">
+            <div class="lesson-tabs" id="lesson-tabs">
+              <button class="active" data-lesson-tab="brief" type="button" data-i18n="lesson.tabs.brief">简报</button>
+              <button data-lesson-tab="lab" type="button" data-i18n="lesson.tabs.lab">实验</button>
+              <button data-lesson-tab="quiz" type="button" data-i18n="lesson.tabs.quiz">测验</button>
+              <button data-lesson-tab="reflect" type="button" data-i18n="lesson.tabs.reflect">反思</button>
+            </div>
+            <div class="lesson-content" id="lesson-content"></div>
+          </section>
+
+          <section class="lesson-effect pixel-frame" data-i18n-aria-label="lesson.preview.title" aria-label="实验效果">
+            <div class="lesson-effect-header">
+              <h3 data-i18n="lesson.preview.title">实验效果</h3>
+              <span id="lesson-effect-badge" data-i18n="lesson.preview.badge">实时预览</span>
+            </div>
+            <div class="lesson-effect-preview" id="lesson-effect-preview"></div>
+            <div class="lesson-feedback" id="lesson-feedback"></div>
+          </section>
+
+          <section class="lesson-ai pixel-frame" data-i18n-aria-label="lesson.chat.title" aria-label="AI 导师">
+            <div class="lesson-ai-head">
+              <div>
+                <p class="pixel-kicker">AI Mentor</p>
+                <h3 data-i18n="lesson.chat.title">人工智能对话</h3>
+              </div>
+            </div>
+            <div class="lesson-chat-messages" id="lesson-chat-messages"></div>
+            <form class="lesson-chat-form" id="lesson-chat-form">
+              <textarea id="lesson-chat-input" data-i18n-placeholder="lesson.chat.placeholder" placeholder="把你的实验问题发给 AI 导师..."></textarea>
+              <button class="pixel-button primary" type="submit" data-i18n="common.actions.send">发送</button>
+            </form>
+          </section>
+        </main>
+
+        <template id="lesson-brief-template">
+          <div class="lesson-panel lesson-panel-brief">
+            <section class="lesson-card story-card">
+              <h3 data-i18n="lesson.brief.storyTitle">剧情任务</h3>
+              <p data-lesson-brief="story"></p>
+              <div class="lesson-skill-badge" data-lesson-brief="skill-badge"></div>
+            </section>
+            <section class="lesson-card">
+              <h3 data-i18n="lesson.brief.objectiveTitle">任务目标</h3>
+              <p data-lesson-brief="objective"></p>
+            </section>
+            <section class="lesson-card">
+              <h3 data-i18n="lesson.brief.learnTitle">你要学会</h3>
+              <ul data-lesson-brief="lesson-list"></ul>
+            </section>
+            <section class="lesson-card">
+              <h3 data-i18n="lesson.brief.caseTitle">例子</h3>
+              <p data-lesson-brief="case-text"></p>
+            </section>
+            <section class="lesson-card">
+              <h3 data-i18n="lesson.brief.flowTitle">本关流程</h3>
+              <ol data-lesson-brief="hands-on-list"></ol>
+              <p class="lesson-bridge" data-lesson-brief="bridge"></p>
+            </section>
+          </div>
+        </template>
+
+        <template id="lesson-lab-template">
+          <section class="lesson-card">
+            <h3 data-i18n="lesson.lab.title">提示词实验</h3>
+            <p data-lesson-lab="tip"></p>
+            <textarea id="lesson-prompt-input" class="pixel-input"></textarea>
+            <div class="lesson-button-row">
+              <button id="lesson-check-prompt" class="pixel-button primary" type="button" data-i18n="lesson.actions.checkPrompt">检查提示词</button>
+              <button id="lesson-fill-prompt" class="pixel-button register-link" type="button" data-i18n="lesson.actions.fillPrompt">加入骨架</button>
+            </div>
+            <div id="lesson-lab-result" class="lesson-result-box" data-i18n="lesson.lab.resultHint">写出 4 个以上关键词，就能通过。</div>
+          </section>
+        </template>
+
+        <template id="lesson-quiz-template">
+          <section class="lesson-card">
+            <h3 data-i18n="lesson.quiz.title">小测验</h3>
+            <p data-lesson-quiz="question"></p>
+            <div id="lesson-quiz-grid" class="lesson-chip-grid"></div>
+            <div id="lesson-quiz-result" class="lesson-result-box"></div>
+          </section>
+        </template>
+
+        <template id="lesson-reflect-template">
+          <section class="lesson-card">
+            <h3 data-i18n="lesson.reflect.title">反思卡</h3>
+            <p data-lesson-reflect="prompt"></p>
+            <textarea id="lesson-reflect-input" class="pixel-input"></textarea>
+            <div class="lesson-button-row">
+              <button id="lesson-save-reflect" class="pixel-button primary" type="button" data-i18n="lesson.actions.saveReflection">保存反思</button>
+              <button id="lesson-send-reflect" class="pixel-button register-link" type="button" data-i18n="lesson.actions.sendToAi">交给 AI 导师</button>
+            </div>
+            <div id="lesson-reflect-result" class="lesson-result-box" data-i18n="lesson.reflect.resultHint">反思暂存在本页，后续可接入后端保存。</div>
+          </section>
+        </template>
+
+        <template id="lesson-preview-template">
+          <div class="lesson-effect-header">
+            <h3 data-lesson-preview="title" data-i18n="lesson.preview.title">实验效果</h3>
+            <span id="lesson-effect-badge" data-i18n="lesson.preview.badge">实时预览</span>
+          </div>
+          <div class="lesson-effect-preview" id="lesson-effect-preview"></div>
+          <div class="lesson-feedback" id="lesson-feedback"></div>
+        </template>
+
+        <template id="lesson-code-activity-template">
+          <div class="lesson-effect-header code-editor-header">
+            <div>
+              <h3 data-lesson-code="title">网页代码实验</h3>
+              <p data-lesson-code="instructions">编辑代码，点击运行后在新窗口查看结果。</p>
+            </div>
+            <div class="code-editor-actions">
+              <button id="lesson-run-code-button" class="pixel-button primary" type="button" data-i18n="common.actions.run">运行</button>
+              <button id="lesson-save-code-button" class="pixel-button primary" type="button" data-i18n="common.actions.save">保存</button>
+              <button id="lesson-reset-code-button" class="pixel-button register-link" type="button" data-i18n="common.actions.reset">重置</button>
+              <span id="lesson-code-save-status" class="code-save-status" data-status="clean"></span>
+            </div>
+          </div>
+          <div data-lesson-code="editor-slot"></div>
+          <div class="lesson-feedback" id="lesson-feedback"></div>
+        </template>
+      </section>

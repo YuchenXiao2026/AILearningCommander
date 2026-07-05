@@ -1,0 +1,175 @@
+﻿      <section id="auth-screen" class="auth-screen login-screen">
+        <div class="pixel-sky" aria-hidden="true"></div>
+        <div class="login-panel pixel-frame">
+          <div class="login-copy">
+            <p class="pixel-kicker">AI Commander Academy</p>
+            <h1>
+              <span>AI &#25351;&#25381;&#23448;</span>
+            </h1>
+            <h1>
+              <span>24 &#38454;&#36827;&#21270;</span>
+            </h1>
+            <p class="subtitle">&#25226;&#24819;&#27861;&#21464;&#25104;&#21487;&#36816;&#34892;&#20316;&#21697;&#12290;&#30331;&#24405;&#21518;&#36827;&#20837;&#20320;&#30340; AI &#24037;&#31243;&#35757;&#32451;&#22320;&#22270;&#12290;</p>
+          </div>
+
+          <form id="login-form" class="login-form">
+            <label class="field-label" for="login-username">&#30331;&#24405;&#36134;&#21495;</label>
+            <input
+              id="login-username"
+              class="pixel-input"
+              name="username"
+              type="text"
+              maxlength="24"
+              placeholder="student / teacher / admin"
+              autocomplete="username"
+              required
+            >
+
+            <label class="field-label" for="login-password">&#30331;&#24405;&#23494;&#30721;</label>
+            <div class="password-field">
+              <input
+                id="login-password"
+                class="pixel-input"
+                name="password"
+                type="password"
+                maxlength="32"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+              >
+              <button
+                id="toggle-login-password-button"
+                class="password-toggle"
+                type="button"
+                aria-label="显示密码"
+                aria-pressed="false"
+              >👁</button>
+            </div>
+
+            <div class="login-actions">
+              <button class="pixel-button primary" type="submit">&#30331;&#24405;&#24182;&#36827;&#20837;</button>
+              <button id="show-register-button" class="pixel-button register-link" type="button">&#27880;&#20876;&#36134;&#21495;</button>
+            </div>
+
+            <div class="login-links">
+              <button id="forgot-password-button" type="button">忘记密码</button>
+              <span aria-hidden="true">/</span>
+              <button id="change-password-button" type="button">修改密码</button>
+            </div>
+            <p id="login-message" class="form-message login-message" aria-live="polite"></p>
+          </form>
+
+          <form id="change-password-form" class="login-form change-password-form hidden">
+            <label class="field-label" for="change-password-username">用户名</label>
+            <input
+              id="change-password-username"
+              class="pixel-input"
+              name="username"
+              type="text"
+              autocomplete="username"
+              required
+            >
+
+            <label class="field-label" for="old-password">原密码</label>
+            <input
+              id="old-password"
+              class="pixel-input"
+              name="old_password"
+              type="password"
+              autocomplete="current-password"
+              required
+            >
+
+            <label class="field-label" for="new-password">新密码</label>
+            <input
+              id="new-password"
+              class="pixel-input"
+              name="new_password"
+              type="password"
+              autocomplete="new-password"
+              required
+            >
+
+            <label class="field-label" for="confirm-password">再次输入新密码</label>
+            <input
+              id="confirm-password"
+              class="pixel-input"
+              name="confirm_password"
+              type="password"
+              autocomplete="new-password"
+              required
+            >
+
+            <div class="login-actions">
+              <button class="pixel-button primary" type="submit">确认修改</button>
+              <button id="back-to-login-from-password-button" class="pixel-button register-link" type="button">返回登录</button>
+            </div>
+
+            <p id="change-password-message" class="form-message login-message" aria-live="polite"></p>
+          </form>
+
+          <aside class="auth-info-deck">
+            <section class="auth-info-card pixel-frame">
+              <h2>简介</h2>
+              <p>面向中学生的 AI 工程训练。每关只解决一个小目标：先想清楚，再让 AI 帮你做。</p>
+              <div class="auth-card-icons" aria-hidden="true"><span>📋</span><span>📦</span></div>
+            </section>
+
+            <section class="auth-info-card auth-feature-card pixel-frame">
+              <h2>功能介绍</h2>
+              <div class="auth-feature-grid">
+                <article><b>AI 协作造物</b><span>学会下指令，让 AI 产出原型。</span></article>
+                <article><b>计算思维训练</b><span>分解、模式、抽象、算法。</span></article>
+                <article><b>工程闭环实战</b><span>从需求到测试，再到发布。</span></article>
+                <article><b>UI 设计 Skills</b><span>配色、布局、状态、可读性。</span></article>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="register-screen" class="auth-screen login-screen hidden">
+        <div class="pixel-sky" aria-hidden="true"></div>
+        <div class="login-panel register-panel pixel-frame">
+          <div class="login-copy">
+            <p class="pixel-kicker">AI Commander Academy</p>
+            <h1>
+              <span>&#27880;&#20876;</span>
+              <span>&#36134;&#21495;</span>
+            </h1>
+            <p class="subtitle">&#22635;&#20889;&#20320;&#30340;&#23398;&#20064;&#36134;&#21495;&#20449;&#24687;&#65292;&#21152;&#20837; AI &#24037;&#31243;&#35757;&#32451;&#22320;&#22270;&#12290;</p>
+          </div>
+
+          <form id="register-form" class="login-form register-form">
+            <label class="field-label" for="register-username">&#29992;&#25143;&#21517;</label>
+            <input id="register-username" class="pixel-input" name="username" type="text" autocomplete="username" required>
+
+            <label class="field-label" for="register-password">&#23494;&#30721;</label>
+            <input id="register-password" class="pixel-input" name="password" type="password" autocomplete="new-password" required>
+
+            <label class="field-label" for="school-name">&#23398;&#26657;&#21517;&#31216;</label>
+            <input id="school-name" class="pixel-input" name="school_name" type="text" required>
+
+            <label class="field-label" for="province">&#30465;&#20221;</label>
+            <input id="province" class="pixel-input" name="province" type="text" required>
+
+            <label class="field-label" for="real-name">&#30495;&#23454;&#22995;&#21517;</label>
+            <input id="real-name" class="pixel-input" name="real_name" type="text" required>
+
+            <label class="field-label" for="role">&#36523;&#20221;</label>
+            <select id="role" class="pixel-input" name="role" required>
+              <option value="student">&#23398;&#29983;</option>
+              <option value="teacher">&#25945;&#24072;</option>
+            </select>
+
+            <label class="field-label" for="invitation-code">&#36992;&#35831;&#30721;</label>
+            <input id="invitation-code" class="pixel-input" name="invitation_code" type="text" required>
+
+            <p id="register-message" class="form-message login-message" aria-live="polite"></p>
+
+            <div class="login-actions">
+              <button class="pixel-button primary" type="submit">&#21019;&#24314;&#36134;&#21495;</button>
+              <button id="show-login-button" class="pixel-button register-link" type="button">&#36820;&#22238;&#30331;&#24405;</button>
+            </div>
+          </form>
+        </div>
+      </section>

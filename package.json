@@ -1,0 +1,43 @@
+{
+  "name": "AILearningCommander",
+  "version": "1.0.0",
+  "description": "A web-based AI-assisted coding platform for K-12 students to learn computational thinking literacy, AI literacy, HTML/CSS/JavaScript, and prompt-based programming through gamified lessons, in-browser game development, AI-guided code explanation/debugging, and learning process log collection.",
+  "main": "backend/server.js",
+  "scripts": {
+    "approve-user": "node backend/scripts/approve-user.js",
+    "create-admin": "node backend/scripts/create-admin.js",
+    "create-invitation-code": "node backend/scripts/create-invitation-code.js",
+    "init-db": "node backend/scripts/init-db.js",
+    "seed-dummy-users": "node backend/scripts/seed-dummy-users.js",
+    "build-vendor": "esbuild frontend/third-party/codemirror/source.js --bundle --format=esm --platform=browser --target=es2020 --outfile=frontend/third-party/codemirror/codemirror.bundle.js",
+    "start": "node backend/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mianhu888/AILearningCommander.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mianhu888/AILearningCommander/issues"
+  },
+  "homepage": "https://github.com/mianhu888/AILearningCommander#readme",
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.18.6",
+    "@codemirror/commands": "^6.8.1",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.9",
+    "@codemirror/lang-javascript": "^6.2.4",
+    "@codemirror/language": "^6.11.3",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.38.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "esbuild": "^0.25.11",
+    "express": "^5.2.1",
+    "sqlite3": "^6.0.1",
+    "xlsx": "^0.18.5"
+  }
+}

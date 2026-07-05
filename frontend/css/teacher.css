@@ -1,0 +1,446 @@
+﻿.teacher-classes {
+  position: relative;
+  min-height: calc(100vh - 24px);
+  padding: 22px;
+  color: var(--ink);
+  font-family: "Courier New", "Microsoft YaHei", monospace;
+  font-weight: 800;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+body:has(#class-overview-screen:not(.hidden)) {
+  padding: 12px;
+  background:
+    linear-gradient(180deg, #12a7a3, #0c7a74 46%, #6f9d3d 46%, #3f6e2e 100%);
+}
+
+body:has(#class-overview-screen:not(.hidden)) main {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+
+.teacher-classes.hidden {
+  display: none;
+}
+
+.teacher-sky {
+  z-index: 0;
+  opacity: .9;
+}
+
+.teacher-classes > *:not(.teacher-sky) {
+  position: relative;
+  z-index: 1;
+}
+
+.teacher-classes-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.teacher-classes-header h1 {
+  margin: 6px 0 8px;
+  color: var(--ink);
+  font-size: clamp(44px, 4vw, 72px);
+  line-height: 1;
+  text-shadow:
+    4px 4px 0 var(--line),
+    8px 8px 0 rgba(0, 0, 0, .34);
+}
+
+.teacher-classes-header p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 19px;
+  line-height: 1.5;
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.teacher-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 240px));
+  align-items: stretch;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 44%),
+    rgba(12, 34, 36, .78);
+}
+
+.teacher-tab {
+  min-height: 48px;
+  border: 4px solid var(--line);
+  border-radius: 0;
+  background: #102b2d;
+  color: var(--ink-2);
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 18px;
+  box-shadow: 4px 4px 0 var(--shadow);
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.teacher-tab:hover {
+  filter: brightness(1.12);
+}
+
+.teacher-tab.active {
+  background: linear-gradient(180deg, #37b6b6, #17706f);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 3px rgba(255, 215, 90, .36),
+    4px 4px 0 var(--shadow);
+}
+
+.teacher-classes-layout {
+  display: grid;
+  gap: 14px;
+}
+
+.teacher-tab-panel {
+  display: none;
+}
+
+.teacher-tab-panel.active {
+  display: block;
+}
+
+.teacher-task-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  grid-template-areas:
+    "create list"
+    "detail detail";
+  gap: 18px;
+}
+
+.teacher-task-layout.batch-layout {
+  grid-template-areas: "batch preview";
+}
+
+.teacher-create-card,
+.teacher-batch-card,
+.teacher-batch-preview-card,
+.teacher-list-card,
+.teacher-detail-card {
+  min-height: 0;
+  padding: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .05), transparent 38%),
+    var(--panel);
+}
+
+.teacher-create-card {
+  grid-area: create;
+}
+
+.teacher-batch-card {
+  grid-area: batch;
+}
+
+.teacher-batch-preview-card {
+  grid-area: preview;
+}
+
+.teacher-list-card {
+  grid-area: list;
+}
+
+.teacher-detail-card {
+  grid-area: detail;
+}
+
+.teacher-create-card h2,
+.teacher-batch-card h2,
+.teacher-batch-preview-card h2,
+.teacher-list-card h2,
+.teacher-detail-card h2 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 30px;
+  text-shadow: 3px 3px 0 var(--line);
+}
+
+.teacher-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.teacher-list-heading p,
+.teacher-detail-body p {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.teacher-class-form {
+  display: grid;
+  gap: 12px;
+}
+
+.teacher-classes button,
+.teacher-classes input {
+  font: inherit;
+}
+
+.teacher-classes button:disabled,
+.teacher-classes .pixel-button:disabled {
+  cursor: not-allowed;
+  background: #4b5a5a;
+  color: #b8b098;
+  filter: grayscale(.75) brightness(.75);
+  box-shadow: 3px 3px 0 var(--shadow);
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.teacher-classes button:disabled:hover,
+.teacher-classes .pixel-button:disabled:hover {
+  filter: grayscale(.75) brightness(.75);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.teacher-class-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.class-card {
+  min-height: 200px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  border: 4px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+  padding: 14px;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.class-card.archived {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .14)),
+    #1a3435;
+  opacity: .88;
+}
+
+.class-card h3 {
+  margin: 0;
+  color: var(--yellow);
+  font-size: 24px;
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.class-card p {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+
+.class-code {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 3px solid var(--line);
+  border-radius: 0;
+  background: #0c2224;
+  color: var(--blue);
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.class-card .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.class-card .actions button,
+.teacher-detail-card button {
+  border: 3px solid var(--line);
+  border-radius: 0;
+  background: var(--panel-2);
+  color: var(--ink);
+  padding: 8px 12px;
+  font: inherit;
+  box-shadow: 3px 3px 0 var(--shadow);
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.class-card .actions button:first-child {
+  background: linear-gradient(180deg, #36c4c4, #128d8b);
+}
+
+.class-card .actions .danger-button {
+  background: #9b2c2c;
+}
+
+.teacher-empty,
+.placeholder {
+  margin: 0;
+  border: 3px dashed rgba(70, 225, 255, .45);
+  background: rgba(12, 34, 36, .72);
+  color: var(--ink-2);
+  padding: 18px;
+  line-height: 1.45;
+}
+
+.teacher-detail-body {
+  overflow-x: auto;
+}
+
+.teacher-detail-body h3 {
+  margin: 0 0 8px;
+  color: var(--yellow);
+  font-size: 26px;
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.student-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 4px solid var(--line);
+  background: rgba(8, 29, 31, .86);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.student-table th,
+.student-table td {
+  padding: 10px;
+  border-bottom: 3px solid var(--line);
+  color: var(--ink-2);
+  text-align: left;
+}
+
+.student-table th {
+  color: var(--blue);
+  background: rgba(12, 34, 36, .88);
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.student-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.teacher-batch-card p {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.teacher-batch-preview-card {
+  min-height: calc(100vh - 275px);
+}
+
+.teacher-batch-preview {
+  overflow-x: auto;
+}
+
+.teacher-batch-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.teacher-batch-controls .pixel-button,
+.teacher-batch-controls button {
+  min-height: 46px;
+}
+
+.teacher-batch-controls button {
+  border: 3px solid var(--line);
+  border-radius: 0;
+  background: linear-gradient(180deg, #36c4c4, #128d8b);
+  color: var(--ink);
+  padding: 8px 12px;
+  font: inherit;
+  box-shadow: 3px 3px 0 var(--shadow);
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.teacher-batch-expiry {
+  min-height: 22px;
+}
+
+.batch-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 3px solid var(--line);
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--shadow);
+  text-shadow: 1px 1px 0 var(--line);
+}
+
+.status-active {
+  color: #e7ffd9;
+  background: #2f6c38;
+}
+
+.status-inactive {
+  color: #ffe0d3;
+  background: #8a3a2f;
+}
+
+.student-table .error-cell {
+  color: #ffd4c7;
+}
+
+.student-table .valid-cell {
+  color: #dfffd7;
+}
+
+@media (max-width: 1000px) {
+  .teacher-task-layout,
+  .teacher-task-layout.batch-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "create"
+      "list"
+      "detail";
+  }
+
+  .teacher-task-layout.batch-layout {
+    grid-template-areas:
+      "batch"
+      "preview";
+  }
+
+  .teacher-batch-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .teacher-classes-header,
+  .teacher-tabs,
+  .teacher-list-heading {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .teacher-classes {
+    overflow: auto;
+  }
+}

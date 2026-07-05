@@ -1,0 +1,392 @@
+      <section id="admin-screen" class="admin-screen hidden">
+        <div class="pixel-sky admin-sky" aria-hidden="true"></div>
+        <header class="admin-header">
+          <div>
+            <p class="pixel-kicker">Admin Console</p>
+            <h1 data-i18n="admin.title">管理控制台</h1>
+            <p data-i18n="admin.subtitle">管理账号、邀请码、班级与班级成员。</p>
+          </div>
+          <button id="back-to-editor-from-admin-button" class="pixel-button register-link" type="button" data-i18n="admin.actions.backToMap">返回地图</button>
+        </header>
+
+        <p id="admin-message" class="form-message admin-message" aria-live="polite"></p>
+
+        <nav class="admin-tabs pixel-frame" data-i18n-aria-label="admin.tabs.ariaLabel" aria-label="管理功能分组">
+          <button class="admin-tab active" type="button" data-admin-tab="accounts" aria-controls="admin-tab-accounts" aria-selected="true" data-i18n="admin.tabs.accounts">账号管理</button>
+          <button class="admin-tab" type="button" data-admin-tab="batch" aria-controls="admin-tab-batch" aria-selected="false" data-i18n="admin.tabs.batch">批量账号申请</button>
+          <button class="admin-tab" type="button" data-admin-tab="classes" aria-controls="admin-tab-classes" aria-selected="false" data-i18n="admin.tabs.classes">班级管理</button>
+          <button class="admin-tab" type="button" data-admin-tab="invitations" aria-controls="admin-tab-invitations" aria-selected="false" data-i18n="admin.tabs.invitations">邀请码</button>
+          <button id="admin-refresh-button" class="pixel-button register-link" type="button" data-i18n="admin.actions.refresh">刷新数据</button>
+        </nav>
+
+        <section id="admin-tab-accounts" class="admin-tab-panel active" data-admin-panel="accounts">
+          <div class="admin-layout">
+            <div class="admin-panel pixel-frame">
+              <h2 data-i18n="admin.accounts.createTitle">创建账号</h2>
+              <form id="admin-create-user-form" class="admin-form">
+                <label class="field-label" for="admin-user-username" data-i18n="admin.accounts.username">用户名</label>
+                <input id="admin-user-username" class="pixel-input" name="username" type="text" required>
+
+                <label class="field-label" for="admin-user-password" data-i18n="admin.accounts.password">密码</label>
+                <input id="admin-user-password" class="pixel-input" name="password" type="password" required>
+
+                <label class="field-label" for="admin-user-school" data-i18n="admin.accounts.school">学校</label>
+                <input id="admin-user-school" class="pixel-input" name="school_name" type="text" required>
+
+                <label class="field-label" for="admin-user-province" data-i18n="admin.accounts.province">省份</label>
+                <input id="admin-user-province" class="pixel-input" name="province" type="text" required>
+
+                <label class="field-label" for="admin-user-real-name" data-i18n="admin.accounts.realName">真实姓名</label>
+                <input id="admin-user-real-name" class="pixel-input" name="real_name" type="text" required>
+
+                <label class="field-label" for="admin-user-role" data-i18n="admin.accounts.role">身份</label>
+                <select id="admin-user-role" class="pixel-input" name="role" required>
+                  <option value="student">Student</option>
+                  <option value="teacher">Teacher</option>
+                  <option value="admin">Admin</option>
+                </select>
+
+                <label class="field-label" for="admin-user-invitation-code" data-i18n="admin.accounts.invitationCode">邀请码</label>
+                <input id="admin-user-invitation-code" class="pixel-input" name="invitation_code" type="text" value="ADMIN-CREATED">
+
+                <label class="field-label" for="admin-user-expired-at" data-i18n="admin.accounts.expiredAt">过期时间</label>
+                <input id="admin-user-expired-at" class="pixel-input" name="expired_at" type="datetime-local">
+
+                <label class="inline-check">
+                  <input name="is_active" type="checkbox" checked>
+                  <span data-i18n="admin.accounts.enabled">启用账号</span>
+                </label>
+
+                <button class="pixel-button primary" type="submit" data-i18n="admin.actions.createAccount">创建账号</button>
+              </form>
+            </div>
+
+            <section class="admin-data-card pixel-frame">
+              <div class="panel-heading">
+                <h2 data-i18n="admin.accounts.listTitle">账号列表</h2>
+              </div>
+              <div class="admin-list-controls" data-i18n-aria-label="admin.accounts.filtersAriaLabel" aria-label="账号筛选">
+                <label class="admin-search-field" for="admin-user-search">
+                  <span data-i18n="admin.accounts.search">搜索</span>
+                  <input id="admin-user-search" class="pixel-input" type="search" data-i18n-placeholder="admin.accounts.searchPlaceholder" placeholder="用户名 / 姓名 / 学校 / 省份">
+                </label>
+                <label class="admin-filter-field" for="admin-user-role-filter">
+                  <span data-i18n="admin.accounts.role">身份</span>
+                  <select id="admin-user-role-filter" class="pixel-input">
+                    <option value="all" data-i18n="admin.filters.all">全部</option>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </label>
+                <label class="admin-filter-field" for="admin-user-status-filter">
+                  <span data-i18n="admin.accounts.status">状态</span>
+                  <select id="admin-user-status-filter" class="pixel-input">
+                    <option value="all" data-i18n="admin.filters.all">全部</option>
+                    <option value="active">Active</option>
+                    <option value="pending">Pending</option>
+                  </select>
+                </label>
+              </div>
+              <div id="admin-user-list" class="admin-table-wrap"></div>
+              <div id="admin-user-pagination" class="admin-pagination" data-i18n-aria-label="admin.accounts.paginationAriaLabel" aria-label="账号分页"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="admin-tab-batch" class="admin-tab-panel" data-admin-panel="batch">
+          <div class="admin-layout">
+            <div class="admin-panel pixel-frame">
+              <h2 data-i18n="admin.batch.title">批量账号申请</h2>
+              <div class="admin-form">
+                <a class="pixel-button primary" href="/api/admin/batch-users/template" download="batch-account-template.xlsx" data-i18n="admin.batch.downloadTemplate">下载模板</a>
+
+                <label class="field-label" for="admin-batch-file" data-i18n="admin.batch.uploadXlsx">上传 xlsx</label>
+                <input id="admin-batch-file" class="pixel-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+
+                <button id="admin-batch-preview-button" class="pixel-button primary" type="button" data-i18n="common.actions.preview">预览检查</button>
+                <button id="admin-batch-confirm-button" class="pixel-button primary" type="button" disabled data-i18n="admin.actions.createBatch">创建账号</button>
+
+                <p class="admin-help-text" data-i18n="admin.batch.help">仅支持 student 和 teacher。管理员批量创建的账号默认启用。</p>
+                <p id="admin-batch-expiry" class="admin-help-text"></p>
+              </div>
+            </div>
+
+            <section class="admin-data-card pixel-frame">
+              <h2 data-i18n="admin.batch.resultTitle">检查结果</h2>
+              <div id="admin-batch-summary" class="batch-summary"></div>
+              <div id="admin-batch-preview" class="admin-table-wrap"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="admin-tab-classes" class="admin-tab-panel" data-admin-panel="classes">
+          <div class="admin-layout">
+            <div class="admin-form-stack">
+              <div class="admin-panel pixel-frame">
+                <h2 data-i18n="admin.classes.createTitle">创建班级</h2>
+                <form id="admin-create-class-form" class="admin-form">
+                  <label class="field-label" for="admin-class-name" data-i18n="admin.classes.className">班级名称</label>
+                  <input id="admin-class-name" class="pixel-input" name="class_name" type="text" required>
+
+                  <label class="field-label" for="admin-class-school" data-i18n="admin.classes.school">学校</label>
+                  <input id="admin-class-school" class="pixel-input" name="school" type="text" required>
+
+                  <label class="field-label" for="admin-class-province" data-i18n="admin.classes.province">省份</label>
+                  <input id="admin-class-province" class="pixel-input" name="province" type="text" required>
+
+                  <label class="field-label" for="admin-class-teacher" data-i18n="admin.classes.teacherUserId">教师用户 ID</label>
+                  <input id="admin-class-teacher" class="pixel-input" name="teacher_user_id" type="number" min="1">
+
+                  <button class="pixel-button primary" type="submit" data-i18n="admin.actions.createClass">创建班级</button>
+                </form>
+              </div>
+
+              <div class="admin-panel pixel-frame">
+                <h2 data-i18n="admin.classes.assignTitle">分配班级成员</h2>
+                <form id="admin-assign-member-form" class="admin-form">
+                  <label class="field-label" for="admin-member-class-id" data-i18n="admin.classes.classId">班级 ID</label>
+                  <input id="admin-member-class-id" class="pixel-input" name="class_id" type="number" min="1" required>
+
+                  <label class="field-label" for="admin-member-user-id" data-i18n="admin.classes.userId">用户 ID</label>
+                  <input id="admin-member-user-id" class="pixel-input" name="user_id" type="number" min="1" required>
+
+                  <label class="field-label" for="admin-member-role" data-i18n="admin.classes.classRole">班级身份</label>
+                  <select id="admin-member-role" class="pixel-input" name="class_role" required>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                  </select>
+
+                  <button class="pixel-button primary" type="submit" data-i18n="admin.actions.assignMember">分配成员</button>
+                </form>
+              </div>
+
+              <div class="admin-panel pixel-frame">
+                <h2 data-i18n="admin.classes.moveTitle">移动学生班级</h2>
+                <form id="admin-move-student-form" class="admin-form">
+                  <label class="field-label" for="admin-move-student-id" data-i18n="admin.classes.studentUserId">学生用户 ID</label>
+                  <input id="admin-move-student-id" class="pixel-input" name="user_id" type="number" min="1" required>
+
+                  <label class="field-label" for="admin-move-from-class-id" data-i18n="admin.classes.fromClassId">原班级 ID</label>
+                  <input id="admin-move-from-class-id" class="pixel-input" name="from_class_id" type="number" min="1" required>
+
+                  <label class="field-label" for="admin-move-to-class-id" data-i18n="admin.classes.toClassId">目标班级 ID</label>
+                  <input id="admin-move-to-class-id" class="pixel-input" name="to_class_id" type="number" min="1" required>
+
+                  <button class="pixel-button primary" type="submit" data-i18n="admin.actions.moveStudent">移动学生</button>
+                </form>
+              </div>
+            </div>
+
+            <section class="admin-data-card pixel-frame">
+              <h2 data-i18n="admin.classes.listTitle">班级列表</h2>
+              <div id="admin-class-list" class="admin-table-wrap"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="admin-tab-invitations" class="admin-tab-panel" data-admin-panel="invitations">
+          <div class="admin-layout">
+            <div class="admin-panel pixel-frame">
+              <h2 data-i18n="admin.invitations.createTitle">创建邀请码</h2>
+              <form id="admin-invitation-form" class="admin-form">
+                <label class="field-label" for="admin-invitation-code" data-i18n="admin.invitations.code">邀请码</label>
+                <input id="admin-invitation-code" class="pixel-input" name="invitation_code" type="text" maxlength="20" required>
+
+                <label class="field-label" for="admin-invitation-role" data-i18n="admin.invitations.role">角色</label>
+                <select id="admin-invitation-role" class="pixel-input" name="role_category" required>
+                  <option value="student">Student</option>
+                  <option value="teacher">Teacher</option>
+                </select>
+
+                <label class="field-label" for="admin-invitation-school" data-i18n="admin.invitations.school">学校</label>
+                <input id="admin-invitation-school" class="pixel-input" name="school" type="text" required>
+
+                <label class="field-label" for="admin-invitation-province" data-i18n="admin.invitations.province">省份</label>
+                <input id="admin-invitation-province" class="pixel-input" name="province" type="text" required>
+
+                <label class="field-label" for="admin-invitation-inviter" data-i18n="admin.invitations.inviter">邀请人</label>
+                <input id="admin-invitation-inviter" class="pixel-input" name="inviter" type="text" required>
+
+                <button class="pixel-button primary" type="submit" data-i18n="admin.actions.createInvitation">创建邀请码</button>
+              </form>
+            </div>
+
+            <section class="admin-data-card pixel-frame">
+              <h2 data-i18n="admin.invitations.listTitle">邀请码列表</h2>
+              <div id="admin-invitation-list" class="admin-table-wrap"></div>
+            </section>
+          </div>
+        </section>
+
+        <template id="admin-batch-preview-empty-template">
+          <p class="placeholder" data-i18n="admin.batch.empty">点击预览检查后，这里会显示检查结果，然后才能创建。</p>
+        </template>
+
+        <template id="admin-batch-preview-complete-template">
+          <p class="placeholder" data-i18n="admin.batch.complete">批量账号创建完成。</p>
+        </template>
+
+        <template id="admin-batch-preview-table-template">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th data-i18n="admin.batch.row">行</th>
+                <th>Username</th>
+                <th>Real Name</th>
+                <th>Role</th>
+                <th>School</th>
+                <th>Province</th>
+                <th>Invitation Code</th>
+                <th data-i18n="admin.batch.check">检查</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </template>
+
+        <template id="admin-batch-preview-row-template">
+          <tr>
+            <td data-batch-row="row-number"></td>
+            <td data-batch-row="username"></td>
+            <td data-batch-row="real-name"></td>
+            <td data-batch-row="role"></td>
+            <td data-batch-row="school"></td>
+            <td data-batch-row="province"></td>
+            <td data-batch-row="invitation-code"></td>
+            <td data-batch-row="status"></td>
+          </tr>
+        </template>
+
+        <template id="admin-user-list-empty-template">
+          <p class="placeholder" data-i18n="common.empty.noAccounts">暂无账号。</p>
+        </template>
+
+        <template id="admin-user-list-filter-empty-template">
+          <p class="placeholder" data-i18n="common.empty.noAccountsFiltered">当前筛选条件下没有账号。</p>
+        </template>
+
+        <template id="admin-user-pagination-template">
+          <div class="admin-pagination-content">
+            <span class="pagination-summary" data-user-pagination="summary"></span>
+            <div class="pagination-actions">
+              <button type="button" data-user-page="prev" data-i18n="common.pagination.prev">上一页</button>
+              <span class="pagination-page" data-user-pagination="page"></span>
+              <button type="button" data-user-page="next" data-i18n="common.pagination.next">下一页</button>
+            </div>
+          </div>
+        </template>
+
+        <template id="admin-user-table-template">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Real Name</th>
+                <th>Role</th>
+                <th>School</th>
+                <th>Province</th>
+                <th>Expired At</th>
+                <th class="status-column">Status</th>
+                <th class="actions-column">Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </template>
+
+        <template id="admin-user-row-template">
+          <tr>
+            <td data-user-field="id"></td>
+            <td><input name="username"></td>
+            <td><input name="real_name"></td>
+            <td><select name="role"></select></td>
+            <td><input name="school_name"></td>
+            <td><input name="province"></td>
+            <td class="middle-cell"><input name="expired_at" type="datetime-local"></td>
+            <td class="middle-cell status-column" data-user-field="status"></td>
+            <td class="middle-cell actions-column" data-user-field="actions">
+              <div class="actions account-actions"></div>
+            </td>
+          </tr>
+        </template>
+
+        <template id="admin-class-list-empty-template">
+          <p class="placeholder" data-i18n="common.empty.noClasses">暂无班级。</p>
+        </template>
+
+        <template id="admin-class-table-template">
+          <table class="admin-table admin-class-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Class</th>
+                <th>Code</th>
+                <th>School</th>
+                <th>Province</th>
+                <th>Teacher ID</th>
+                <th>Students</th>
+                <th class="status-column">Status</th>
+                <th class="actions-column">Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </template>
+
+        <template id="admin-class-row-template">
+          <tr>
+            <td data-class-field="id"></td>
+            <td><input name="class_name"></td>
+            <td><span class="class-code" data-class-field="code"></span></td>
+            <td><input name="school"></td>
+            <td><input name="province"></td>
+            <td><input class="short-input" name="teacher_user_id" type="number" min="1"></td>
+            <td data-class-field="students"></td>
+            <td class="middle-cell status-column" data-class-field="status"></td>
+            <td class="middle-cell actions-column" data-class-field="actions">
+              <div class="actions"></div>
+            </td>
+          </tr>
+        </template>
+
+        <template id="admin-invitation-list-empty-template">
+          <p class="placeholder" data-i18n="common.empty.noInvitationCodes">暂无邀请码。</p>
+        </template>
+
+        <template id="admin-invitation-table-template">
+          <table class="admin-table admin-invitation-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Invitation Code</th>
+                <th>Role</th>
+                <th>School</th>
+                <th>Province</th>
+                <th>Inviter</th>
+                <th>Created At</th>
+                <th class="actions-column">Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </template>
+
+        <template id="admin-invitation-row-template">
+          <tr>
+            <td data-invitation-field="id"></td>
+            <td><input name="invitation_code" maxlength="20"></td>
+            <td><select name="role_category"></select></td>
+            <td><input name="school"></td>
+            <td><input name="province"></td>
+            <td><input name="inviter"></td>
+            <td data-invitation-field="created-at"></td>
+            <td class="middle-cell actions-column" data-invitation-field="actions">
+              <div class="actions">
+                <button type="button" data-i18n="common.actions.save">保存</button>
+              </div>
+            </td>
+          </tr>
+        </template>
+      </section>

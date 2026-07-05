@@ -1,0 +1,177 @@
+      <section id="class-overview-screen" class="teacher-classes hidden">
+        <div class="pixel-sky teacher-sky" aria-hidden="true"></div>
+        <header class="teacher-classes-header">
+          <div>
+            <p class="pixel-kicker">Teacher Console</p>
+            <h1 data-i18n="teacherClasses.title">班级控制台</h1>
+            <p data-i18n="teacherClasses.subtitle">创建班级码，管理课程队伍并查看学生学习进度。</p>
+          </div>
+          <button id="back-to-editor-button" class="pixel-button register-link" type="button" data-i18n="teacherClasses.actions.backToMap">返回地图</button>
+        </header>
+
+        <nav class="teacher-tabs pixel-frame" data-i18n-aria-label="teacherClasses.tabs.ariaLabel" aria-label="教师功能分组">
+          <button class="teacher-tab active" type="button" data-teacher-tab="classes" aria-controls="teacher-tab-classes" aria-selected="true" data-i18n="teacherClasses.tabs.classes">班级管理</button>
+          <button class="teacher-tab" type="button" data-teacher-tab="batch" aria-controls="teacher-tab-batch" aria-selected="false" data-i18n="teacherClasses.tabs.batch">批量创建学生</button>
+        </nav>
+
+        <main class="teacher-classes-layout">
+          <section id="teacher-tab-classes" class="teacher-tab-panel active" data-teacher-panel="classes">
+            <div class="teacher-task-layout">
+              <section class="teacher-create-card pixel-frame">
+                <h2 data-i18n="teacherClasses.create.title">创建班级</h2>
+                <form id="class-form" class="teacher-class-form">
+                  <div class="form-field">
+                    <label class="field-label" for="class-name" data-i18n="teacherClasses.create.className">班级名称</label>
+                    <input id="class-name" class="pixel-input" name="class_name" type="text" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="field-label" for="class-school" data-i18n="teacherClasses.create.school">学校</label>
+                    <input id="class-school" class="pixel-input" name="school" type="text" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="field-label" for="class-province" data-i18n="teacherClasses.create.province">省份</label>
+                    <input id="class-province" class="pixel-input" name="province" type="text" required>
+                  </div>
+
+                  <button class="pixel-button primary" type="submit" data-i18n="teacherClasses.actions.create">创建</button>
+                </form>
+              </section>
+
+              <section class="teacher-list-card pixel-frame">
+                <div class="teacher-list-heading">
+                  <div>
+                    <h2 id="class-list-title" data-i18n="teacherClasses.classes.mine">我的班级</h2>
+                    <p data-i18n="teacherClasses.classes.description">选择一个班级查看学生进度，或归档暂时不用的班级。</p>
+                  </div>
+                  <button id="toggle-archived-classes-button" class="pixel-button register-link" type="button" data-i18n="teacherClasses.actions.viewArchived">查看归档</button>
+                </div>
+                <div id="class-list" class="teacher-class-list"></div>
+              </section>
+
+              <section class="teacher-detail-card pixel-frame">
+                <h2 data-i18n="teacherClasses.detail.title">班级详情</h2>
+                <div id="class-detail" class="teacher-detail-body">
+                  <p class="teacher-empty" data-i18n="teacherClasses.empty.detail">选择一个班级查看学生。</p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section id="teacher-tab-batch" class="teacher-tab-panel" data-teacher-panel="batch">
+            <div class="teacher-task-layout batch-layout">
+              <section class="teacher-batch-card pixel-frame">
+                <h2 data-i18n="teacherClasses.batch.title">批量创建学生账号</h2>
+                <p data-i18n="teacherClasses.batch.description">教师创建的学生账号需要管理员审批。审批后，学生仍需输入 6 位班级码加入班级。</p>
+                <div class="teacher-batch-controls">
+                  <a class="pixel-button primary" href="/api/teacher/batch-students/template" download="teacher-batch-students-template.xlsx" data-i18n="teacherClasses.batch.downloadTemplate">下载模板</a>
+                  <input id="teacher-batch-file" class="pixel-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                  <button id="teacher-batch-preview-button" type="button" data-i18n="teacherClasses.actions.preview">预览检查</button>
+                  <button id="teacher-batch-confirm-button" type="button" disabled data-i18n="teacherClasses.actions.submitCreate">提交创建</button>
+                </div>
+                <p id="teacher-batch-expiry" class="teacher-batch-expiry"></p>
+                <div id="teacher-batch-summary" class="batch-summary"></div>
+              </section>
+
+              <section class="teacher-batch-preview-card pixel-frame">
+                <h2 data-i18n="teacherClasses.batch.resultTitle">检查结果</h2>
+                <div id="teacher-batch-preview" class="teacher-batch-preview">
+                  <p class="teacher-empty" data-i18n="teacherClasses.empty.batchPreview">点击预览检查后，这里会显示学生账号检查结果。</p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <p id="class-message" class="form-message login-message" aria-live="polite"></p>
+        </main>
+
+        <template id="teacher-class-list-empty-template">
+          <p class="teacher-empty" data-class-list-empty="text" data-i18n="teacherClasses.empty.activeClasses">还没有正在使用的班级。</p>
+        </template>
+
+        <template id="teacher-class-card-template">
+          <div class="class-card">
+            <h3 data-class-card="name"></h3>
+            <p data-class-card="location"></p>
+            <p><span data-i18n="teacherClasses.classes.classCodeLabel">班级码：</span><span class="class-code" data-class-card="code"></span></p>
+            <p><span data-i18n="teacherClasses.classes.studentLabel">学生：</span><span data-class-card="student-count"></span></p>
+            <div class="actions">
+              <button type="button" data-view-class="" data-i18n="common.actions.viewStudents">查看学生</button>
+              <button type="button" data-action="archive" data-i18n="common.actions.archive">归档</button>
+              <button type="button" data-action="restore" data-i18n="common.actions.restore">恢复</button>
+              <button class="danger-button" type="button" data-action="delete" data-i18n="common.actions.delete">删除</button>
+            </div>
+          </div>
+        </template>
+
+        <template id="teacher-class-detail-empty-template">
+          <p class="teacher-empty" data-i18n="teacherClasses.empty.detail">选择一个班级查看学生。</p>
+        </template>
+
+        <template id="teacher-class-detail-template">
+          <div class="teacher-detail-content">
+            <h3 data-class-detail="name"></h3>
+            <p><span data-i18n="teacherClasses.classes.classCodeLabel">班级码：</span><span class="class-code" data-class-detail="code"></span></p>
+            <table class="student-table">
+              <thead>
+                <tr>
+                  <th data-i18n="teacherClasses.detail.username">账号</th>
+                  <th data-i18n="teacherClasses.detail.realName">姓名</th>
+                  <th data-i18n="teacherClasses.detail.touchedCount">打开关卡</th>
+                  <th data-i18n="teacherClasses.detail.averageProgress">平均进度</th>
+                  <th data-i18n="teacherClasses.detail.lastOpened">最近打开</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </template>
+
+        <template id="teacher-class-student-row-template">
+          <tr>
+            <td data-student-row="username"></td>
+            <td data-student-row="real-name"></td>
+            <td data-student-row="touched-count"></td>
+            <td data-student-row="average-progress"></td>
+            <td data-student-row="last-opened"></td>
+          </tr>
+        </template>
+
+        <template id="teacher-class-detail-empty-row-template">
+          <tr>
+            <td colspan="5" data-i18n="teacherClasses.detail.emptyRow">还没有学生加入这个班级。</td>
+          </tr>
+        </template>
+
+        <template id="teacher-batch-preview-empty-template">
+          <p class="teacher-empty" data-i18n="teacherClasses.empty.batchPreview">点击预览检查后，这里会显示学生账号检查结果。</p>
+        </template>
+
+        <template id="teacher-batch-preview-table-template">
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th data-i18n="teacherClasses.batch.row">行</th>
+                <th>Username</th>
+                <th>Real Name</th>
+                <th>School</th>
+                <th>Province</th>
+                <th data-i18n="teacherClasses.batch.check">检查</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </template>
+
+        <template id="teacher-batch-preview-row-template">
+          <tr>
+            <td data-batch-row="row-number"></td>
+            <td data-batch-row="username"></td>
+            <td data-batch-row="real-name"></td>
+            <td data-batch-row="school"></td>
+            <td data-batch-row="province"></td>
+            <td data-batch-row="status"></td>
+          </tr>
+        </template>
+      </section>
