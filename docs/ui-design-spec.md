@@ -339,16 +339,26 @@ tiny sparkles; front view. Transparent background, centered.
 
 ## 9. 技术落地方案
 
-**CSS 分层与加载顺序**
+**CSS 分层与加载顺序**（实际落地）
 ```
-tokens.css → base.css → ui/index.css → layout/index.css → pages/*.css
+tokens.css → base.css → ui/index.css → pages/*.css
 ```
+清晰的独立文件夹分类：
+```
+frontend/css/
+├── tokens.css          # 设计令牌（唯一真源）
+├── base.css            # 基座：reset + 排版 + 通用工具类
+├── ui/                 # 组件库（button/panel/seal/meter/node/input/mascot + index）
+└── pages/              # 页面样式（intro/auth/quest-map/lesson/
+                        #   student-classes/teacher-classes/admin）
+```
+旧的 10 个散乱 CSS 已全部删除；美术源材料归档在项目根 `art-source/`。
 
-**图片接入**：路径集中在 `tokens.css` 的 `--img-*` 变量；占位槽用 `data-img-slot` 标注；真图到位改变量即可。
+**图片接入**：路径集中在 `tokens.css` 的 `--img-*` 变量；真图放入 `frontend/assets/generated-aiw/` 同名文件即可全局升级。
 
-**JS 助手（无框架）**：`js/ui/toast.js`、`modal.js`、`reward.js`、`mascot.js`（P2/P4 实现）。
+**开场过场页**：`js/intro.js` + `css/pages/intro.css`，全屏纯图（`intro_splash.jpg`），自动停留 3.2s + 点击提前进入，淡出后显示登录页。
 
-**不改动**：后端 API、数据库字段、i18n 机制（仅改词条文案）。16 关内容迁移是独立的后端任务。
+**不改动**：后端 API、数据库字段、i18n 机制、所有 JS 逻辑与钩子。
 
 ---
 
@@ -356,12 +366,14 @@ tokens.css → base.css → ui/index.css → layout/index.css → pages/*.css
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
-| P0 令牌与基座 | `tokens.css` 全局令牌 | ✅ 本轮完成 |
-| P1 组件库骨架 + 画廊 | `ui/` 核心组件 + `ui-gallery.html` | ✅ 本轮完成 |
-| P2 试点迁移 | 迁移 quest-map（16 关新地图） | 待做 |
-| P3 逐页迁移 | lesson → auth → classes → admin；肢解旧 CSS | 待做 |
-| P4 游戏化增强 | Toast 奖励、解锁动效、智灵互动、音效钩子 | 待做 |
-| 并行·美术 | 按 §6.2 优先级出图，逐张替换占位 | 你来跑图 |
+| P0 令牌与基座 | `tokens.css` 全局令牌 | ✅ 完成 |
+| P1 组件库骨架 + 画廊 | `ui/` 核心组件 + `ui-gallery.html` | ✅ 完成 |
+| P2 试点迁移 | quest-map（16 关新地图） | ✅ 完成 |
+| P3 逐页迁移 | auth / lesson / student-classes / teacher-classes / admin | ✅ 完成 |
+| 开场过场页 | 全屏图片过场 → 登录页 | ✅ 完成 |
+| 收尾清理 | 删旧 CSS、新 base.css、文件夹分类、素材归档 art-source/ | ✅ 完成 |
+| P4 游戏化增强 | Toast 奖励、解锁动效、智灵互动、音效钩子 | 待做（可选） |
+| 并行·美术 | 按 §6.2 优先级替换 generated-aiw 占位素材 | 你来跑图 |
 | 并行·后端 | 24→16 关课程数据迁移方案 | 另行规划 |
 
 > 更新记录
