@@ -127,7 +127,7 @@
           <div class="aiw-lesson__effect-header lesson-effect-header code-editor-header">
             <div>
               <h3 class="ui-panel__title" data-lesson-code="title">网页代码实验</h3>
-              <p class="aiw-lesson__code-hint" data-lesson-code="instructions">编辑代码，点击运行后在新窗口查看结果。</p>
+              <p class="aiw-lesson__code-hint" data-lesson-code="instructions">编辑代码，选中片段后在右侧向 AI 导师提问。</p>
             </div>
             <div class="aiw-lesson__code-actions code-editor-actions">
               <button id="lesson-run-code-button" class="ui-btn ui-btn--gilded" type="button" data-i18n="common.actions.run">运行</button>
@@ -136,7 +136,40 @@
               <span id="lesson-code-save-status" class="code-save-status" data-status="clean"></span>
             </div>
           </div>
-          <div data-lesson-code="editor-slot"></div>
-          <div class="aiw-lesson__feedback lesson-feedback" id="lesson-feedback"></div>
+          <div class="lesson-ide-grid">
+            <section class="lesson-ide-pane lesson-ide-pane--editor" aria-label="代码编辑区">
+              <section class="lesson-game-stage" aria-label="小游戏界面">
+                <div class="lesson-game-stage__toolbar">
+                  <span>小游戏界面</span>
+                  <span id="lesson-game-status">等待运行</span>
+                </div>
+                <iframe id="lesson-game-preview" class="lesson-game-preview" title="小游戏运行界面" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+              </section>
+              <div class="lesson-code-editor-panel" data-lesson-code="editor-slot"></div>
+            </section>
+            <section class="lesson-ide-pane lesson-ide-pane--ai lesson-code-ai" aria-label="人工智能对话">
+                <div class="lesson-code-ai__head">
+                  <span class="ui-mascot ui-mascot--wizard lesson-code-ai__avatar" aria-hidden="true"></span>
+                  <div>
+                    <p class="aiw-lesson__kicker">Aether Guide</p>
+                    <h4>人工智能对话</h4>
+                  </div>
+                </div>
+                <div id="lesson-code-ai-summary" class="lesson-code-ai__summary">
+                  选中代码后，可以直接提问或插入到对话里。
+                </div>
+                <div id="lesson-code-selection-tools" class="lesson-code-selection-tools hidden">
+                  <span id="lesson-code-selection-label">已选中代码</span>
+                  <button id="lesson-ask-selection-button" class="ui-btn ui-btn--gilded ui-btn--sm" type="button">提问</button>
+                  <button id="lesson-insert-selection-button" class="ui-btn ui-btn--wood ui-btn--sm" type="button">插入</button>
+                </div>
+                <div id="lesson-code-ai-messages" class="lesson-code-ai__messages"></div>
+                <form id="lesson-code-ai-form" class="lesson-code-ai__form">
+                  <textarea id="lesson-code-ai-input" class="ui-input ui-input--dark" placeholder="选中代码后提问，或直接描述你想改什么..."></textarea>
+                  <button class="ui-btn ui-btn--gilded" type="submit">发送</button>
+                </form>
+                <div class="aiw-lesson__feedback lesson-feedback" id="lesson-feedback"></div>
+            </section>
+          </div>
         </template>
       </section>

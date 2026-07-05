@@ -9,7 +9,7 @@
   z-index: 90;
   display: grid;
   place-items: center;
-  padding: 32px 24px;
+  padding: 36px 28px;
   overflow: auto;
   color: var(--text-hi);
   font-family: var(--font-body);
@@ -60,14 +60,14 @@
   to   { transform: translateY(-18px); }
 }
 
-/* 舞台栅格：品牌 | 面板 | 卡组 */
+/* 舞台栅格：品牌 | 登录面板；人物以浮层呈现 */
 .aiw-auth__stage {
   position: relative;
   z-index: 1;
-  width: min(1180px, 100%);
+  width: min(1120px, 100%);
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) 400px minmax(0, 0.85fr);
-  gap: 24px;
+  grid-template-columns: minmax(430px, 0.95fr) minmax(440px, 520px);
+  gap: 44px;
   align-items: center;
 }
 
@@ -80,6 +80,7 @@
 .aiw-auth__brand {
   position: relative;
   padding: 8px;
+  z-index: 2;
 }
 
 .aiw-auth__kicker {
@@ -94,22 +95,18 @@
 .aiw-auth__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(38px, 5vw, 64px);
-  line-height: 1.05;
+  font-size: clamp(48px, 5.1vw, 76px);
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: 0;
 }
 
 .aiw-auth__sub {
-  max-width: 360px;
+  max-width: 420px;
   margin: 18px 0 0;
   color: var(--text-mid);
   line-height: 1.7;
   font-size: 16px;
-}
-
-.aiw-auth__owl {
-  position: absolute;
-  right: 12px;
-  bottom: -12px;
 }
 
 .aiw-auth__wizard {
@@ -119,11 +116,14 @@
 /* ---- 面板与表单 ---- */
 .aiw-auth__panel {
   width: 100%;
+  position: relative;
+  z-index: 3;
+  padding: 28px;
 }
 
 .aiw-auth__form {
   display: grid;
-  gap: 10px;
+  gap: 14px;
 }
 
 .aiw-auth__form .ui-field-label { margin-top: 4px; }
@@ -134,6 +134,11 @@
 }
 
 .aiw-auth__password .ui-input { padding-right: 52px; }
+
+.aiw-auth .ui-input {
+  min-height: 54px;
+  font-size: 16px;
+}
 
 .aiw-auth__password-toggle {
   position: absolute;
@@ -157,8 +162,13 @@
 .aiw-auth__actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.aiw-auth__actions .ui-btn {
+  min-height: 54px;
+  font-size: 16px;
 }
 
 .aiw-auth__links {
@@ -199,56 +209,164 @@
 
 .aiw-auth__grid2-full { grid-column: 1 / -1; }
 
-/* ---- 功能介绍卡组 ---- */
-.aiw-auth__deck {
-  display: grid;
-  gap: 12px;
-  align-content: center;
+/* ---- 可拖动导师与点击介绍 ---- */
+.aiw-auth__character {
+  position: absolute;
+  left: 56px;
+  right: auto;
+  bottom: -170px;
+  z-index: 2;
+  width: min(22vw, 230px);
+  min-width: 190px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: grab;
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.62))
+          drop-shadow(0 0 22px rgba(237, 194, 96, 0.25));
+  transition:
+    transform var(--motion-base) var(--ease-soft),
+    filter var(--motion-base) var(--ease-soft);
+  touch-action: none;
 }
 
-.aiw-auth__intro h3 { margin-top: 0; }
-.aiw-auth__intro p { margin: 0; font-size: 14px; }
-
-.aiw-auth__features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.aiw-auth__character:hover,
+.aiw-auth__character:focus-visible {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 24px 38px rgba(0, 0, 0, 0.68))
+          drop-shadow(0 0 30px rgba(255, 226, 156, 0.36));
+  outline: none;
 }
 
-.aiw-auth__features article {
-  padding: 14px;
-  font-size: 13px;
+.aiw-auth__character.is-dragging {
+  cursor: grabbing;
+  transition: none;
 }
 
-.aiw-auth__features b {
+.aiw-auth__character img {
   display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.aiw-auth__dialog {
+  position: absolute;
+  left: 260px;
+  bottom: 250px;
+  z-index: 5;
+  width: min(360px, 36vw);
+  padding: 20px 22px;
+  border: 1px solid rgba(255, 226, 156, 0.62);
+  border-radius: 28px 30px 30px 10px;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.38), transparent 24%),
+    linear-gradient(145deg, rgba(255, 244, 203, 0.98), rgba(230, 184, 88, 0.96) 58%, rgba(124, 80, 24, 0.96));
   color: var(--ink-900);
-  font-family: var(--font-display);
-  font-size: 15px;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(255, 255, 255, 0.24) inset,
+    0 0 34px rgba(255, 214, 138, 0.34);
+  backdrop-filter: blur(8px);
 }
 
-.aiw-auth__features span {
-  display: block;
-  margin-top: 6px;
-  color: var(--ink-500);
-  line-height: 1.5;
+.aiw-auth__dialog.hidden { display: none; }
+
+.aiw-auth__dialog::after {
+  content: "";
+  position: absolute;
+  left: 34px;
+  bottom: -11px;
+  width: 22px;
+  height: 22px;
+  transform: rotate(45deg);
+  border-right: 1px solid rgba(255, 226, 156, 0.5);
+  border-bottom: 1px solid rgba(255, 226, 156, 0.5);
+  background: linear-gradient(145deg, rgba(230, 184, 88, 0.96), rgba(124, 80, 24, 0.96));
+}
+
+.aiw-auth__dialog::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 241, 196, 0.42), transparent 18%),
+    radial-gradient(circle at 82% 72%, rgba(255, 226, 156, 0.36), transparent 26%);
+  filter: blur(12px);
+  opacity: 0.78;
+}
+
+.aiw-auth__dialog h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  color: var(--ink-900);
+  font-size: 18px;
+}
+
+.aiw-auth__dialog p {
+  margin: 8px 0 0;
+  color: var(--ink-700);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.aiw-auth__dialog b {
+  color: var(--seal-600);
 }
 
 /* ---- 响应式 ---- */
 @media (max-width: 1080px) {
   .aiw-auth__stage {
     grid-template-columns: 1fr;
-    max-width: 520px;
+    max-width: 560px;
   }
   .aiw-auth__stage--register { grid-template-columns: 1fr; }
   .aiw-auth__brand { text-align: center; }
   .aiw-auth__sub { margin-inline: auto; }
-  .aiw-auth__owl { display: none; }
-  .aiw-auth__deck { order: 3; }
+  .aiw-auth__title { font-size: clamp(40px, 10vw, 60px); }
+  .aiw-auth__character {
+    left: auto;
+    right: -64px;
+    bottom: -116px;
+    width: min(38vw, 220px);
+    min-width: 170px;
+  }
+  .aiw-auth__dialog {
+    right: 68px;
+    top: auto;
+    bottom: 126px;
+    width: min(340px, calc(100vw - 52px));
+  }
 }
 
 @media (max-width: 560px) {
   .aiw-auth__actions,
-  .aiw-auth__grid2,
-  .aiw-auth__features { grid-template-columns: 1fr; }
+  .aiw-auth__grid2 { grid-template-columns: 1fr; }
+
+  .aiw-auth__title {
+    font-size: clamp(34px, 11vw, 44px);
+  }
+
+  .aiw-auth__character {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    justify-self: center;
+    width: 190px;
+    margin-top: -12px;
+    order: 3;
+  }
+
+  .aiw-auth__dialog {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    order: 4;
+  }
+
+  .aiw-auth__dialog::after { display: none; }
 }

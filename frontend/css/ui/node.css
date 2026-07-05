@@ -106,7 +106,7 @@
 
 /* ---- 状态：锁定 ---- */
 .ui-node--locked {
-  cursor: not-allowed;
+  cursor: pointer;
 }
 
 .ui-node--locked .ui-node__disc {

@@ -110,7 +110,7 @@ const fallbackLessons = levelNames.map((skill, index) => {
           language: "web",
           run_mode: "new_window",
           title: "网页代码实验",
-          instructions: "分别编辑 HTML、CSS 和 JS，点击运行后在新窗口查看结果。",
+          instructions: "分别编辑 HTML、CSS 和 JS，点击运行后在右侧实时预览结果。",
           ...starterParts(title)
         }
   };

@@ -173,7 +173,13 @@ def frame_glow(im: Image.Image, color=(255, 218, 137, 170), blur=18) -> Image.Im
     return Image.alpha_composite(glow, im)
 
 
-def make_background(ref_name: str, title: str, tone: tuple[int, int, int], size=(1920, 1080)) -> Image.Image:
+def make_background(
+    ref_name: str,
+    title: str,
+    tone: tuple[int, int, int],
+    size=(1920, 1080),
+    show_title: bool = False,
+) -> Image.Image:
     im = cover(REF / ref_name, size, dim=50, blur=1.2)
     tint = Image.new("RGBA", size, (*tone, 36))
     im = Image.alpha_composite(im, tint)
@@ -187,8 +193,9 @@ def make_background(ref_name: str, title: str, tone: tuple[int, int, int], size=
         a = int(80 * (i / size[1]) ** 2)
         gd.line((0, i, size[0], i), fill=(0, 0, 0, a))
     im = Image.alpha_composite(im, grad)
-    d = ImageDraw.Draw(im)
-    d.text((54, 52), title, font=cn(42), fill=(245, 224, 176, 180))
+    if show_title:
+        d = ImageDraw.Draw(im)
+        d.text((54, 52), title, font=cn(42), fill=(245, 224, 176, 180))
     return im
 
 
@@ -583,7 +590,7 @@ def generate_assets() -> None:
 
     # P0 style samples.
     save_asset(
-        make_background("aiw_existing_entry.png", "AI 魔法师 · 风格样张", (50, 32, 18)),
+        make_background("aiw_existing_entry.png", "AI 魔法师 · 风格样张", (50, 32, 18), show_title=True),
         "00_style/aiw_style_reference_screen.png",
         "style_reference_screen",
         "00_style",

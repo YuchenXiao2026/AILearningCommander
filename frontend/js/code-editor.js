@@ -75,6 +75,27 @@ export async function mountCodeEditor(textarea, options = {}) {
     getValue() {
       return view.state.doc.toString();
     },
+    getSelectedText() {
+      const range = view.state.selection.main;
+      if (range.empty) return "";
+      return view.state.doc.sliceString(range.from, range.to);
+    },
+    insertText(text) {
+      const range = view.state.selection.main;
+      view.dispatch({
+        changes: {
+          from: range.from,
+          to: range.to,
+          insert: text || ""
+        },
+        selection: {
+          anchor: range.from + String(text || "").length
+        }
+      });
+      textarea.value = view.state.doc.toString();
+      options.onChange?.(textarea.value);
+      view.focus();
+    },
     setLanguage(nextLanguage) {
       view.dispatch({
         effects: language.reconfigure(getLanguageExtension(modules, nextLanguage))

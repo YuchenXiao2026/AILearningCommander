@@ -19,6 +19,8 @@ const changePasswordButton = document.querySelector("#change-password-button");
 const backToLoginFromPasswordButton = document.querySelector("#back-to-login-from-password-button");
 const loginPasswordInput = document.querySelector("#login-password");
 const toggleLoginPasswordButton = document.querySelector("#toggle-login-password-button");
+const authCharacterButton = document.querySelector("#auth-character-button");
+const authCharacterDialog = document.querySelector("#auth-character-dialog");
 const BROWSER_SESSION_KEY = "aiCommanderLoggedInThisBrowserSession";
 
 const messages = {
@@ -90,7 +92,138 @@ function clearLocalAuthState() {
   notifyUserChanged(null);
 }
 
+function initAuthCharacter() {
+  if (!authCharacterButton || !authCharacterDialog) return;
+
+  let dragState = null;
+  let suppressNextClick = false;
+
+  function setDialogOpen(open) {
+    if (open) {
+      positionDialog();
+    }
+    authCharacterDialog.classList.toggle("hidden", !open);
+    authCharacterButton.setAttribute("aria-expanded", String(open));
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function positionDialog() {
+    const stage = authCharacterButton.closest(".aiw-auth__stage");
+    if (!stage) return;
+
+    const stageRect = stage.getBoundingClientRect();
+    const authRect = authCharacterButton.closest(".aiw-auth")?.getBoundingClientRect() || stageRect;
+    const buttonRect = authCharacterButton.getBoundingClientRect();
+    const dialogRect = authCharacterDialog.getBoundingClientRect();
+    const dialogWidth = dialogRect.width || 360;
+    const dialogHeight = dialogRect.height || 240;
+    const leftCandidate = buttonRect.left - stageRect.left + buttonRect.width * 0.72;
+    const topCandidate = buttonRect.top - stageRect.top - dialogHeight * 0.42;
+
+    authCharacterDialog.style.left = `${clamp(
+      leftCandidate,
+      authRect.left - stageRect.left + 18,
+      authRect.right - stageRect.left - dialogWidth - 18
+    )}px`;
+    authCharacterDialog.style.top = `${clamp(
+      topCandidate,
+      authRect.top - stageRect.top + 18,
+      authRect.bottom - stageRect.top - dialogHeight - 18
+    )}px`;
+    authCharacterDialog.style.right = "auto";
+    authCharacterDialog.style.bottom = "auto";
+  }
+
+  authCharacterButton.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+
+    const stage = authCharacterButton.closest(".aiw-auth__stage");
+    if (!stage) return;
+
+    const authRect = stage.closest(".aiw-auth")?.getBoundingClientRect() || stage.getBoundingClientRect();
+    const buttonRect = authCharacterButton.getBoundingClientRect();
+
+    dragState = {
+      authRect,
+      offsetX: event.clientX - buttonRect.left,
+      offsetY: event.clientY - buttonRect.top,
+      startX: event.clientX,
+      startY: event.clientY,
+      stage
+    };
+
+    authCharacterButton.classList.add("is-dragging");
+    authCharacterButton.setPointerCapture(event.pointerId);
+  });
+
+  authCharacterButton.addEventListener("pointermove", (event) => {
+    if (!dragState) return;
+
+    const moved = Math.hypot(event.clientX - dragState.startX, event.clientY - dragState.startY);
+    if (moved > 4) {
+      suppressNextClick = true;
+    }
+
+    const stageRect = dragState.stage.getBoundingClientRect();
+    const authRect = dragState.stage.closest(".aiw-auth")?.getBoundingClientRect() || dragState.authRect;
+    const buttonRect = authCharacterButton.getBoundingClientRect();
+    const left = event.clientX - stageRect.left - dragState.offsetX;
+    const top = event.clientY - stageRect.top - dragState.offsetY;
+    const minLeft = authRect.left - stageRect.left + 8;
+    const minTop = authRect.top - stageRect.top + 8;
+    const maxLeft = authRect.right - stageRect.left - buttonRect.width - 8;
+    const maxTop = authRect.bottom - stageRect.top - buttonRect.height - 8;
+
+    authCharacterButton.style.left = `${clamp(left, minLeft, maxLeft)}px`;
+    authCharacterButton.style.top = `${clamp(top, minTop, maxTop)}px`;
+    authCharacterButton.style.right = "auto";
+    authCharacterButton.style.bottom = "auto";
+
+    if (!authCharacterDialog.classList.contains("hidden")) {
+      positionDialog();
+    }
+  });
+
+  function endDrag(event) {
+    if (!dragState) return;
+    dragState = null;
+    authCharacterButton.classList.remove("is-dragging");
+    if (authCharacterButton.hasPointerCapture(event.pointerId)) {
+      authCharacterButton.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  authCharacterButton.addEventListener("pointerup", endDrag);
+  authCharacterButton.addEventListener("pointercancel", endDrag);
+
+  authCharacterButton.addEventListener("click", () => {
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
+
+    setDialogOpen(authCharacterDialog.classList.contains("hidden"));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setDialogOpen(false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (!authCharacterDialog.classList.contains("hidden")) {
+      positionDialog();
+    }
+  });
+}
+
 export function initAuth() {
+  initAuthCharacter();
+
   document.addEventListener("ai:locale-changed", () => {
     renderCurrentUser();
   });

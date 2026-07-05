@@ -6,7 +6,7 @@ import { createLessonUi } from "./lesson-ui.js";
 import { screens, showScreen } from "./screens.js";
 import { getLoggedInUser } from "./state.js";
 
-const TOTAL_LEVELS = 24;
+const TOTAL_LEVELS = 16;
 
 const state = {
   activeLesson: null,
@@ -72,27 +72,42 @@ function renderProgressMap() {
   const student = isStudentUser();
   const completed = new Set(student ? state.lessonProgress.completedLevels || [] : []);
 
-  document.querySelectorAll(".quest-node").forEach((node, index) => {
+  document.querySelectorAll(".ui-node").forEach((node, index) => {
     const levelId = index + 1;
     const unlocked = isLevelUnlocked(levelId);
     const completedLevel = completed.has(levelId);
 
     node.dataset.openLevel = String(levelId);
-    node.disabled = !unlocked;
+    node.disabled = false;
     node.classList.toggle("locked", !unlocked);
+    node.classList.toggle("ui-node--locked", !unlocked);
     node.classList.toggle("completed", completedLevel);
+    node.classList.toggle("ui-node--done", completedLevel);
     node.classList.toggle(
       "active",
       unlocked && !completedLevel && levelId === (student ? state.lessonProgress.unlockedLevel : 1)
     );
-    node.setAttribute("aria-disabled", String(!unlocked));
+    node.classList.toggle(
+      "ui-node--active",
+      unlocked && !completedLevel && levelId === (student ? state.lessonProgress.unlockedLevel : 1)
+    );
+    node.setAttribute("aria-disabled", "false");
   });
 
-  document.querySelectorAll(".level-link").forEach((link) => {
+  document.querySelectorAll(".aiw-map__link").forEach((link) => {
     const levelId = Number(link.querySelector("span")?.textContent.replace(".", ""));
     const unlocked = Number.isInteger(levelId) && isLevelUnlocked(levelId);
+    const completedLevel = completed.has(levelId);
+    link.dataset.openLevel = String(levelId);
     link.classList.toggle("locked", !unlocked);
-    link.classList.toggle("completed", completed.has(levelId));
+    link.classList.toggle("is-locked", !unlocked);
+    link.classList.toggle("completed", completedLevel);
+    link.classList.toggle("is-done", completedLevel);
+    link.classList.toggle(
+      "is-active",
+      unlocked && !completedLevel && levelId === (student ? state.lessonProgress.unlockedLevel : 1)
+    );
+    link.setAttribute("aria-disabled", "false");
   });
 }
 
@@ -139,6 +154,7 @@ const editor = createLessonEditor(state, {
 function renderLesson() {
   if (!state.activeLesson) return;
 
+  screens.lesson.classList.toggle("is-code-mode", isCodeActivity());
   document.querySelector("#lesson-zone").textContent = state.activeLesson.zone;
   document.querySelector("#lesson-title").textContent = state.activeLesson.title;
   document.querySelector("#finish-lesson-button").disabled = !state.quizPassed;
@@ -161,8 +177,6 @@ function renderLesson() {
 }
 
 async function openLesson(levelId) {
-  if (!isLevelUnlocked(levelId)) return;
-
   state.activeLesson = await loadLesson(levelId);
   state.activeTab = "brief";
   state.activeCodeTab = "html";
@@ -194,9 +208,14 @@ async function openLesson(levelId) {
 }
 
 export function initLesson() {
-  document.querySelectorAll(".quest-node").forEach((node, index) => {
-    node.dataset.openLevel = String(index + 1);
-    node.addEventListener("click", () => openLesson(index + 1));
+  document.querySelectorAll(".ui-node, .aiw-map__link").forEach((node, index) => {
+    const levelText = node.querySelector(".ui-node__num, span")?.textContent || "";
+    const levelId = Number(levelText.replace(".", "").trim()) || index + 1;
+    node.dataset.openLevel = String(levelId);
+    node.addEventListener("click", (event) => {
+      event.preventDefault();
+      openLesson(levelId);
+    });
   });
   renderProgressMap();
 

@@ -6,15 +6,14 @@
           <!-- 品牌区 -->
           <div class="aiw-auth__brand">
             <p class="aiw-auth__kicker">Academy of AI Wizards</p>
-            <h1 class="aiw-auth__title ui-text-gilded">AI 魔法师学院</h1>
+            <h1 class="aiw-auth__title ui-text-gilded">AI魔法师学院</h1>
             <p class="aiw-auth__sub">把想法变成可运行的魔法。登录后进入你的 AI 工程训练学院。</p>
-            <span class="ui-mascot ui-mascot--owl ui-mascot--lg ui-mascot--float aiw-auth__owl" aria-hidden="true"></span>
           </div>
 
           <!-- 登录 / 改密面板 -->
           <div class="ui-panel aiw-auth__panel">
             <form id="login-form" class="aiw-auth__form login-form">
-              <h2 class="ui-panel__title">研习者登录</h2>
+              <h2 class="ui-panel__title">魔法师登录</h2>
 
               <label class="ui-field-label" for="login-username">登录账号</label>
               <input
@@ -86,18 +85,24 @@
             </form>
           </div>
 
-          <!-- 功能介绍卡组 -->
-          <aside class="aiw-auth__deck">
-            <section class="ui-card--parchment aiw-auth__intro">
-              <h3>学院简介</h3>
-              <p>面向中学生的 AI 工程训练。每关只解决一个小目标：先想清楚，再让 AI 帮你施法。</p>
-            </section>
-            <div class="aiw-auth__features">
-              <article class="ui-card--parchment"><b>AI 协作造物</b><span>学会下指令，让 AI 产出原型。</span></article>
-              <article class="ui-card--parchment"><b>计算思维训练</b><span>分解、模式、抽象、算法。</span></article>
-              <article class="ui-card--parchment"><b>工程闭环实战</b><span>从需求到测试，再到发布。</span></article>
-              <article class="ui-card--parchment"><b>UI 设计 Skills</b><span>配色、布局、状态、可读性。</span></article>
-            </div>
+          <button
+            id="auth-character-button"
+            class="aiw-auth__character"
+            type="button"
+            aria-label="打开学院介绍"
+            aria-expanded="false"
+            aria-controls="auth-character-dialog"
+          >
+            <img src="/assets/generated-aiw/03_characters/owl_cutout.png" alt="AI 魔法猫头鹰导师">
+          </button>
+
+          <aside id="auth-character-dialog" class="aiw-auth__dialog hidden" aria-label="学院介绍">
+            <h3>学院简介</h3>
+            <p>面向中学生的 AI 工程训练。每关只解决一个小目标：先想清楚，再让 AI 帮你施法。</p>
+            <p><b>AI 协作造物：</b>学会下指令，让 AI 产出原型。</p>
+            <p><b>计算思维训练：</b>分解、模式、抽象、算法。</p>
+            <p><b>工程闭环实战：</b>从需求到测试，再到发布。</p>
+            <p><b>UI 设计 Skills：</b>配色、布局、状态、可读性。</p>
           </aside>
         </div>
       </section>

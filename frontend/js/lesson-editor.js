@@ -29,8 +29,13 @@ export function createLessonEditor(state, helpers) {
 
   let codeEditor = null;
   let suppressCodeDirty = false;
+  let codeSelectionCleanup = null;
 
   function destroyCodeEditor() {
+    if (codeSelectionCleanup) {
+      codeSelectionCleanup();
+      codeSelectionCleanup = null;
+    }
     if (!codeEditor) return;
     codeEditor.destroy();
     codeEditor = null;
@@ -176,11 +181,191 @@ ${state.splitCodeDraft.js}
 </html>`;
   }
 
-  function runHtmlCode(htmlCode) {
-    const blob = new Blob([htmlCode], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    window.open(url, "_blank", "noopener,noreferrer");
-    window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+  function updateCodeInspector(htmlCode = "") {
+    const inspector = document.querySelector("#lesson-code-ai-summary");
+    if (!inspector) return;
+
+    const htmlLines = isSplitWebActivity()
+      ? state.splitCodeDraft.html.split("\n").filter(Boolean).length
+      : htmlCode.split("\n").filter(Boolean).length;
+    const cssLines = isSplitWebActivity() ? state.splitCodeDraft.css.split("\n").filter(Boolean).length : 0;
+    const jsLines = isSplitWebActivity() ? state.splitCodeDraft.js.split("\n").filter(Boolean).length : 0;
+    const hasTitle = /<title[\s>]/i.test(htmlCode);
+    const hasButton = /<button[\s>]/i.test(htmlCode);
+    const hasScript = /<script[\s>]/i.test(htmlCode) || jsLines > 0;
+
+    inspector.innerHTML = `
+      <span><b>HTML</b>${htmlLines} 行结构</span>
+      <span><b>CSS</b>${cssLines || "内联"} 行样式</span>
+      <span><b>JS</b>${jsLines || (hasScript ? "已包含" : "未添加")} 行交互</span>
+      <small>${hasTitle ? "已设置页面标题" : "建议补充 title 标题"} · ${hasButton ? "检测到按钮元素" : "可添加按钮验证交互"} · ${hasScript ? "包含脚本逻辑" : "当前更偏静态页面"}</small>
+    `;
+  }
+
+  function getSelectedCode(editor) {
+    if (codeEditor?.getSelectedText) {
+      return codeEditor.getSelectedText().trim();
+    }
+
+    const start = editor.selectionStart ?? 0;
+    const end = editor.selectionEnd ?? 0;
+    return editor.value.slice(start, end).trim();
+  }
+
+  function renderCodeAiContent(message) {
+    const content = String(message.content ?? "");
+    const blocks = [];
+    let tableRows = [];
+    let listItems = [];
+    let codeLines = [];
+    let inCodeBlock = false;
+
+    function renderInline(value) {
+      return escapeHtml(value)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    }
+
+    function flushTable() {
+      if (!tableRows.length) return;
+      const rows = tableRows
+        .filter((row) => !/^[-\s|:]+$/.test(row))
+        .map((row) => row.split("|").map((cell) => cell.trim()).filter(Boolean));
+      if (rows.length) {
+        const [head, ...body] = rows;
+        blocks.push(`
+          <div class="lesson-code-ai__table">
+            <div class="lesson-code-ai__table-head">${head.map((cell) => `<span>${renderInline(cell)}</span>`).join("")}</div>
+            ${body.map((row) => `<div class="lesson-code-ai__table-row">${row.map((cell) => `<span>${renderInline(cell)}</span>`).join("")}</div>`).join("")}
+          </div>
+        `);
+      }
+      tableRows = [];
+    }
+
+    function flushList() {
+      if (!listItems.length) return;
+      blocks.push(`<ul>${listItems.map((item) => `<li>${renderInline(item)}</li>`).join("")}</ul>`);
+      listItems = [];
+    }
+
+    function flushCode() {
+      if (!inCodeBlock) return;
+      blocks.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+      inCodeBlock = false;
+      codeLines = [];
+    }
+
+    content.split(/\r?\n/).forEach((line) => {
+      if (line.trim().startsWith("```")) {
+        if (inCodeBlock) {
+          flushCode();
+        } else {
+          flushTable();
+          flushList();
+          inCodeBlock = true;
+          codeLines = [];
+        }
+        return;
+      }
+
+      if (inCodeBlock) {
+        codeLines.push(line);
+        return;
+      }
+
+      if (/^\s*\|.+\|\s*$/.test(line)) {
+        flushList();
+        tableRows.push(line);
+        return;
+      }
+
+      const listMatch = line.match(/^\s*[-*]\s+(.+)$/);
+      if (listMatch) {
+        flushTable();
+        listItems.push(listMatch[1]);
+        return;
+      }
+
+      flushTable();
+      flushList();
+      const cleanLine = line.trim();
+      if (cleanLine) {
+        blocks.push(`<p>${renderInline(cleanLine.replace(/^#{1,4}\s+/, ""))}</p>`);
+      }
+    });
+
+    flushCode();
+    flushTable();
+    flushList();
+
+    return blocks.join("");
+  }
+
+  function renderCodeAiMessages() {
+    const messagesNode = document.querySelector("#lesson-code-ai-messages");
+    if (!messagesNode) return;
+
+    messagesNode.innerHTML = state.chatMessages
+      .map((message) => `
+        <div class="lesson-code-ai__message lesson-code-ai__message--${escapeHtml(message.role)}">
+          ${renderCodeAiContent(message)}
+        </div>
+      `)
+      .join("");
+    messagesNode.scrollTop = messagesNode.scrollHeight;
+  }
+
+  async function sendCodeAiMessage(content) {
+    const message = content.trim();
+    if (!message) return;
+
+    state.chatMessages = [
+      ...state.chatMessages,
+      { role: "user", content: message },
+      { role: "assistant", content: "AI 正在查看你的代码..." }
+    ].slice(-30);
+    renderCodeAiMessages();
+
+    try {
+      const result = await sendJsonRequest("/api/ai/chat", {
+        lesson: {
+          id: state.activeLesson?.id,
+          title: state.activeLesson?.title,
+          zone: state.activeLesson?.zone,
+          skill: state.activeLesson?.skill,
+          difficulty: state.activeLesson?.difficulty,
+          objective: state.activeLesson?.objective,
+          activeTab: "code"
+        },
+        messages: state.chatMessages.slice(-20)
+      });
+
+      state.chatMessages = [
+        ...state.chatMessages.slice(0, -1),
+        { role: "assistant", content: result.data.reply || "AI 暂时没有返回内容，请再试一次。" }
+      ].slice(-30);
+    } catch (error) {
+      state.chatMessages = [
+        ...state.chatMessages.slice(0, -1),
+        { role: "assistant", content: error.message }
+      ].slice(-30);
+    }
+
+    renderCodeAiMessages();
+  }
+
+  function renderHtmlCode(htmlCode) {
+    const gamePreview = document.querySelector("#lesson-game-preview");
+    const gameStatus = document.querySelector("#lesson-game-status");
+    if (gamePreview) {
+      gamePreview.srcdoc = htmlCode;
+    }
+    if (gameStatus) {
+      gameStatus.textContent = "已更新";
+    }
+    updateCodeInspector(htmlCode);
   }
 
   function handleCodeRunError(editorMode, error) {
@@ -221,7 +406,8 @@ ${state.splitCodeDraft.js}
     const fragment = cloneTemplate("lesson-code-activity-template");
     fragment.querySelector('[data-lesson-code="title"]').textContent = activity.title || "网页代码实验";
     fragment.querySelector('[data-lesson-code="instructions"]').textContent =
-      activity.instructions || "编辑代码，点击运行后在新窗口查看结果。";
+      activity.instructions?.replace("点击运行后在新窗口查看结果", "选中片段后在右侧向 AI 导师提问")
+      || "编辑代码，选中片段后在右侧向 AI 导师提问。";
 
     const editorSlot = fragment.querySelector('[data-lesson-code="editor-slot"]');
     if (editorSlot) {
@@ -233,6 +419,17 @@ ${state.splitCodeDraft.js}
     panel.replaceChildren(fragment);
 
     const editor = document.querySelector("#lesson-code-editor");
+    const selectionTools = document.querySelector("#lesson-code-selection-tools");
+    const selectionLabel = document.querySelector("#lesson-code-selection-label");
+    const aiInput = document.querySelector("#lesson-code-ai-input");
+
+    function refreshSelectionTools() {
+      const selectedCode = getSelectedCode(editor);
+      selectionTools?.classList.toggle("hidden", !selectedCode);
+      if (selectionLabel && selectedCode) {
+        selectionLabel.textContent = `已选中 ${selectedCode.length} 个字符`;
+      }
+    }
 
     function syncEditorValue() {
       setCodeEditorValue(
@@ -248,11 +445,55 @@ ${state.splitCodeDraft.js}
       if (isSplitWebActivity()) {
         state.splitCodeDraft[state.activeCodeTab] = editor.value;
         markCodeDirty();
+        updateCodeInspector(buildSplitWebDocument());
         return;
       }
 
       state.codeDraft = editor.value;
       markCodeDirty();
+      updateCodeInspector(state.codeDraft);
+    });
+
+    const refreshSelectionFromDocument = () => {
+      if (!document.querySelector(".aiw-lesson.is-code-mode")) return;
+      refreshSelectionTools();
+    };
+    editor.addEventListener("mouseup", refreshSelectionTools);
+    editor.addEventListener("keyup", refreshSelectionTools);
+    document.addEventListener("selectionchange", refreshSelectionFromDocument);
+    codeSelectionCleanup = () => {
+      editor.removeEventListener("mouseup", refreshSelectionTools);
+      editor.removeEventListener("keyup", refreshSelectionTools);
+      document.removeEventListener("selectionchange", refreshSelectionFromDocument);
+    };
+
+    document.querySelector("#lesson-insert-selection-button")?.addEventListener("click", () => {
+      const selectedCode = getSelectedCode(editor);
+      if (!selectedCode || !aiInput) return;
+
+      const language = getCodeEditorLanguage();
+      const block = `\n\`\`\`${language}\n${selectedCode}\n\`\`\`\n`;
+      const separator = aiInput.value.trim() ? "\n" : "";
+      aiInput.value = `${aiInput.value}${separator}${block}`.trimStart();
+      aiInput.focus();
+    });
+
+    document.querySelector("#lesson-ask-selection-button")?.addEventListener("click", () => {
+      const selectedCode = getSelectedCode(editor);
+      if (!selectedCode) return;
+
+      sendCodeAiMessage(`请解释这段 ${getCodeEditorLanguage().toUpperCase()} 代码，并指出可以改进的地方：\n\n\`\`\`${getCodeEditorLanguage()}\n${selectedCode}\n\`\`\``);
+    });
+
+    document.querySelector("#lesson-code-ai-form")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!aiInput) return;
+
+      const text = aiInput.value.trim();
+      if (!text) return;
+
+      aiInput.value = "";
+      sendCodeAiMessage(text);
     });
 
     document.querySelector(".code-editor-tabs")?.addEventListener("click", (event) => {
@@ -270,6 +511,7 @@ ${state.splitCodeDraft.js}
 
       codeEditor?.setLanguage(getCodeEditorLanguage());
       syncEditorValue();
+      refreshSelectionTools();
       codeEditor ? codeEditor.focus() : editor.focus();
     });
 
@@ -277,7 +519,7 @@ ${state.splitCodeDraft.js}
       const editorMode = getDraftEditorMode();
       let codeRunDetails = {
         editor_mode: editorMode,
-        run_target: "new_window"
+        run_target: "ai_panel"
       };
 
       if (isSplitWebActivity()) {
@@ -302,7 +544,7 @@ ${state.splitCodeDraft.js}
 
       try {
         const htmlCode = isSplitWebActivity() ? buildSplitWebDocument() : state.codeDraft;
-        runHtmlCode(htmlCode);
+        renderHtmlCode(htmlCode);
       } catch (error) {
         handleCodeRunError(editorMode, error);
         return;
@@ -322,7 +564,7 @@ ${state.splitCodeDraft.js}
         js_code: codeRunDetails.js_code
       }).catch(() => {});
 
-      renderFeedback(["代码已在新窗口运行。"]);
+      renderFeedback(["小游戏界面已更新。选中代码片段后，可以在右侧向 AI 导师提问。"]);
     });
 
     document.querySelector("#lesson-save-code-button").addEventListener("click", () => {
@@ -338,7 +580,8 @@ ${state.splitCodeDraft.js}
       };
       syncEditorValue();
       markCodeDirty();
-      renderFeedback(["代码已重置为本关初始版本。"]);
+      renderHtmlCode(isSplitWebActivity() ? buildSplitWebDocument() : state.codeDraft);
+      renderFeedback(["代码已重置，小游戏界面已同步。"]);
     });
 
     mountCodeEditor(editor, {
@@ -348,11 +591,13 @@ ${state.splitCodeDraft.js}
         if (isSplitWebActivity()) {
           state.splitCodeDraft[state.activeCodeTab] = value;
           markCodeDirty();
+          updateCodeInspector(buildSplitWebDocument());
           return;
         }
 
         state.codeDraft = value;
         markCodeDirty();
+        updateCodeInspector(state.codeDraft);
       }
     })
       .then((mountedEditor) => {
@@ -363,6 +608,7 @@ ${state.splitCodeDraft.js}
         }
 
         codeEditor = mountedEditor;
+        refreshSelectionTools();
       })
       .catch((error) => {
         console.warn("CodeMirror failed to initialize; using textarea fallback.", error);
@@ -370,6 +616,9 @@ ${state.splitCodeDraft.js}
         editor.removeAttribute("aria-hidden");
         editor.removeAttribute("tabindex");
       });
+
+    renderHtmlCode(isSplitWebActivity() ? buildSplitWebDocument() : state.codeDraft);
+    renderCodeAiMessages();
   }
 
   return {

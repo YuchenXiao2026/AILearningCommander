@@ -480,3 +480,616 @@
   .aiw-lesson__actions { justify-content: center; }
   .aiw-lesson__title { white-space: normal; }
 }
+
+/* ---------------------------------------------------------------
+   代码关卡：IDE 工作区
+   --------------------------------------------------------------- */
+.aiw-lesson.is-code-mode {
+  overflow: hidden;
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__workbench {
+  position: relative;
+  display: block;
+  min-height: 0;
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__ai {
+  display: none;
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 8;
+  width: 52px;
+  max-width: min(430px, calc(100vw - 40px));
+  padding: 12px 10px 12px 8px;
+  border: var(--line-gold-faint);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(32, 20, 10, 0.98), rgba(11, 7, 4, 0.98));
+  box-shadow: var(--elev-2);
+  overflow: hidden;
+  transition:
+    width var(--motion-base) var(--ease-soft),
+    box-shadow var(--motion-base) var(--ease-soft);
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__left::before {
+  content: "任务";
+  position: absolute;
+  inset: 12px auto 12px 8px;
+  width: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(201, 154, 63, 0.35);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(255, 224, 149, 0.15), rgba(63, 37, 13, 0.55));
+  color: var(--gold-200);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__left:hover,
+.aiw-lesson.is-code-mode .aiw-lesson__left:focus-within {
+  width: 420px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.62), 0 0 24px rgba(212, 169, 84, 0.22);
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__left:hover::before,
+.aiw-lesson.is-code-mode .aiw-lesson__left:focus-within::before {
+  opacity: 0;
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__tabs,
+.aiw-lesson.is-code-mode .aiw-lesson__content {
+  width: 392px;
+  opacity: 0;
+  transform: translateX(-12px);
+  pointer-events: none;
+  transition:
+    opacity var(--motion-base) var(--ease-soft),
+    transform var(--motion-base) var(--ease-soft);
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__left:hover .aiw-lesson__tabs,
+.aiw-lesson.is-code-mode .aiw-lesson__left:hover .aiw-lesson__content,
+.aiw-lesson.is-code-mode .aiw-lesson__left:focus-within .aiw-lesson__tabs,
+.aiw-lesson.is-code-mode .aiw-lesson__left:focus-within .aiw-lesson__content {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__tabs {
+  flex-wrap: nowrap;
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__tabs button {
+  min-width: 0;
+  padding-inline: 10px;
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__content {
+  background: linear-gradient(180deg, rgba(246, 225, 174, 0.98), rgba(226, 196, 127, 0.98));
+  max-height: none;
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__effect {
+  height: 100%;
+  margin-left: 64px;
+  padding: 14px;
+  border-color: rgba(218, 174, 86, 0.45);
+  background: rgba(13, 9, 7, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(255, 226, 156, 0.08), var(--elev-2);
+}
+
+.aiw-lesson.is-code-mode .aiw-lesson__effect-header {
+  flex: none;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(201, 154, 63, 0.25);
+}
+
+.lesson-ide-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(600px, 1.18fr) minmax(420px, 0.82fr);
+  gap: 12px;
+}
+
+.lesson-ide-pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(201, 154, 63, 0.32);
+  border-radius: var(--radius-md);
+  background: rgba(8, 9, 11, 0.9);
+  overflow: hidden;
+}
+
+.lesson-ide-pane--editor {
+  display: grid;
+  grid-template-rows: minmax(220px, 0.42fr) minmax(320px, 0.58fr);
+  background:
+    linear-gradient(180deg, rgba(32, 21, 9, 0.98), rgba(8, 6, 4, 0.98));
+  border-color: rgba(255, 210, 121, 0.42);
+}
+
+.lesson-game-stage {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(255, 210, 121, 0.34);
+  background:
+    radial-gradient(circle at 22% 0%, rgba(255, 225, 151, 0.16), transparent 34%),
+    linear-gradient(180deg, rgba(35, 22, 9, 0.96), rgba(10, 8, 5, 0.96));
+}
+
+.lesson-game-stage__toolbar {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(201, 154, 63, 0.28);
+  color: var(--gold-100);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.lesson-game-stage__toolbar span:last-child {
+  color: var(--text-low);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+.lesson-game-preview {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: none;
+  background: #fff9e7;
+}
+
+.lesson-code-editor-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #130f08;
+}
+
+.lesson-code-ai {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  padding: 18px;
+  border-color: rgba(255, 226, 156, 0.36);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 226, 156, 0.2), transparent 30%),
+    radial-gradient(circle at 92% 100%, rgba(201, 154, 63, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(38, 26, 12, 0.98), rgba(9, 7, 5, 0.98));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 226, 156, 0.08),
+    inset 0 18px 48px rgba(255, 226, 156, 0.05);
+}
+
+.lesson-code-ai__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lesson-code-ai__avatar {
+  --mascot-size: 46px;
+  flex: none;
+}
+
+.lesson-code-ai__head h4 {
+  margin: 0;
+  color: var(--gold-100);
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+}
+
+.lesson-code-ai__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid rgba(201, 154, 63, 0.28);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 235, 180, 0.07);
+  color: var(--text-mid);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lesson-code-ai__summary span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.lesson-code-ai__summary b {
+  color: var(--gold-200);
+  font-family: var(--font-mono);
+}
+
+.lesson-code-ai__summary small {
+  flex-basis: 100%;
+  color: var(--gold-200);
+}
+
+.lesson-code-selection-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border: 1px solid rgba(250, 204, 21, 0.36);
+  border-radius: var(--radius-sm);
+  background: rgba(250, 204, 21, 0.1);
+  color: var(--gold-100);
+  font-size: 12px;
+}
+
+.lesson-code-selection-tools.hidden {
+  display: none;
+}
+
+.lesson-code-selection-tools span {
+  margin-right: auto;
+}
+
+.lesson-code-ai__messages {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(201, 154, 63, 0.24);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(180deg, rgba(6, 4, 2, 0.74), rgba(0, 0, 0, 0.46));
+}
+
+.lesson-code-ai__message {
+  max-width: 88%;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.lesson-code-ai__message p {
+  margin: 0 0 8px;
+}
+
+.lesson-code-ai__message p:last-child,
+.lesson-code-ai__message ul:last-child,
+.lesson-code-ai__message pre:last-child {
+  margin-bottom: 0;
+}
+
+.lesson-code-ai__message ul {
+  margin: 0 0 8px;
+  padding-left: 1.25em;
+}
+
+.lesson-code-ai__message code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 226, 156, 0.16);
+  color: var(--gold-100);
+  font-family: var(--font-mono);
+}
+
+.lesson-code-ai__message pre {
+  margin: 0 0 8px;
+  padding: 9px 10px;
+  overflow: auto;
+  border: 1px solid rgba(201, 154, 63, 0.25);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.34);
+}
+
+.lesson-code-ai__table {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.lesson-code-ai__table-head,
+.lesson-code-ai__table-row {
+  display: grid;
+  grid-template-columns: minmax(72px, 0.45fr) minmax(0, 1fr);
+  gap: 8px;
+  padding: 7px 8px;
+  border: 1px solid rgba(201, 154, 63, 0.22);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 226, 156, 0.06);
+}
+
+.lesson-code-ai__table-head {
+  color: var(--gold-100);
+  font-family: var(--font-display);
+}
+
+.lesson-code-ai__message--assistant,
+.lesson-code-ai__message--system {
+  align-self: flex-start;
+  border: 1px solid rgba(255, 226, 156, 0.28);
+  background: linear-gradient(180deg, rgba(69, 48, 21, 0.96), rgba(28, 19, 9, 0.96));
+  color: var(--text-hi);
+}
+
+.lesson-code-ai__message--user {
+  align-self: flex-end;
+  border: 1px solid rgba(255, 226, 156, 0.5);
+  background: linear-gradient(180deg, rgba(255, 229, 161, 0.98), rgba(201, 154, 63, 0.98));
+  color: #3a2708;
+}
+
+.lesson-code-ai__form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.lesson-code-ai__form textarea {
+  min-height: 58px;
+  max-height: 120px;
+  resize: vertical;
+}
+
+.lesson-ide-pane--explain {
+  padding: 14px;
+  background:
+    linear-gradient(180deg, rgba(31, 26, 18, 0.98), rgba(14, 11, 8, 0.98));
+}
+
+.lesson-ide-pane--explain h4 {
+  margin: 0 0 10px;
+  color: var(--gold-100);
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+
+.lesson-code-explain {
+  display: grid;
+  gap: 12px;
+  color: var(--text-mid);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lesson-code-explain p,
+.lesson-code-explain ul,
+.lesson-code-explain dl {
+  margin: 0;
+}
+
+.lesson-code-explain dl {
+  display: grid;
+  gap: 8px;
+}
+
+.lesson-code-explain dl > div {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 9px;
+  border: 1px solid rgba(201, 154, 63, 0.22);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 235, 180, 0.06);
+}
+
+.lesson-code-explain dt {
+  color: var(--gold-200);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.lesson-code-explain dd {
+  margin: 0;
+  color: var(--text-hi);
+}
+
+.lesson-code-explain ul {
+  padding-left: 1.2em;
+}
+
+.lesson-code-explain li {
+  margin-bottom: 6px;
+}
+
+.lesson-ide-pane--explain .lesson-feedback {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(201, 154, 63, 0.22);
+  color: #facc15;
+}
+
+.aiw-lesson.is-code-mode .code-editor-tabs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 10px 0;
+  background: rgba(19, 15, 8, 0.96);
+}
+
+.aiw-lesson.is-code-mode .code-editor-tabs button {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 210, 121, 0.34);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: rgba(47, 31, 12, 0.95);
+  color: var(--text-mid);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.aiw-lesson.is-code-mode .code-editor-tabs button.active {
+  background: linear-gradient(180deg, #fff0bf, #c99737);
+  border-color: var(--gold-500);
+  color: #3a2708;
+}
+
+.aiw-lesson.is-code-mode [data-lesson-code="editor-slot"] {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.aiw-lesson.is-code-mode .lesson-code-editor {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-top: 1px solid rgba(255, 210, 121, 0.28);
+  border-radius: 0;
+  background: #130f08;
+  color: #fff2cc;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  resize: none;
+}
+
+.aiw-lesson.is-code-mode .lesson-code-editor::selection {
+  background: rgba(250, 204, 21, 0.32);
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .cm-editor {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: #130f08;
+  color: #fff2cc;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .cm-scroller {
+  font-family: var(--font-mono);
+  line-height: 1.7;
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .cm-content {
+  padding: 14px 0;
+  caret-color: #facc15;
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .cm-gutters {
+  background: #f4dfad;
+  color: #5a3b10;
+  border-right: 1px solid rgba(201, 154, 63, 0.75);
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .cm-activeLine,
+.aiw-lesson.is-code-mode .lesson-codemirror .cm-activeLineGutter {
+  background: rgba(255, 226, 156, 0.14);
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .cm-selectionBackground,
+.aiw-lesson.is-code-mode .lesson-codemirror .cm-focused .cm-selectionBackground {
+  background: rgba(250, 204, 21, 0.28);
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .cm-line {
+  padding-inline: 12px;
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .ͼ5,
+.aiw-lesson.is-code-mode .lesson-codemirror .ͼ6 {
+  color: #f7c96d;
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .ͼ7,
+.aiw-lesson.is-code-mode .lesson-codemirror .ͼ8 {
+  color: #ffe6a5;
+}
+
+.aiw-lesson.is-code-mode .lesson-codemirror .ͼ9,
+.aiw-lesson.is-code-mode .lesson-codemirror .ͼa {
+  color: #d59b3a;
+}
+
+@media (max-width: 1280px) {
+  .lesson-ide-grid {
+    grid-template-columns: minmax(480px, 1fr) minmax(360px, 0.8fr);
+  }
+}
+
+@media (max-width: 1080px) {
+  .aiw-lesson.is-code-mode {
+    overflow: auto;
+  }
+
+  .aiw-lesson.is-code-mode .aiw-lesson__workbench {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .aiw-lesson.is-code-mode .aiw-lesson__left {
+    position: relative;
+    width: auto;
+    max-width: none;
+  }
+
+  .aiw-lesson.is-code-mode .aiw-lesson__left::before {
+    display: none;
+  }
+
+  .aiw-lesson.is-code-mode .aiw-lesson__tabs,
+  .aiw-lesson.is-code-mode .aiw-lesson__content {
+    width: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .aiw-lesson.is-code-mode .aiw-lesson__effect {
+    margin-left: 0;
+    min-height: 760px;
+  }
+
+  .lesson-ide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-ide-pane {
+    min-height: 260px;
+  }
+
+  .lesson-ide-pane--editor {
+    min-height: 420px;
+  }
+}
