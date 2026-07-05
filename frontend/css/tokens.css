@@ -1,0 +1,128 @@
+/* ============================================================
+   Codex Arcanum · Design Tokens（古卷学院 · 设计令牌 v0.2）
+   基准：「AI 魔法师」关键艺术图 —— 暗色殿堂 + 鎏金圣光
+   本文件是全站唯一的令牌来源；主题切换只改令牌值。
+   ============================================================ */
+
+:root {
+  /* ---- 殿堂暗底 Hall（暖黑，页面与面板基调） ---- */
+  --hall-950: #0b0704;
+  --hall-900: #150e08;
+  --hall-800: #1f150c;
+  --hall-700: #2a1d11;
+  --hall-600: #382818;
+
+  /* ---- 鎏金 Gold（标题 / 主按钮 / 重要边框） ---- */
+  --gold-100: #fdf6dd;
+  --gold-200: #f8e7b4;
+  --gold-300: #f0d489;
+  --gold-400: #e3ba5e;
+  --gold-500: #c99a3f;
+  --gold-600: #a87a2a;
+  --gold-700: #7d5a1e;
+  --grad-gilded: linear-gradient(180deg, #fff7dd 0%, #f4dd9b 42%, #caa04d 72%, #96712c 100%);
+
+  /* ---- 暗底文字 Text on hall ---- */
+  --text-hi: #f7ecd2;
+  --text-mid: #d9c092;
+  --text-low: #a58a5f;
+  --text-faint: #7a6547;
+
+  /* ---- 羊皮纸 Paper（内容承载面：正文 / 地图 / 表格） ---- */
+  --paper-100: #f2e7c9;
+  --paper-200: #e8d7ae;
+  --paper-300: #d9c28f;
+  --paper-400: #c3a76f;
+
+  /* ---- 纸上墨色 Ink on paper ---- */
+  --ink-900: #2a1c0f;
+  --ink-700: #46311d;
+  --ink-500: #6a4f30;
+  --ink-300: #8d7350;
+
+  /* ---- 蜡封红 Seal（危险操作 / 蜡封徽记底） ---- */
+  --seal-600: #6d1a17;
+  --seal-500: #8f2320;
+  --seal-400: #b03a30;
+
+  /* ---- 语义 Semantic ---- */
+  --herb-500: #9dbb62;   /* 成功 · 暗底 */
+  --herb-700: #66823a;   /* 成功 · 纸面 */
+  --amber-500: #e0a13a;  /* 警示 */
+
+  /* ---- 以太辉光 Aether（AI / 魔法能量，暖白金） ---- */
+  --aether-core: #ffefc4;
+  --aether-glow: rgba(255, 226, 156, 0.55);
+  --candle-soft: rgba(255, 206, 118, 0.32);
+
+  /* ---- 字体 ---- */
+  --font-display: "Cinzel", "Noto Serif SC", serif;
+  --font-body: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-script: "Ma Shan Zheng", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* ---- 间距 ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-8: 48px;
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  /* ---- 阴影 / 辉光 / 描线 ---- */
+  --elev-1: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --elev-2: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --glow-candle: 0 0 24px var(--candle-soft);
+  --glow-aether: 0 0 18px var(--aether-glow);
+  --line-gold: 1px solid rgba(201, 154, 63, 0.45);
+  --line-gold-faint: 1px solid rgba(201, 154, 63, 0.22);
+
+  /* ---- 动效 ---- */
+  --motion-fast: 120ms;
+  --motion-base: 220ms;
+  --motion-slow: 420ms;
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* ---- 图片槽映射（真图到位后改这里即可全局生效） ---- */
+  --img-auth-hall: none;      /* url("../assets/images/backgrounds/auth-hall.jpg") */
+  --img-great-map: none;      /* url("../assets/images/backgrounds/great-map.jpg") */
+  --img-oracle-idle: none;    /* url("../assets/images/characters/oracle-idle.png") */
+  --img-oracle-happy: none;   /* url("../assets/images/characters/oracle-happy.png") */
+  --img-oracle-think: none;   /* url("../assets/images/characters/oracle-think.png") */
+  --img-node-vol1: none;      /* url("../assets/images/icons/node-vol1.png") */
+  --img-node-vol2: none;      /* url("../assets/images/icons/node-vol2.png") */
+  --img-node-vol3: none;      /* url("../assets/images/icons/node-vol3.png") */
+  --img-node-vol4: none;      /* url("../assets/images/icons/node-vol4.png") */
+  --img-node-trial: none;     /* url("../assets/images/icons/node-trial-gate.png") */
+  --img-dome-orb: none;       /* url("../assets/images/icons/dome-orb.png") */
+  --img-paper-grain: none;    /* url("../assets/textures/paper-grain.png") */
+}
+
+/* ---- 主题：日光大殿（提亮一档） ---- */
+body[data-theme="day"] {
+  --hall-950: #171009;
+  --hall-900: #221810;
+  --hall-800: #2e2115;
+  --hall-700: #3b2c1c;
+  --hall-600: #4a3826;
+  --text-hi: #fdf4de;
+  --text-mid: #e5cfa4;
+  --candle-soft: rgba(255, 214, 138, 0.42);
+}
+
+/* ---- 主题：星夜档案馆（更深、辉光更亮） ---- */
+body[data-theme="night"] {
+  --hall-950: #060402;
+  --hall-900: #0d0805;
+  --hall-800: #150e08;
+  --hall-700: #1e1409;
+  --hall-600: #2a1d10;
+  --aether-glow: rgba(255, 230, 168, 0.7);
+  --candle-soft: rgba(255, 200, 105, 0.26);
+}

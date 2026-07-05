@@ -1,0 +1,111 @@
+/* ============================================================
+   ui/panel.css · 殿堂面板 & 羊皮纸卡片
+   ============================================================ */
+
+/* ---- 殿堂面板（暗底 + 金描边 + 内嵌双框） ---- */
+.ui-panel {
+  position: relative;
+  padding: var(--space-5);
+  background: linear-gradient(180deg, var(--hall-700), var(--hall-800) 65%, var(--hall-900));
+  border: var(--line-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-2);
+  color: var(--text-hi);
+}
+
+/* 内嵌第二道细金框，营造"双层镶边"仪式感 */
+.ui-panel::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: var(--line-gold-faint);
+  border-radius: calc(var(--radius-lg) - 4px);
+  pointer-events: none;
+}
+
+.ui-panel__title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  background: var(--grad-gilded);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ui-panel__body {
+  font-family: var(--font-body);
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+/* ---- 羊皮纸卡片（内容承载面：长文可读性优先） ---- */
+.ui-card--parchment {
+  position: relative;
+  padding: var(--space-5);
+  background:
+    var(--img-paper-grain),
+    linear-gradient(160deg, var(--paper-100), var(--paper-200) 55%, var(--paper-300));
+  background-blend-mode: multiply;
+  border: 1px solid var(--paper-400);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 0 24px rgba(140, 110, 60, 0.18),
+    var(--elev-1);
+  color: var(--ink-700);
+  font-family: var(--font-body);
+  line-height: 1.8;
+}
+
+.ui-card--parchment h3,
+.ui-card--parchment .ui-card__title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--ink-900);
+  border-bottom: 1px solid rgba(106, 79, 48, 0.35);
+  padding-bottom: var(--space-2);
+  letter-spacing: 0.06em;
+}
+
+/* 稀有辉光变体（奖励 / 试炼通过展示） */
+.ui-card--rare {
+  box-shadow: var(--glow-candle), var(--elev-2);
+  border-color: var(--gold-500);
+}
+
+.ui-card--epic {
+  box-shadow: var(--glow-aether), var(--elev-2);
+  border-color: var(--gold-300);
+}
+
+/* ---- 图片占位槽（真图到位前的开发占位） ---- */
+.ui-img-slot {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  border: 2px dashed rgba(201, 154, 63, 0.5);
+  border-radius: var(--radius-md);
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(201, 154, 63, 0.06) 0 12px,
+      transparent 12px 24px);
+  color: var(--text-low);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+  padding: var(--space-3);
+  line-height: 1.6;
+}
+
+.ui-img-slot::before {
+  content: "🖼 " attr(data-img-slot);
+  display: block;
+  color: var(--gold-400);
+}
+
+.ui-img-slot::after {
+  content: attr(data-img-size);
+  display: block;
+}

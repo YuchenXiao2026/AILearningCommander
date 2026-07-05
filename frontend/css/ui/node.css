@@ -1,0 +1,144 @@
+/* ============================================================
+   ui/node.css · 关卡节点（普通 / 试炼门）+ 状态
+   状态：locked / active / done ；类型：普通 / trial 试炼
+   ============================================================ */
+
+.ui-node {
+  --node-size: 84px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--node-size);
+  height: var(--node-size);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-display);
+  color: var(--text-hi);
+  transition: transform var(--motion-base) var(--ease-soft);
+}
+
+/* 底座圆盘 */
+.ui-node__disc {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--hall-600), var(--hall-900));
+  border: 2px solid var(--gold-700);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), var(--elev-1);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* 地标图片槽（真图 C1/C4 到位后设背景） */
+.ui-node__art {
+  width: 62%;
+  height: 62%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* 关卡序号 */
+.ui-node__num {
+  position: relative;
+  z-index: 1;
+  font-size: calc(var(--node-size) * 0.30);
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* 关卡小标题 */
+.ui-node__label {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-mid);
+}
+
+/* ---- 状态：已完成 ---- */
+.ui-node--done .ui-node__disc {
+  border-color: var(--gold-400);
+  box-shadow: var(--glow-candle), var(--elev-1);
+}
+
+.ui-node--done .ui-node__num {
+  color: var(--gold-200);
+}
+
+/* ---- 状态：进行中（呼吸辉光 + 上浮） ---- */
+.ui-node--active {
+  transform: translateY(-4px);
+}
+
+.ui-node--active .ui-node__disc {
+  border-color: var(--aether-core);
+  background: radial-gradient(circle at 35% 30%, #4a3418, var(--hall-800));
+  animation: ui-node-pulse 2.2s var(--ease-soft) infinite;
+}
+
+@keyframes ui-node-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--aether-glow), var(--elev-1); }
+  50%      { box-shadow: 0 0 22px 4px var(--aether-glow), var(--elev-1); }
+}
+
+/* ---- 状态：锁定 ---- */
+.ui-node--locked {
+  cursor: not-allowed;
+}
+
+.ui-node--locked .ui-node__disc {
+  filter: grayscale(0.7) brightness(0.55);
+  border-style: dashed;
+  border-color: var(--text-faint);
+}
+
+.ui-node--locked .ui-node__num {
+  color: var(--text-faint);
+}
+
+/* 锁图标 */
+.ui-node--locked .ui-node__num::after {
+  content: "🔒";
+  font-size: 0.7em;
+}
+
+.ui-node:not(.ui-node--locked):hover {
+  transform: translateY(-6px) scale(1.04);
+}
+
+/* ============================================================
+   试炼之门（每卷第 4 关，更大更华丽）
+   ============================================================ */
+.ui-node--trial {
+  --node-size: 108px;
+}
+
+.ui-node--trial .ui-node__disc {
+  border-radius: 44% 44% 8% 8% / 60% 60% 8% 8%; /* 拱门形 */
+  border-width: 3px;
+  background: radial-gradient(circle at 50% 40%, #59401d, var(--hall-900));
+}
+
+/* 试炼门的双环鎏金光晕 */
+.ui-node--trial::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-500);
+  opacity: 0.5;
+}
+
+.ui-node--trial.ui-node--active .ui-node__disc {
+  animation: ui-node-pulse 2.2s var(--ease-soft) infinite;
+}
+
+.ui-node--trial .ui-node__num {
+  font-size: calc(var(--node-size) * 0.26);
+}

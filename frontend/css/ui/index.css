@@ -1,0 +1,48 @@
+/* ============================================================
+   ui/index.css · 组件库汇总入口
+   页面只需引入 tokens.css + 本文件
+   ============================================================ */
+
+@import url("./button.css");
+@import url("./panel.css");
+@import url("./seal.css");
+@import url("./meter.css");
+@import url("./node.css");
+@import url("./input.css");
+
+/* ---- 通用工具 ---- */
+
+/* 鎏金文字（标题用，对标参考图主标题） */
+.ui-text-gilded {
+  background: var(--grad-gilded);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(201, 154, 63, 0.35));
+}
+
+/* 手写引导语（如"点击空白处进入学院"） */
+.ui-text-script {
+  font-family: var(--font-script);
+  color: var(--gold-200);
+  letter-spacing: 0.25em;
+}
+
+/* 金色分隔线（两端渐隐 + 中心菱形） */
+.ui-divider {
+  position: relative;
+  height: 1px;
+  margin: var(--space-5) 0;
+  background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+}
+
+.ui-divider::after {
+  content: "◆";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 9px;
+  color: var(--gold-400);
+  background: transparent;
+}

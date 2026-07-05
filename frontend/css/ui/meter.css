@@ -1,0 +1,105 @@
+/* ============================================================
+   ui/meter.css · 进度条（学识鎏金 / 灯火暖焰）+ HUD
+   叙事约定：不出现 "XP" 等文字标签，只用图标 + 数字 + 进度。
+   ============================================================ */
+
+/* ---- 通用进度条 ---- */
+.ui-meter {
+  --meter-fill: 0%;
+  position: relative;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--hall-900), var(--hall-800));
+  border: var(--line-gold-faint);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.ui-meter__fill {
+  position: absolute;
+  inset: 2px;
+  width: var(--meter-fill);
+  border-radius: 999px;
+  background: var(--grad-gilded);
+  box-shadow: 0 0 10px var(--candle-soft);
+  transition: width var(--motion-slow) var(--ease-soft);
+}
+
+/* 填充上的流光扫过 */
+.ui-meter__fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: ui-meter-shine 2.6s var(--ease-soft) infinite;
+}
+
+@keyframes ui-meter-shine {
+  to { transform: translateX(100%); }
+}
+
+/* ---- 灯火连击（暖焰填充） ---- */
+.ui-meter--candle .ui-meter__fill {
+  background: linear-gradient(180deg, #ffd98a, #ff9d3c 60%, #e0632a);
+  box-shadow: 0 0 12px rgba(255, 157, 60, 0.6);
+}
+
+/* ---- 以太能量（AI 面板用，暖白金） ---- */
+.ui-meter--aether .ui-meter__fill {
+  background: linear-gradient(180deg, #fff6da, var(--aether-core) 60%, #f0cf86);
+  box-shadow: 0 0 14px var(--aether-glow);
+}
+
+/* ============================================================
+   HUD · 状态显示（墨滴+数字 / 烛火+数字），无文字标签
+   ============================================================ */
+.ui-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: linear-gradient(180deg, var(--hall-700), var(--hall-800));
+  border: var(--line-gold);
+  border-radius: 999px;
+  box-shadow: var(--elev-1);
+}
+
+.ui-hud__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--gold-200);
+}
+
+/* 图标（内联 SVG 通过 currentColor 上色） */
+.ui-hud__icon {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  color: var(--gold-400);
+}
+
+.ui-hud__icon--candle { color: #ff9d3c; }
+
+.ui-hud__value {
+  font-variant-numeric: tabular-nums;
+  min-width: 1.5em;
+  text-align: right;
+}
+
+/* 分隔点 */
+.ui-hud__sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-600);
+  opacity: 0.7;
+}

@@ -1,0 +1,108 @@
+/* ============================================================
+   ui/seal.css · 蜡封徽记（铜 / 银 / 金 / 未获得）
+   纯 CSS 实现；真图 C2 到位后可替换为背景图。
+   ============================================================ */
+
+.ui-seal {
+  --seal-size: 76px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--seal-size);
+  height: var(--seal-size);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: calc(var(--seal-size) * 0.34);
+  user-select: none;
+}
+
+/* 蜡的波浪边（scalloped edge）：外圈用重复圆锥渐变模拟压出的蜡边 */
+.ui-seal::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      var(--seal-wax-dark, #7c4c26) 0deg 12deg,
+      var(--seal-wax, #c98d5e) 12deg 24deg
+    );
+  filter: blur(0.4px);
+  z-index: -1;
+}
+
+/* 主蜡面 */
+.ui-seal {
+  background:
+    radial-gradient(circle at 32% 28%,
+      var(--seal-wax-light, #e2b183),
+      var(--seal-wax, #c98d5e) 55%,
+      var(--seal-wax-dark, #7c4c26));
+  border: 2px solid var(--seal-wax-dark, #7c4c26);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    var(--elev-1);
+  color: var(--seal-wax-dark, #7c4c26);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ---- 三阶 ---- */
+.ui-seal--bronze {
+  --seal-wax-light: #e2b183;
+  --seal-wax: #c98d5e;
+  --seal-wax-dark: #7c4c26;
+}
+
+.ui-seal--silver {
+  --seal-wax-light: #f4f2ea;
+  --seal-wax: #cfccc0;
+  --seal-wax-dark: #8f8c80;
+}
+
+.ui-seal--gold {
+  --seal-wax-light: #fceec0;
+  --seal-wax: #e8c876;
+  --seal-wax-dark: #a87a2a;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.3),
+    var(--glow-candle),
+    var(--elev-1);
+}
+
+/* ---- 未获得（暗石面 + 虚线金框） ---- */
+.ui-seal--locked {
+  background: radial-gradient(circle at 35% 30%, #2e2318, #1a120a 70%);
+  border: 2px dashed rgba(201, 154, 63, 0.4);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  color: var(--text-faint);
+  text-shadow: none;
+}
+
+.ui-seal--locked::before {
+  display: none;
+}
+
+/* ---- 压印入场动画（完成关卡时加 .is-stamping） ---- */
+.ui-seal.is-stamping {
+  animation: ui-seal-stamp var(--motion-slow) var(--ease-soft);
+}
+
+@keyframes ui-seal-stamp {
+  0%   { transform: scale(1.6); opacity: 0; }
+  55%  { transform: scale(0.92); opacity: 1; }
+  75%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* ---- 带说明的组合 ---- */
+.ui-seal-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-mid);
+}

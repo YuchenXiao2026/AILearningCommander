@@ -1,0 +1,130 @@
+/* ============================================================
+   ui/button.css · 按钮（鎏金 / 暗木 / 蜡封）
+   ============================================================ */
+
+.ui-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    filter var(--motion-base) var(--ease-soft),
+    box-shadow var(--motion-base) var(--ease-soft),
+    transform var(--motion-fast) var(--ease-soft);
+}
+
+/* ---- 鎏金主按钮（主 CTA：登录 / 施法 / 完成） ---- */
+.ui-btn--gilded {
+  background: var(--grad-gilded);
+  border-color: var(--gold-700);
+  color: #3a2708;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(125, 90, 30, 0.45),
+    var(--elev-1);
+}
+
+.ui-btn--gilded:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(125, 90, 30, 0.45),
+    var(--glow-candle),
+    var(--elev-1);
+}
+
+.ui-btn--gilded:active {
+  transform: translateY(1px);
+  filter: brightness(0.96);
+  box-shadow:
+    inset 0 2px 4px rgba(90, 60, 15, 0.4),
+    var(--glow-candle);
+}
+
+/* ---- 暗木次按钮 ---- */
+.ui-btn--wood {
+  background: linear-gradient(180deg, #3b2a18, #241708);
+  border: var(--line-gold);
+  color: var(--gold-200);
+  box-shadow: inset 0 1px 0 rgba(240, 212, 137, 0.12), var(--elev-1);
+}
+
+.ui-btn--wood:hover {
+  filter: brightness(1.15);
+  box-shadow: inset 0 1px 0 rgba(240, 212, 137, 0.18), var(--glow-candle), var(--elev-1);
+}
+
+.ui-btn--wood:active {
+  transform: translateY(1px);
+  filter: brightness(0.95);
+}
+
+/* ---- 蜡封危险按钮 ---- */
+.ui-btn--seal {
+  background: linear-gradient(180deg, #a1302a, var(--seal-600));
+  border-color: #4d1210;
+  color: #ffe9d8;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 210, 190, 0.25), var(--elev-1);
+}
+
+.ui-btn--seal:hover {
+  filter: brightness(1.12);
+}
+
+.ui-btn--seal:active {
+  transform: translateY(1px);
+  filter: brightness(0.94);
+}
+
+/* ---- 禁用 ---- */
+.ui-btn:disabled,
+.ui-btn.is-disabled {
+  filter: grayscale(0.55) brightness(0.7);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---- 加载中（余烬环） ---- */
+.ui-btn.is-loading {
+  pointer-events: none;
+  color: transparent !important;
+  text-shadow: none;
+}
+
+.ui-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(58, 39, 8, 0.25);
+  border-top-color: #3a2708;
+  animation: ui-spin 0.8s linear infinite;
+}
+
+.ui-btn--wood.is-loading::after,
+.ui-btn--seal.is-loading::after {
+  border-color: rgba(248, 231, 180, 0.25);
+  border-top-color: var(--gold-200);
+}
+
+@keyframes ui-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- 尺寸变体 ---- */
+.ui-btn--sm { min-height: 34px; padding: 6px 14px; font-size: 14px; }
+.ui-btn--lg { min-height: 54px; padding: 14px 32px; font-size: 18px; }
