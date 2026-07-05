@@ -1,0 +1,914 @@
+[
+  {
+    "id": "style_reference_screen",
+    "category": "00_style",
+    "path": "frontend/assets/generated-aiw/00_style/aiw_style_reference_screen.png",
+    "size": "1920x1080",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: overall style reference. A full title screen style target for the whole UI asset pack.",
+    "notes": ""
+  },
+  {
+    "id": "style_component_sheet",
+    "category": "00_style",
+    "path": "frontend/assets/generated-aiw/00_style/aiw_style_component_sheet.png",
+    "size": "1920x1080",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: component style sheet. Buttons, panels, cards, icons and dialogue bubbles arranged on one artboard.",
+    "notes": ""
+  },
+  {
+    "id": "style_character_sheet",
+    "category": "00_style",
+    "path": "frontend/assets/generated-aiw/00_style/aiw_style_character_sheet.png",
+    "size": "1920x1080",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: character style sheet. AI wizard mentor and magical owl familiar state variants.",
+    "notes": ""
+  },
+  {
+    "id": "entry_hall",
+    "category": "01_backgrounds",
+    "path": "frontend/assets/generated-aiw/01_backgrounds/entry_hall.png",
+    "size": "1920x1080",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: entry_hall. 16:9 background layer, no UI panels and no text.",
+    "notes": ""
+  },
+  {
+    "id": "explore_stellar_corridor",
+    "category": "01_backgrounds",
+    "path": "frontend/assets/generated-aiw/01_backgrounds/explore_stellar_corridor.png",
+    "size": "1920x1080",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: explore_stellar_corridor. 16:9 background layer, no UI panels and no text.",
+    "notes": ""
+  },
+  {
+    "id": "lesson_workspace",
+    "category": "01_backgrounds",
+    "path": "frontend/assets/generated-aiw/01_backgrounds/lesson_workspace.png",
+    "size": "1920x1080",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: lesson_workspace. 16:9 background layer, no UI panels and no text.",
+    "notes": ""
+  },
+  {
+    "id": "role_story_archive",
+    "category": "01_backgrounds",
+    "path": "frontend/assets/generated-aiw/01_backgrounds/role_story_archive.png",
+    "size": "1920x1080",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: role_story_archive. 16:9 background layer, no UI panels and no text.",
+    "notes": ""
+  },
+  {
+    "id": "reward_modal_dim",
+    "category": "01_backgrounds",
+    "path": "frontend/assets/generated-aiw/01_backgrounds/reward_modal_dim.png",
+    "size": "1920x1080",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward_modal_dim. 16:9 background layer, no UI panels and no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_title_gold",
+    "category": "02_titles",
+    "path": "frontend/assets/generated-aiw/02_titles/aiw_title_gold.png",
+    "size": "2400x900",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: luminous title layer. Text layer reading \"AI魔法师\", glowing ornate serif gold typography.",
+    "notes": "Contains title text intentionally."
+  },
+  {
+    "id": "aiw_wizard_idle",
+    "category": "03_characters",
+    "path": "frontend/assets/generated-aiw/03_characters/wizard/aiw_wizard_idle.png",
+    "size": "1536x2048",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: AI wizard mentor idle. Full-body white-haired AI wizard mentor, elegant white-black robe, transparent background.",
+    "notes": "Preview variant derived from provided reference cutout; regenerate as native transparent art for production."
+  },
+  {
+    "id": "aiw_wizard_think",
+    "category": "03_characters",
+    "path": "frontend/assets/generated-aiw/03_characters/wizard/aiw_wizard_think.png",
+    "size": "1536x2048",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: AI wizard mentor think. Full-body white-haired AI wizard mentor, elegant white-black robe, transparent background.",
+    "notes": "Preview variant derived from provided reference cutout; regenerate as native transparent art for production."
+  },
+  {
+    "id": "aiw_wizard_happy",
+    "category": "03_characters",
+    "path": "frontend/assets/generated-aiw/03_characters/wizard/aiw_wizard_happy.png",
+    "size": "1536x2048",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: AI wizard mentor happy. Full-body white-haired AI wizard mentor, elegant white-black robe, transparent background.",
+    "notes": "Preview variant derived from provided reference cutout; regenerate as native transparent art for production."
+  },
+  {
+    "id": "aiw_wizard_speaking",
+    "category": "03_characters",
+    "path": "frontend/assets/generated-aiw/03_characters/wizard/aiw_wizard_speaking.png",
+    "size": "1536x2048",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: AI wizard mentor speaking. Full-body white-haired AI wizard mentor, elegant white-black robe, transparent background.",
+    "notes": "Preview variant derived from provided reference cutout; regenerate as native transparent art for production."
+  },
+  {
+    "id": "aiw_wizard_warning",
+    "category": "03_characters",
+    "path": "frontend/assets/generated-aiw/03_characters/wizard/aiw_wizard_warning.png",
+    "size": "1536x2048",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: AI wizard mentor warning. Full-body white-haired AI wizard mentor, elegant white-black robe, transparent background.",
+    "notes": "Preview variant derived from provided reference cutout; regenerate as native transparent art for production."
+  },
+  {
+    "id": "aiw_owl_idle",
+    "category": "03_characters",
+    "path": "frontend/assets/generated-aiw/03_characters/owl/aiw_owl_idle.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: magical owl familiar idle. Friendly scholar owl familiar made of warm paper and golden light, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_owl_speaking",
+    "category": "03_characters",
+    "path": "frontend/assets/generated-aiw/03_characters/owl/aiw_owl_speaking.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: magical owl familiar speaking. Friendly scholar owl familiar made of warm paper and golden light, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_owl_hint",
+    "category": "03_characters",
+    "path": "frontend/assets/generated-aiw/03_characters/owl/aiw_owl_hint.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: magical owl familiar hint. Friendly scholar owl familiar made of warm paper and golden light, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_owl_success",
+    "category": "03_characters",
+    "path": "frontend/assets/generated-aiw/03_characters/owl/aiw_owl_success.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: magical owl familiar success. Friendly scholar owl familiar made of warm paper and golden light, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_01",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_01_星辉回廊.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 01 星辉回廊. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_02",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_02_数组背包.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 02 数组背包. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_03",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_03_条件之门.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 03 条件之门. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_04",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_04_白金试炼.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 04 白金试炼. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_05",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_05_HTML符文.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 05 HTML符文. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_06",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_06_CSS法阵.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 06 CSS法阵. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_07",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_07_JS微光.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 07 JS微光. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_08",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_08_卷轴试炼.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 08 卷轴试炼. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_09",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_09_循环钟楼.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 09 循环钟楼. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_10",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_10_函数法杖.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 10 函数法杖. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_11",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_11_数据水晶.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 11 数据水晶. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_12",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_12_机关试炼.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 12 机关试炼. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_13",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_13_提示咒语.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 13 提示咒语. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_14",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_14_智灵对话.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 14 智灵对话. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_15",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_15_自动工坊.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 15 自动工坊. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_level_16",
+    "category": "04_landmarks",
+    "path": "frontend/assets/generated-aiw/04_landmarks/aiw_level_16_AI大法师试炼.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: level landmark 16 AI大法师试炼. Isolated ornate academy map landmark icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_overlay_locked",
+    "category": "05_status_overlays",
+    "path": "frontend/assets/generated-aiw/05_status_overlays/aiw_overlay_locked.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: landmark state overlay locked. Transparent overlay for locked, active, completed, or trial state.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_overlay_active",
+    "category": "05_status_overlays",
+    "path": "frontend/assets/generated-aiw/05_status_overlays/aiw_overlay_active.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: landmark state overlay active. Transparent overlay for locked, active, completed, or trial state.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_overlay_completed",
+    "category": "05_status_overlays",
+    "path": "frontend/assets/generated-aiw/05_status_overlays/aiw_overlay_completed.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: landmark state overlay completed. Transparent overlay for locked, active, completed, or trial state.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_overlay_trial_glow",
+    "category": "05_status_overlays",
+    "path": "frontend/assets/generated-aiw/05_status_overlays/aiw_overlay_trial_glow.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: landmark state overlay trial_glow. Transparent overlay for locked, active, completed, or trial state.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_hud_coin",
+    "category": "06_hud",
+    "path": "frontend/assets/generated-aiw/06_hud/aiw_hud_coin.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: HUD icon coin. Small resource icon, readable silhouette, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_hud_star_crystal",
+    "category": "06_hud",
+    "path": "frontend/assets/generated-aiw/06_hud/aiw_hud_star_crystal.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: HUD icon star_crystal. Small resource icon, readable silhouette, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_hud_scroll_page",
+    "category": "06_hud",
+    "path": "frontend/assets/generated-aiw/06_hud/aiw_hud_scroll_page.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: HUD icon scroll_page. Small resource icon, readable silhouette, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_hud_energy",
+    "category": "06_hud",
+    "path": "frontend/assets/generated-aiw/06_hud/aiw_hud_energy.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: HUD icon energy. Small resource icon, readable silhouette, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_hud_plus",
+    "category": "06_hud",
+    "path": "frontend/assets/generated-aiw/06_hud/aiw_hud_plus.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: HUD icon plus. Small resource icon, readable silhouette, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_back",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_back.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon back. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_home",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_home.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon home. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_settings",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_settings.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon settings. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_mail",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_mail.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon mail. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_task",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_task.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon task. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_bag",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_bag.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon bag. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_shop",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_shop.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon shop. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_activity",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_activity.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon activity. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_ranking",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_ranking.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon ranking. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_role",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_role.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon role. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_story",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_story.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon story. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_nav_archive",
+    "category": "07_navigation",
+    "path": "frontend/assets/generated-aiw/07_navigation/aiw_nav_archive.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: navigation icon archive. Ornate brass line icon, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_primary_normal",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_primary_normal.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: primary button normal. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_primary_hover",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_primary_hover.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: primary button hover. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_primary_pressed",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_primary_pressed.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: primary button pressed. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_primary_disabled",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_primary_disabled.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: primary button disabled. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_secondary_normal",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_secondary_normal.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: secondary button normal. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_secondary_hover",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_secondary_hover.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: secondary button hover. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_secondary_pressed",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_secondary_pressed.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: secondary button pressed. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_secondary_disabled",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_secondary_disabled.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: secondary button disabled. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_danger_normal",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_danger_normal.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: danger button normal. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_danger_hover",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_danger_hover.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: danger button hover. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_danger_pressed",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_danger_pressed.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: danger button pressed. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_button_danger_disabled",
+    "category": "08_buttons",
+    "path": "frontend/assets/generated-aiw/08_buttons/aiw_button_danger_disabled.png",
+    "size": "1200x320",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: danger button disabled. Empty center button frame for front-end rendered text, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_panel_mission",
+    "category": "09_panels",
+    "path": "frontend/assets/generated-aiw/09_panels/aiw_panel_mission.png",
+    "size": "768x1440",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: UI panel mission. Reusable ornate panel frame, transparent background, no content text in final generation.",
+    "notes": "Preview includes title for visual orientation; production should export textless panel if needed."
+  },
+  {
+    "id": "aiw_panel_code_editor",
+    "category": "09_panels",
+    "path": "frontend/assets/generated-aiw/09_panels/aiw_panel_code_editor.png",
+    "size": "1200x1440",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: UI panel code_editor. Reusable ornate panel frame, transparent background, no content text in final generation.",
+    "notes": "Preview includes title for visual orientation; production should export textless panel if needed."
+  },
+  {
+    "id": "aiw_panel_explain",
+    "category": "09_panels",
+    "path": "frontend/assets/generated-aiw/09_panels/aiw_panel_explain.png",
+    "size": "760x1440",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: UI panel explain. Reusable ornate panel frame, transparent background, no content text in final generation.",
+    "notes": "Preview includes title for visual orientation; production should export textless panel if needed."
+  },
+  {
+    "id": "aiw_panel_voice",
+    "category": "09_panels",
+    "path": "frontend/assets/generated-aiw/09_panels/aiw_panel_voice.png",
+    "size": "768x1440",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: UI panel voice. Reusable ornate panel frame, transparent background, no content text in final generation.",
+    "notes": "Preview includes title for visual orientation; production should export textless panel if needed."
+  },
+  {
+    "id": "aiw_panel_top_bar",
+    "category": "09_panels",
+    "path": "frontend/assets/generated-aiw/09_panels/aiw_panel_top_bar.png",
+    "size": "1920x160",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: UI panel top_bar. Reusable ornate panel frame, transparent background, no content text in final generation.",
+    "notes": "Preview includes title for visual orientation; production should export textless panel if needed."
+  },
+  {
+    "id": "aiw_panel_side_bar",
+    "category": "09_panels",
+    "path": "frontend/assets/generated-aiw/09_panels/aiw_panel_side_bar.png",
+    "size": "360x1440",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: UI panel side_bar. Reusable ornate panel frame, transparent background, no content text in final generation.",
+    "notes": "Preview includes title for visual orientation; production should export textless panel if needed."
+  },
+  {
+    "id": "aiw_card_level_card",
+    "category": "10_cards",
+    "path": "frontend/assets/generated-aiw/10_cards/aiw_card_level_card.png",
+    "size": "720x480",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: card component level_card. Reusable empty card or slot frame, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_card_reward_card",
+    "category": "10_cards",
+    "path": "frontend/assets/generated-aiw/10_cards/aiw_card_reward_card.png",
+    "size": "720x480",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: card component reward_card. Reusable empty card or slot frame, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_card_explain_card",
+    "category": "10_cards",
+    "path": "frontend/assets/generated-aiw/10_cards/aiw_card_explain_card.png",
+    "size": "720x480",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: card component explain_card. Reusable empty card or slot frame, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_card_item_slot",
+    "category": "10_cards",
+    "path": "frontend/assets/generated-aiw/10_cards/aiw_card_item_slot.png",
+    "size": "720x480",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: card component item_slot. Reusable empty card or slot frame, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_card_avatar_frame",
+    "category": "10_cards",
+    "path": "frontend/assets/generated-aiw/10_cards/aiw_card_avatar_frame.png",
+    "size": "720x480",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: card component avatar_frame. Reusable empty card or slot frame, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_card_difficulty_badge",
+    "category": "10_cards",
+    "path": "frontend/assets/generated-aiw/10_cards/aiw_card_difficulty_badge.png",
+    "size": "720x480",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: card component difficulty_badge. Reusable empty card or slot frame, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_dialogue_owl_bubble",
+    "category": "11_dialogue",
+    "path": "frontend/assets/generated-aiw/11_dialogue/aiw_dialogue_owl_bubble.png",
+    "size": "900x300",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: dialogue component owl_bubble. Speech bubble or microphone button asset, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_dialogue_ai_bubble",
+    "category": "11_dialogue",
+    "path": "frontend/assets/generated-aiw/11_dialogue/aiw_dialogue_ai_bubble.png",
+    "size": "900x300",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: dialogue component ai_bubble. Speech bubble or microphone button asset, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_dialogue_user_bubble",
+    "category": "11_dialogue",
+    "path": "frontend/assets/generated-aiw/11_dialogue/aiw_dialogue_user_bubble.png",
+    "size": "900x300",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: dialogue component user_bubble. Speech bubble or microphone button asset, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_dialogue_mic_normal",
+    "category": "11_dialogue",
+    "path": "frontend/assets/generated-aiw/11_dialogue/aiw_dialogue_mic_normal.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: dialogue component mic_normal. Speech bubble or microphone button asset, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_dialogue_mic_active",
+    "category": "11_dialogue",
+    "path": "frontend/assets/generated-aiw/11_dialogue/aiw_dialogue_mic_active.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: dialogue component mic_active. Speech bubble or microphone button asset, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_dialogue_mic_disabled",
+    "category": "11_dialogue",
+    "path": "frontend/assets/generated-aiw/11_dialogue/aiw_dialogue_mic_disabled.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: dialogue component mic_disabled. Speech bubble or microphone button asset, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_progress_progress_bar",
+    "category": "12_progress",
+    "path": "frontend/assets/generated-aiw/12_progress/aiw_progress_progress_bar.png",
+    "size": "1200x220",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: progress component progress_bar. Progress, seal, lock, or selected highlight overlay.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_progress_xp_bar",
+    "category": "12_progress",
+    "path": "frontend/assets/generated-aiw/12_progress/aiw_progress_xp_bar.png",
+    "size": "1200x220",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: progress component xp_bar. Progress, seal, lock, or selected highlight overlay.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_progress_wax_seal",
+    "category": "12_progress",
+    "path": "frontend/assets/generated-aiw/12_progress/aiw_progress_wax_seal.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: progress component wax_seal. Progress, seal, lock, or selected highlight overlay.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_progress_seal_lock",
+    "category": "12_progress",
+    "path": "frontend/assets/generated-aiw/12_progress/aiw_progress_seal_lock.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: progress component seal_lock. Progress, seal, lock, or selected highlight overlay.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_progress_selection_frame",
+    "category": "12_progress",
+    "path": "frontend/assets/generated-aiw/12_progress/aiw_progress_selection_frame.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: progress component selection_frame. Progress, seal, lock, or selected highlight overlay.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_star_crystal",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_star_crystal.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon star_crystal. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_hint_ticket",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_hint_ticket.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon hint_ticket. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_coin",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_coin.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon coin. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_white_rose",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_white_rose.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon white_rose. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_character_shard",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_character_shard.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon character_shard. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_key",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_key.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon key. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_quill",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_quill.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon quill. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_scroll",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_scroll.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon scroll. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_oil_lamp",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_oil_lamp.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon oil_lamp. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_magic_book",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_magic_book.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon magic_book. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_rune_stone",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_rune_stone.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon rune_stone. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_reward_wax_seal",
+    "category": "13_rewards",
+    "path": "frontend/assets/generated-aiw/13_rewards/aiw_reward_wax_seal.png",
+    "size": "512x512",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: reward icon wax_seal. Inventory reward icon, transparent background, no text.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_teacher_default",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_teacher_default.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: teacher role avatar default. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_teacher_selected",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_teacher_selected.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: teacher role avatar selected. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_teacher_locked",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_teacher_locked.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: teacher role avatar locked. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_teacher_speaking",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_teacher_speaking.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: teacher role avatar speaking. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_student_default",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_student_default.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: student role avatar default. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_student_selected",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_student_selected.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: student role avatar selected. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_student_locked",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_student_locked.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: student role avatar locked. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_student_speaking",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_student_speaking.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: student role avatar speaking. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_admin_default",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_admin_default.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: admin role avatar default. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_admin_selected",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_admin_selected.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: admin role avatar selected. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_admin_locked",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_admin_locked.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: admin role avatar locked. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  },
+  {
+    "id": "aiw_avatar_admin_speaking",
+    "category": "14_role_avatars",
+    "path": "frontend/assets/generated-aiw/14_role_avatars/aiw_avatar_admin_speaking.png",
+    "size": "1024x1024",
+    "prompt": "Opulent dark-academia magical museum library game UI, fantasy baroque and Victorian academy style, deep espresso-brown carved wood, champagne-gold ornaments, warm candlelight, floating golden dust, premium storybook game art, transparent background for component assets, no text, no watermark. Asset: admin role avatar speaking. Circular fantasy academy role avatar, transparent background.",
+    "notes": ""
+  }
+]
