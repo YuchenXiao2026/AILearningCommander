@@ -1,0 +1,44 @@
+/* ============================================================
+   ui/mascot.css · 吉祥物（智灵猫头鹰 / AI 魔法师）
+   吃 generated-aiw 素材包的状态图；替换同名文件即升级美术。
+   用法：<span class="ui-mascot ui-mascot--owl" data-state="idle"></span>
+   ============================================================ */
+
+.ui-mascot {
+  --mascot-size: 96px;
+  display: inline-block;
+  width: var(--mascot-size);
+  height: var(--mascot-size);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  transition: transform var(--motion-base) var(--ease-soft);
+}
+
+/* 呼吸浮动（AI 在场感） */
+.ui-mascot--float {
+  animation: ui-mascot-float 3.2s var(--ease-soft) infinite alternate;
+}
+
+@keyframes ui-mascot-float {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-8px); }
+}
+
+/* ---- 智灵（猫头鹰）状态 ---- */
+.ui-mascot--owl { background-image: var(--img-owl-idle); }
+.ui-mascot--owl[data-state="speaking"] { background-image: var(--img-owl-speaking); }
+.ui-mascot--owl[data-state="hint"] { background-image: var(--img-owl-hint); }
+.ui-mascot--owl[data-state="success"] { background-image: var(--img-owl-success); }
+
+/* ---- AI 魔法师状态 ---- */
+.ui-mascot--wizard { background-image: var(--img-wizard-idle); }
+.ui-mascot--wizard[data-state="think"] { background-image: var(--img-wizard-think); }
+.ui-mascot--wizard[data-state="happy"] { background-image: var(--img-wizard-happy); }
+.ui-mascot--wizard[data-state="speaking"] { background-image: var(--img-wizard-speaking); }
+.ui-mascot--wizard[data-state="warning"] { background-image: var(--img-wizard-warning); }
+
+/* 立绘尺寸（对话面板用大图） */
+.ui-mascot--lg { --mascot-size: 160px; }
+.ui-mascot--xl { --mascot-size: 240px; }

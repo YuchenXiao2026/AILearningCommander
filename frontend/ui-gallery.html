@@ -126,6 +126,15 @@
       margin-top: 8px;
       justify-self: start;
     }
+    .ui-mascot-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-mid);
+    }
   </style>
 </head>
 <body data-theme="dusk">
@@ -264,16 +273,32 @@
       <p class="tag" style="margin-top:12px;">每卷前 3 关循序渐进 + 第 4 关试炼（拱门大节点）。真实地图会铺在 great-map.jpg 羊皮纸底图上，节点沿 S 形路径分布。</p>
     </section>
 
+    <!-- 吉祥物 -->
+    <section class="sec">
+      <h2>吉祥物 · Mascots（真实素材）</h2>
+      <div class="row" style="gap:28px; align-items:flex-end;">
+        <span class="ui-mascot-item"><span class="ui-mascot ui-mascot--owl ui-mascot--lg ui-mascot--float"></span>智灵 · idle</span>
+        <span class="ui-mascot-item"><span class="ui-mascot ui-mascot--owl ui-mascot--lg" data-state="speaking"></span>speaking</span>
+        <span class="ui-mascot-item"><span class="ui-mascot ui-mascot--owl ui-mascot--lg" data-state="hint"></span>hint</span>
+        <span class="ui-mascot-item"><span class="ui-mascot ui-mascot--owl ui-mascot--lg" data-state="success"></span>success</span>
+      </div>
+      <div class="row" style="gap:28px; align-items:flex-end;">
+        <span class="ui-mascot-item"><span class="ui-mascot ui-mascot--wizard ui-mascot--xl ui-mascot--float"></span>魔法师 · idle</span>
+        <span class="ui-mascot-item"><span class="ui-mascot ui-mascot--wizard ui-mascot--xl" data-state="think"></span>think</span>
+        <span class="ui-mascot-item"><span class="ui-mascot ui-mascot--wizard ui-mascot--xl" data-state="happy"></span>happy</span>
+        <span class="ui-mascot-item"><span class="ui-mascot ui-mascot--wizard ui-mascot--xl" data-state="warning"></span>warning</span>
+      </div>
+      <p class="tag">来自 generated-aiw 素材包；你给的新素材覆盖同名文件即可升级美术。</p>
+    </section>
+
     <!-- 图片占位槽 -->
     <section class="sec">
-      <h2>图片占位槽 · Asset Slots（待出图替换）</h2>
+      <h2>图片占位槽 · Asset Slots（待你的底图替换）</h2>
       <div class="grid">
-        <div class="ui-img-slot" data-img-slot="backgrounds/auth-hall.jpg" data-img-size="2560×1440 · 登录页背景"></div>
-        <div class="ui-img-slot" data-img-slot="backgrounds/great-map.jpg" data-img-size="2560×1600 · 大地图"></div>
-        <div class="ui-img-slot" data-img-slot="characters/oracle-idle.png" data-img-size="1024² · 智灵 AI 导师"></div>
-        <div class="ui-img-slot" data-img-slot="icons/node-trial-gate.png" data-img-size="640² · 试炼之门"></div>
-        <div class="ui-img-slot" data-img-slot="characters/apprentice.png" data-img-size="1024×1536 · 学徒魔法师"></div>
-        <div class="ui-img-slot" data-img-slot="icons/dome-orb.png" data-img-size="800² · 玻璃穹罩法器"></div>
+        <div class="ui-img-slot" data-img-slot="01_backgrounds/entry_hall.png" data-img-size="登录页背景 · 你会替换"></div>
+        <div class="ui-img-slot" data-img-slot="01_backgrounds/explore_stellar_corridor.png" data-img-size="探索地图背景 · 你会替换"></div>
+        <div class="ui-img-slot" data-img-slot="01_backgrounds/lesson_workspace.png" data-img-size="任务工作区背景 · 你会替换"></div>
+        <div class="ui-img-slot" data-img-slot="02_titles/aiw_title_gold.png" data-img-size="鎏金标题字 · 你会替换"></div>
       </div>
     </section>
 

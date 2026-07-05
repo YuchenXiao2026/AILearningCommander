@@ -89,19 +89,33 @@
   --motion-slow: 420ms;
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  /* ---- 图片槽映射（真图到位后改这里即可全局生效） ---- */
-  --img-auth-hall: none;      /* url("../assets/images/backgrounds/auth-hall.jpg") */
-  --img-great-map: none;      /* url("../assets/images/backgrounds/great-map.jpg") */
-  --img-oracle-idle: none;    /* url("../assets/images/characters/oracle-idle.png") */
-  --img-oracle-happy: none;   /* url("../assets/images/characters/oracle-happy.png") */
-  --img-oracle-think: none;   /* url("../assets/images/characters/oracle-think.png") */
-  --img-node-vol1: none;      /* url("../assets/images/icons/node-vol1.png") */
-  --img-node-vol2: none;      /* url("../assets/images/icons/node-vol2.png") */
-  --img-node-vol3: none;      /* url("../assets/images/icons/node-vol3.png") */
-  --img-node-vol4: none;      /* url("../assets/images/icons/node-vol4.png") */
-  --img-node-trial: none;     /* url("../assets/images/icons/node-trial-gate.png") */
-  --img-dome-orb: none;       /* url("../assets/images/icons/dome-orb.png") */
-  --img-paper-grain: none;    /* url("../assets/textures/paper-grain.png") */
+  /* ---- 图片资产映射（指向 generated-aiw 素材包；替换同名文件即全局生效） ---- */
+  --img-auth-hall: url("/assets/generated-aiw/01_backgrounds/entry_hall.png");
+  --img-explore-bg: url("/assets/generated-aiw/01_backgrounds/explore_stellar_corridor.png");
+  --img-lesson-bg: url("/assets/generated-aiw/01_backgrounds/lesson_workspace.png");
+  --img-story-bg: url("/assets/generated-aiw/01_backgrounds/role_story_archive.png");
+  --img-modal-dim: url("/assets/generated-aiw/01_backgrounds/reward_modal_dim.png");
+  --img-title-gold: url("/assets/generated-aiw/02_titles/aiw_title_gold.png");
+
+  /* 智灵（猫头鹰）与 AI 魔法师 */
+  --img-owl-idle: url("/assets/generated-aiw/03_characters/owl/aiw_owl_idle.png");
+  --img-owl-speaking: url("/assets/generated-aiw/03_characters/owl/aiw_owl_speaking.png");
+  --img-owl-hint: url("/assets/generated-aiw/03_characters/owl/aiw_owl_hint.png");
+  --img-owl-success: url("/assets/generated-aiw/03_characters/owl/aiw_owl_success.png");
+  --img-wizard-idle: url("/assets/generated-aiw/03_characters/wizard/aiw_wizard_idle.png");
+  --img-wizard-think: url("/assets/generated-aiw/03_characters/wizard/aiw_wizard_think.png");
+  --img-wizard-happy: url("/assets/generated-aiw/03_characters/wizard/aiw_wizard_happy.png");
+  --img-wizard-speaking: url("/assets/generated-aiw/03_characters/wizard/aiw_wizard_speaking.png");
+  --img-wizard-warning: url("/assets/generated-aiw/03_characters/wizard/aiw_wizard_warning.png");
+
+  /* 节点状态叠层 */
+  --img-overlay-locked: url("/assets/generated-aiw/05_status_overlays/aiw_overlay_locked.png");
+  --img-overlay-active: url("/assets/generated-aiw/05_status_overlays/aiw_overlay_active.png");
+  --img-overlay-completed: url("/assets/generated-aiw/05_status_overlays/aiw_overlay_completed.png");
+  --img-overlay-trial: url("/assets/generated-aiw/05_status_overlays/aiw_overlay_trial_glow.png");
+
+  /* 纹理（暂无素材，保持 none；到位后替换） */
+  --img-paper-grain: none;    /* url("/assets/textures/paper-grain.png") */
 }
 
 /* ---- 主题：日光大殿（提亮一档） ---- */

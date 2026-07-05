@@ -31,15 +31,32 @@
   overflow: hidden;
 }
 
-/* 地标图片槽（真图 C1/C4 到位后设背景） */
+/* 地标图片槽（在节点上设 style="--node-art:var(--img-...)" 或内联 url） */
 .ui-node__art {
-  width: 62%;
-  height: 62%;
+  position: absolute;
+  inset: 0;
+  background-image: var(--node-art, none);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
 }
+
+/* 状态叠层（素材包 05_status_overlays，盖在地标之上） */
+.ui-node__overlay {
+  position: absolute;
+  inset: -8px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ui-node--locked .ui-node__overlay { background-image: var(--img-overlay-locked); }
+.ui-node--active .ui-node__overlay { background-image: var(--img-overlay-active); }
+.ui-node--done .ui-node__overlay { background-image: var(--img-overlay-completed); }
+.ui-node--trial .ui-node__overlay { background-image: var(--img-overlay-trial); }
 
 /* 关卡序号 */
 .ui-node__num {
