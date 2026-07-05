@@ -1,0 +1,217 @@
+/* ============================================================
+   页面级组件样式：首页 / 探索页共用
+   命名对应 docs/art_asset_task_list.md 中的资产 ID，方便对照替换。
+   ============================================================ */
+
+/* 通用：叠加在底框中央的功能图标 */
+.comp-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* 无底框、图标自身即成品的按钮（聊天气泡 / 麦克风） */
+.comp-icon-flat {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px rgba(255, 214, 140, 0.25));
+}
+
+/* -------- 角色立绘 --------
+   ch_hero_fullbody_sample.png 目前是白底 sample（CH-01 状态：Sample generated，
+   正式透明底见 docs/art_asset_task_list.md 计划）。透明 PNG 到位前，
+   不强行用滤镜抠底（会在不同引擎下出现色块/失真），而是顺着"魔法博物馆"
+   世界观把角色放进一个玻璃展柜画框里，既遮住白底又贴合主题。 */
+.hero-slot {
+  z-index: 1;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(37, 26, 15, 0.92), rgba(11, 7, 4, 0.97));
+  box-shadow:
+    0 0 0 2px rgba(201, 154, 63, 0.55),
+    0 0 0 6px rgba(11, 7, 4, 0.6),
+    0 18px 40px rgba(0, 0, 0, 0.65),
+    inset 0 0 60px rgba(255, 214, 140, 0.12);
+  overflow: hidden;
+}
+.hero-slot::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(240, 212, 137, 0.35);
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: inset 0 0 70px 10px rgba(11, 7, 4, 0.55);
+}
+.hero-slot::after {
+  content: "原创角色立绘 · CH-01（占位，待替换透明底成品）";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 14px 10px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--gold-200);
+  background: linear-gradient(0deg, rgba(11, 7, 4, 0.95) 0%, rgba(11, 7, 4, 0) 100%);
+  z-index: 2;
+}
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 4%;
+  filter: saturate(1.05) contrast(1.02);
+  -webkit-mask-image: radial-gradient(ellipse 62% 92% at 50% 42%, #000 60%, transparent 96%);
+  mask-image: radial-gradient(ellipse 62% 92% at 50% 42%, #000 60%, transparent 96%);
+}
+
+
+/* -------- 玩家 HUD -------- */
+.hud-avatar {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(201, 154, 63, 0.65), var(--elev-1);
+}
+.hud-avatar img {
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.hud-text {
+  position: absolute;
+}
+.hud-expbar {
+  position: absolute;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(201, 154, 63, 0.35);
+  overflow: hidden;
+}
+.hud-expbar span {
+  display: block;
+  height: 100%;
+  background: var(--grad-gilded);
+  box-shadow: var(--glow-candle);
+}
+
+/* -------- 资源胶囊 -------- */
+.capsule-icon {
+  position: absolute;
+}
+.capsule-value {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------- 顶部方形功能钮 -------- */
+.top-btn {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* -------- 左侧菜单按钮座 -------- */
+.left-socket .comp-icon {
+  top: 44%;
+}
+
+/* -------- 右侧功能按钮（文案区域预留给前端渲染） -------- */
+.right-btn .label {
+  position: absolute;
+  transform: translateY(-50%);
+  font-size: 20px;
+}
+.right-btn--primary .label {
+  color: var(--gold-100);
+}
+
+/* -------- 底部菱形系统导航 -------- */
+.bottom-diamond .comp-icon {
+  transform: translate(-50%, -50%);
+}
+
+/* -------- 探索页专属：星盘 & 关卡节点 -------- */
+.astrolabe-slot {
+  /* 关键：显式清掉 .layer 的 z-index，避免它单独建立层叠上下文——
+     否则子元素的 mix-blend-mode 只能在"自己这个空盒子"里混合，
+     看不到下面的背景图，会整块变成一个黑框而不是融进场景。 */
+  z-index: auto;
+}
+.astrolabe-img {
+  mix-blend-mode: screen;
+  /* 注意：sample 图是不带 alpha 的纯黑底，不能用 drop-shadow(它会沿着
+     整张矩形描边发光)；辉光改用星盘中心的径向渐变（见下方 ::after）。 */
+}
+.astrolabe-slot {
+  position: absolute;
+}
+.astrolabe-slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 45% 55% at 50% 50%, rgba(255, 208, 120, 0.16) 0%, rgba(255, 208, 120, 0) 70%);
+  pointer-events: none;
+}
+
+.map-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+  z-index: 3;
+}
+.map-node--current {
+  filter: drop-shadow(0 0 22px rgba(255, 214, 140, 0.75)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+.map-node-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  font-size: 14px;
+  text-align: center;
+}
+
+.route-seg {
+  position: absolute;
+  transform-origin: center center;
+  z-index: 2;
+  opacity: 0.85;
+}
+
+.back-btn .comp-icon {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* 返回箭头：UI-14（返回按钮）尚未出图，先用代码画一个简单的 chevron 占位，
+   避免借用语义不符的 icon_top_close。正式资产到位后整段替换为 <img>。 */
+.css-chevron {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translate(-58%, -50%) rotate(-45deg);
+  border-left: 4px solid var(--gold-300);
+  border-bottom: 4px solid var(--gold-300);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+/* -------- 探索页背景处理 --------
+   BG-02（探索背景）尚未出图，暂借首页大殿 sample 压暗 + 叠一层星夜渐变，
+   与 map_astrolabe 的深空气质靠拢；正式资产到位后直接替换 stage__bg 的 src。 */
+.stage__bg--dim {
+  filter: brightness(0.5) saturate(0.85);
+}
+.stage__nightgrad {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 38%, rgba(20, 14, 34, 0.15) 0%, rgba(6, 4, 10, 0.75) 70%),
+    linear-gradient(180deg, rgba(8, 5, 14, 0.55) 0%, rgba(8, 5, 14, 0.15) 30%, rgba(8, 5, 14, 0.15) 70%, rgba(8, 5, 14, 0.6) 100%);
+}

@@ -1,0 +1,85 @@
+/* ============================================================
+   设计令牌 · 暗金魔法博物馆 (Dark Gothic Magic Museum)
+   来源：docs/art_asset_task_list.md + reference/.../ui-design-spec.md
+   本文件只定义变量，不写具体组件样式。
+   ============================================================ */
+
+:root {
+  /* 殿堂暗底（页面/面板深色基调，暖黑褐色，非冷灰） */
+  --hall-950: #0b0704;
+  --hall-900: #150e08;
+  --hall-800: #1f150c;
+  --hall-700: #2a1d11;
+  --hall-600: #382818;
+
+  /* 鎏金渐变（标题 / 主按钮 / 重要描边） */
+  --gold-100: #fdf6dd;
+  --gold-200: #f8e7b4;
+  --gold-300: #f0d489;
+  --gold-400: #e3ba5e;
+  --gold-500: #c99a3f;
+  --gold-600: #a87a2a;
+  --gold-700: #7d5a1e;
+  --grad-gilded: linear-gradient(180deg, #fff7dd 0%, #f4dd9b 42%, #caa04d 72%, #96712c 100%);
+
+  /* 暗底文字 */
+  --text-hi: #f7ecd2;
+  --text-mid: #d9c092;
+  --text-low: #a58a5f;
+  --text-faint: #7a6547;
+
+  /* 蜡封红 / 危险 / 通知 */
+  --seal-600: #6d1a17;
+  --seal-500: #8f2320;
+  --seal-400: #b03a30;
+  --notify-red: #e2483a;
+  --notify-glow: rgba(226, 72, 58, 0.65);
+
+  /* 以太辉光（AI / 魔法能量，玻璃穹罩暖白金光） */
+  --aether-core: #ffefc4;
+  --aether-glow: rgba(255, 226, 156, 0.55);
+  --candle-soft: rgba(255, 206, 118, 0.32);
+
+  /* 语义色 */
+  --herb-500: #9dbb62;
+  --amber-500: #e0a13a;
+  --sapphire-400: #6fb7ff;
+
+  /* 字体 */
+  --font-display: "Cinzel", "Noto Serif SC", serif;
+  --font-body: "Noto Serif SC", "Songti SC", serif;
+  --font-script: "Ma Shan Zheng", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  /* 阴影 / 辉光 */
+  --elev-1: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --elev-2: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --glow-candle: 0 0 24px var(--candle-soft);
+  --glow-aether: 0 0 18px var(--aether-glow);
+  --line-gold: 1px solid rgba(201, 154, 63, 0.45);
+
+  /* 动效 */
+  --motion-fast: 120ms;
+  --motion-base: 220ms;
+  --motion-slow: 420ms;
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* 舞台基准尺寸：所有 UI 资产按此基准比例排布，随视口整体缩放 */
+  --stage-w: 1600;
+  --stage-h: 900;
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UI 设计稿 · 首页（暗金魔法博物馆）</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/screen.css" />
+</head>
+<body>
+  <nav class="dev-nav">
+    <a href="index.html">① 首页 Home</a>
+    <a href="explore.html">② 探索星盘 Explore</a>
+  </nav>
+
+  <div class="viewport">
+    <div class="stage fade-in">
+      <!-- 背景：BG-01 暗金魔法博物馆大殿（sample） -->
+      <img class="stage__bg" src="../assets/samples/bg_home_cathedral_sample.png" alt="哥特魔法博物馆大殿背景" />
+      <div class="stage__vignette"></div>
+
+      <!-- ============ 角色立绘（CH-01 sample，占位，正式資產待補 alpha 透底） ============ -->
+      <div class="layer hero-slot" style="left:750px; top:150px; width:430px; height:600px;">
+        <img class="hero-img" src="../assets/samples/ch_hero_fullbody_sample.png" alt="原创魔法少女角色立绘（占位）" />
+      </div>
+
+      <!-- ============ 左侧：竖版菜单导轨 (R-MENU-01) + 5 个按钮座 (R-MENU-02) ============
+           放在顶部 HUD 之前渲染，避免导轨图层压住资源胶囊文字。 -->
+      <div class="layer" style="left:24px; top:206px; width:142px; height:650px;">
+        <img class="asset" src="../assets/components/frames/frame_left_menu_rail.png" alt="左侧菜单导轨" />
+      </div>
+
+      <!-- 任务 -->
+      <div class="layer left-socket" style="left:64px; top:222px; width:63px; height:118px;">
+        <img class="asset" src="../assets/components/frames/frame_left_menu_socket.png" alt="按钮座" />
+        <img class="asset comp-icon" style="width:52%; height:52%; top:44%;" src="../assets/components/icons/icon_left_task.png" alt="任务" />
+        <div class="btn-hit" title="任务"></div>
+      </div>
+      <!-- 背包 -->
+      <div class="layer left-socket" style="left:64px; top:348px; width:63px; height:118px;">
+        <img class="asset" src="../assets/components/frames/frame_left_menu_socket.png" alt="按钮座" />
+        <img class="asset comp-icon" style="width:52%; height:52%; top:44%;" src="../assets/components/icons/icon_left_bag.png" alt="背包" />
+        <div class="btn-hit" title="背包"></div>
+      </div>
+      <!-- 角色 -->
+      <div class="layer left-socket" style="left:64px; top:474px; width:63px; height:118px;">
+        <img class="asset" src="../assets/components/frames/frame_left_menu_socket.png" alt="按钮座" />
+        <img class="asset comp-icon" style="width:52%; height:52%; top:44%;" src="../assets/components/icons/icon_left_character.png" alt="角色" />
+        <div class="btn-hit" title="角色"></div>
+      </div>
+      <!-- 商店 -->
+      <div class="layer left-socket" style="left:64px; top:600px; width:63px; height:118px;">
+        <img class="asset" src="../assets/components/frames/frame_left_menu_socket.png" alt="按钮座" />
+        <img class="asset comp-icon" style="width:52%; height:52%; top:44%;" src="../assets/components/icons/icon_left_shop.png" alt="商店" />
+        <div class="btn-hit" title="商店"></div>
+      </div>
+      <!-- 社交 -->
+      <div class="layer left-socket" style="left:64px; top:726px; width:63px; height:118px;">
+        <img class="asset" src="../assets/components/frames/frame_left_menu_socket.png" alt="按钮座" />
+        <img class="asset comp-icon" style="width:56%; height:56%; top:44%;" src="../assets/components/icons/icon_left_social.png" alt="社交" />
+        <div class="btn-hit" title="社交"></div>
+      </div>
+
+      <!-- ============ 顶部：玩家 HUD 信息板 (R-HUD-01) ============ -->
+      <div class="layer" style="left:24px; top:24px; width:380px; height:137px;">
+        <img class="asset" src="../assets/components/frames/frame_player_hud.png" alt="玩家信息板底框" />
+        <!-- 头像：CH-02 头像资产待补，暂用立绘裁切占位 -->
+        <div class="hud-avatar" style="left:8px; top:14px; width:108px; height:108px;">
+          <img class="asset" style="object-fit:cover; object-position:50% 12%; border-radius:50%;" src="../assets/samples/ch_hero_fullbody_sample.png" alt="玩家头像占位" />
+        </div>
+        <div class="hud-text" style="left:132px; top:26px;">
+          <div class="label" style="font-size:20px;">Lv.32 星辉见习魔法师</div>
+          <div class="hud-expbar" style="width:210px; top:10px;"><span style="width:64%;"></span></div>
+        </div>
+      </div>
+
+      <!-- ============ 顶部：资源胶囊 (R-HUD-02 x2) ============ -->
+      <div class="layer" style="left:24px; top:172px; width:210px; height:55px;">
+        <img class="asset" src="../assets/components/frames/frame_resource_capsule.png" alt="资源数值胶囊底框" />
+        <div class="capsule-icon" style="left:2px; top:2px; width:50px; height:50px;">
+          <img class="asset" src="../assets/components/icons/icon_currency_gold_coin.png" alt="金币图标" />
+        </div>
+        <div class="label capsule-value" style="left:66px;">128,600</div>
+      </div>
+      <div class="layer" style="left:246px; top:172px; width:210px; height:55px;">
+        <img class="asset" src="../assets/components/frames/frame_resource_capsule.png" alt="资源数值胶囊底框" />
+        <div class="capsule-icon" style="left:2px; top:2px; width:50px; height:50px;">
+          <img class="asset" src="../assets/components/icons/icon_currency_blue_diamond.png" alt="蓝钻图标" />
+        </div>
+        <div class="label capsule-value" style="left:66px;">3,280</div>
+      </div>
+
+      <!-- ============ 顶部右侧：功能方钮 (R-TOP-01~03) ============ -->
+      <div class="layer top-btn" style="right:24px; top:24px; width:64px; height:74px;">
+        <img class="asset" src="../assets/components/frames/frame_top_square_button.png" alt="方形按钮底框" />
+        <img class="asset comp-icon" style="width:56%; height:56%;" src="../assets/components/icons/icon_top_close.png" alt="关闭" />
+        <div class="btn-hit" title="关闭"></div>
+      </div>
+      <div class="layer top-btn" style="right:100px; top:24px; width:64px; height:74px;">
+        <img class="asset" src="../assets/components/frames/frame_top_square_button.png" alt="方形按钮底框" />
+        <img class="asset comp-icon" style="width:56%; height:56%;" src="../assets/components/icons/icon_top_mail.png" alt="邮件" />
+        <div class="notify-dot" style="right:-4px; top:-4px;"></div>
+        <div class="btn-hit" title="邮件"></div>
+      </div>
+      <div class="layer top-btn" style="right:176px; top:24px; width:64px; height:74px;">
+        <img class="asset" src="../assets/components/frames/frame_top_square_button.png" alt="方形按钮底框" />
+        <img class="asset comp-icon" style="width:56%; height:56%;" src="../assets/components/icons/icon_top_settings.png" alt="设置" />
+        <div class="btn-hit" title="设置"></div>
+      </div>
+
+      <!-- ============ 右侧：功能入口按钮堆叠 (R-RIGHT-01~04) ============ -->
+      <div class="layer right-btn" style="right:24px; top:176px; width:420px; height:118px;">
+        <img class="asset" src="../assets/components/frames/frame_right_button_medium.png" alt="中型按钮底框" />
+        <img class="asset comp-icon" style="left:9%; width:34%; height:64%;" src="../assets/components/icons/icon_right_anecdote.png" alt="轶闻" />
+        <div class="label" style="left:46%; top:38%;">轶闻录</div>
+        <div class="btn-hit" title="轶闻录"></div>
+      </div>
+      <div class="layer right-btn" style="right:24px; top:306px; width:420px; height:118px;">
+        <img class="asset" src="../assets/components/frames/frame_right_button_medium.png" alt="中型按钮底框" />
+        <img class="asset comp-icon" style="left:9%; width:34%; height:64%;" src="../assets/components/icons/icon_right_recruitment.png" alt="招募" />
+        <div class="label" style="left:46%; top:38%;">魔法招募</div>
+        <div class="btn-hit" title="魔法招募"></div>
+      </div>
+      <div class="layer right-btn" style="right:24px; top:436px; width:420px; height:118px;">
+        <img class="asset" src="../assets/components/frames/frame_right_button_medium.png" alt="中型按钮底框" />
+        <img class="asset comp-icon" style="left:9%; width:34%; height:64%;" src="../assets/components/icons/icon_right_story.png" alt="故事" />
+        <div class="label" style="left:46%; top:38%;">馆藏故事</div>
+        <div class="btn-hit" title="馆藏故事"></div>
+      </div>
+      <div class="layer right-btn right-btn--primary" style="right:24px; top:576px; width:420px; height:144px;">
+        <img class="asset" src="../assets/components/frames/frame_right_button_large.png" alt="大型主按钮底框" />
+        <img class="asset comp-icon" style="left:9%; width:38%; height:66%;" src="../assets/components/icons/icon_right_compass.png" alt="开始探索" />
+        <div class="label" style="left:48%; top:40%; font-size:26px;">开始探索</div>
+        <div class="btn-hit" title="开始探索"></div>
+      </div>
+
+      <!-- ============ 底部：聊天输入框 (R-CHAT-01~03) ============ -->
+      <div class="layer" style="left:198px; top:764px; width:80px; height:80px;">
+        <img class="asset comp-icon-flat" src="../assets/components/icons/icon_chat_bubble.png" alt="消息" />
+        <div class="btn-hit" title="消息"></div>
+      </div>
+      <div class="layer" style="left:288px; top:764px; width:80px; height:80px;">
+        <img class="asset comp-icon-flat" src="../assets/components/icons/icon_chat_mic.png" alt="语音" />
+        <div class="btn-hit" title="语音"></div>
+      </div>
+      <div class="layer" style="left:378px; top:786px; width:560px; height:111px;">
+        <img class="asset" src="../assets/components/frames/frame_chat_input_panel.png" alt="聊天输入面板" />
+        <div class="label label--sub" style="left:28px; top:18px; font-size:16px; color:var(--text-low);">说点什么…</div>
+      </div>
+
+      <!-- ============ 底部右侧：系统导航菱形按钮 (R-BOTTOM-01~04) ============ -->
+      <div class="layer bottom-diamond" style="right:432px; bottom:24px; width:96px; height:97px;">
+        <img class="asset" src="../assets/components/frames/frame_bottom_diamond_button.png" alt="菱形按钮底框" />
+        <img class="asset comp-icon" style="width:46%; height:46%; top:46%;" src="../assets/components/icons/icon_bottom_guild.png" alt="公会" />
+        <div class="btn-hit" title="公会"></div>
+      </div>
+      <div class="layer bottom-diamond" style="right:320px; bottom:24px; width:96px; height:97px;">
+        <img class="asset" src="../assets/components/frames/frame_bottom_diamond_button.png" alt="菱形按钮底框" />
+        <img class="asset comp-icon" style="width:46%; height:46%; top:46%;" src="../assets/components/icons/icon_bottom_clue.png" alt="线索" />
+        <div class="btn-hit" title="线索"></div>
+      </div>
+      <div class="layer bottom-diamond" style="right:208px; bottom:24px; width:96px; height:97px;">
+        <img class="asset" src="../assets/components/frames/frame_bottom_diamond_button.png" alt="菱形按钮底框" />
+        <img class="asset comp-icon" style="width:46%; height:46%; top:46%;" src="../assets/components/icons/icon_bottom_archive.png" alt="档案" />
+        <div class="btn-hit" title="档案"></div>
+      </div>
+      <div class="layer bottom-diamond" style="right:96px; bottom:24px; width:96px; height:97px;">
+        <img class="asset" src="../assets/components/frames/frame_bottom_diamond_button.png" alt="菱形按钮底框" />
+        <img class="asset comp-icon" style="width:46%; height:46%; top:46%;" src="../assets/components/icons/icon_bottom_collection.png" alt="图鉴" />
+        <div class="btn-hit" title="图鉴"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/fit-stage.js"></script>
+</body>
+</html>
