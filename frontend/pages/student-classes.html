@@ -1,53 +1,57 @@
-      <section id="student-classes-screen" class="student-classes hidden">
-        <div class="pixel-sky student-sky" aria-hidden="true"></div>
-        <header class="student-classes-header">
-          <div>
-            <p class="pixel-kicker">Class Console</p>
-            <h1 data-i18n="studentClasses.title">班级控制台</h1>
-            <p data-i18n="studentClasses.subtitle">输入老师给你的班级码，加入课程队伍并查看已加入的班级。</p>
-          </div>
-          <button
-            id="back-to-editor-from-student-button"
-            class="pixel-button register-link"
-            type="button"
-            data-i18n="studentClasses.actions.backToMap"
-          >返回地图</button>
-        </header>
+      <section id="student-classes-screen" class="student-classes aiw-classes hidden">
+        <div class="aiw-classes__bg" aria-hidden="true"></div>
+        <div class="aiw-classes__dust" aria-hidden="true"></div>
 
-        <main class="student-classes-layout">
-          <section class="student-join-card pixel-frame">
-            <h2 data-i18n="studentClasses.join.title">加入班级</h2>
-            <p data-i18n="studentClasses.join.description">班级码通常是 6 位字母或数字。加入后，你的学习记录会归入对应班级。</p>
-            <form id="student-class-form" class="student-class-form">
-              <label
-                class="field-label"
-                for="student-class-code"
-                data-i18n="studentClasses.join.classCode"
-              >班级码</label>
-              <div class="student-join-row">
-                <input
-                  id="student-class-code"
-                  class="pixel-input"
-                  name="class_code"
-                  type="text"
-                  maxlength="6"
-                  placeholder="ABC123"
-                  required
-                >
-                <button class="pixel-button primary" type="submit" data-i18n="studentClasses.actions.join">加入</button>
-              </div>
-            </form>
-            <p id="student-class-message" class="form-message login-message" aria-live="polite"></p>
-          </section>
-
-          <section class="student-list-card pixel-frame">
-            <div class="student-list-heading">
-              <div>
-                <h2 data-i18n="studentClasses.list.title">我的班级</h2>
-                <p data-i18n="studentClasses.list.description">选择一个班级开始后续课程任务。</p>
-              </div>
+        <div class="aiw-classes__stage">
+          <header class="aiw-classes__header">
+            <div class="aiw-classes__heading">
+              <p class="aiw-classes__kicker">Class Console</p>
+              <h1 class="aiw-classes__title ui-text-gilded" data-i18n="studentClasses.title">班级控制台</h1>
+              <p class="aiw-classes__sub" data-i18n="studentClasses.subtitle">输入老师给你的班级码，加入课程队伍并查看已加入的班级。</p>
             </div>
-            <div id="student-class-list" class="student-class-list"></div>
-          </section>
-        </main>
+            <button
+              id="back-to-editor-from-student-button"
+              class="ui-btn ui-btn--wood register-link"
+              type="button"
+              data-i18n="studentClasses.actions.backToMap"
+            >返回地图</button>
+          </header>
+
+          <main class="aiw-classes__layout">
+            <section class="ui-panel aiw-classes__join">
+              <h2 class="ui-panel__title" data-i18n="studentClasses.join.title">加入班级</h2>
+              <p class="aiw-classes__hint" data-i18n="studentClasses.join.description">班级码通常是 6 位字母或数字。加入后，你的学习记录会归入对应班级。</p>
+              <form id="student-class-form" class="student-class-form aiw-classes__form">
+                <label
+                  class="ui-field-label"
+                  for="student-class-code"
+                  data-i18n="studentClasses.join.classCode"
+                >班级码</label>
+                <div class="aiw-classes__join-row">
+                  <input
+                    id="student-class-code"
+                    class="ui-input ui-input--dark"
+                    name="class_code"
+                    type="text"
+                    maxlength="6"
+                    placeholder="ABC123"
+                    required
+                  >
+                  <button class="ui-btn ui-btn--gilded" type="submit" data-i18n="studentClasses.actions.join">加入</button>
+                </div>
+              </form>
+              <p id="student-class-message" class="form-message login-message aiw-classes__message" aria-live="polite"></p>
+            </section>
+
+            <section class="ui-panel aiw-classes__list-card">
+              <div class="aiw-classes__list-heading">
+                <div>
+                  <h2 class="ui-panel__title" data-i18n="studentClasses.list.title">我的班级</h2>
+                  <p class="aiw-classes__hint" data-i18n="studentClasses.list.description">选择一个班级开始后续课程任务。</p>
+                </div>
+              </div>
+              <div id="student-class-list" class="student-class-list aiw-classes__list"></div>
+            </section>
+          </main>
+        </div>
       </section>

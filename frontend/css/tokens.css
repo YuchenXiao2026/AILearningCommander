@@ -91,6 +91,7 @@
 
   /* ---- 图片资产映射（指向 generated-aiw 素材包；替换同名文件即全局生效） ---- */
   --img-auth-hall: url("/assets/generated-aiw/01_backgrounds/entry_hall.png");
+  --img-intro-splash: url("/assets/generated-aiw/01_backgrounds/intro_splash.jpg");
   --img-explore-bg: url("/assets/generated-aiw/01_backgrounds/explore_stellar_corridor.png");
   --img-lesson-bg: url("/assets/generated-aiw/01_backgrounds/lesson_workspace.png");
   --img-story-bg: url("/assets/generated-aiw/01_backgrounds/role_story_archive.png");

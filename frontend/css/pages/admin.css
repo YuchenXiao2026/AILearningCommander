@@ -1,0 +1,570 @@
+/* ============================================================
+   pages/admin.css · 管理控制台（古卷学院风，组件库驱动）
+   仅作用于 #admin-screen (.aiw-admin) 作用域，不影响其他页面。
+   管理端信息密度高：以表格可读性为第一优先，插画克制。
+
+   注意（re-skin，重皮不重构）：
+   admin.js 用 <template> clone + data-* 填充生成表格；并动态设
+   .danger-button / .secondary-button，注入 .status-pill / .valid-cell /
+   .error-cell / .status-active / .status-inactive。以下 class 名硬编码，
+   此处只重皮不改名，也不改任何 template 内部结构。
+   ============================================================ */
+
+.aiw-admin {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: start center;
+  padding: var(--space-6) var(--space-5);
+  overflow: auto;
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--hall-950), var(--hall-900) 45%, var(--hall-950));
+}
+
+/* screens.js 用 .hidden 切显隐；必须保留优先级 */
+.aiw-admin.hidden { display: none; }
+
+/* 中和旧像素皮：新 ui-* / admin.css 接管外观 */
+.aiw-admin .pixel-frame,
+.aiw-admin .pixel-input,
+.aiw-admin .pixel-button,
+.aiw-admin .pixel-sky { all: unset; }
+
+/* ---- 背景大图 + 金晕（低调，别抢表格） ---- */
+.aiw-admin__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--img-auth-hall, none);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.aiw-admin__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255, 214, 138, 0.1), transparent 55%),
+    radial-gradient(90% 70% at 50% 120%, rgba(0, 0, 0, 0.62), transparent 60%);
+}
+
+/* ---- 漂浮金尘（极克制） ---- */
+.aiw-admin__dust {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 26%, rgba(255, 235, 180, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 74% 62%, rgba(255, 235, 180, 0.28), transparent),
+    radial-gradient(1px 1px at 88% 22%, rgba(255, 235, 180, 0.32), transparent);
+  animation: aiw-admin-dust 18s ease-in-out infinite alternate;
+  opacity: 0.4;
+}
+
+@keyframes aiw-admin-dust {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-14px); }
+}
+
+/* ---- 舞台 ---- */
+.aiw-admin__stage {
+  position: relative;
+  z-index: 1;
+  width: min(1240px, 100%);
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ---- 顶栏 ---- */
+.aiw-admin__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.aiw-admin__kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--text-low);
+}
+
+.aiw-admin__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.08;
+}
+
+.aiw-admin__sub {
+  max-width: 620px;
+  margin: var(--space-3) 0 0;
+  color: var(--text-mid);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.aiw-admin .register-link { flex-shrink: 0; }
+
+/* 顶部反馈信息（#admin-message） */
+.aiw-admin__message {
+  min-height: 20px;
+  margin: 0;
+  color: var(--amber-500);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.aiw-admin__message:empty { min-height: 0; }
+
+/* ============================================================
+   Tabs（暗殿面板容器 + 鎏金 active）
+   .admin-tabs 已带 .ui-panel（暗底金框）；此处布局 + tab 皮
+   ============================================================ */
+.aiw-admin .admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.aiw-admin .admin-tab {
+  appearance: none;
+  border: var(--line-gold-faint);
+  border-radius: var(--radius-sm);
+  padding: 8px 18px;
+  background: linear-gradient(180deg, var(--hall-700), var(--hall-800));
+  color: var(--text-mid);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    filter var(--motion-base) var(--ease-soft),
+    color var(--motion-base) var(--ease-soft),
+    box-shadow var(--motion-base) var(--ease-soft);
+}
+
+.aiw-admin .admin-tab:hover {
+  color: var(--gold-200);
+  filter: brightness(1.15);
+}
+
+/* JS 用 .active 切换当前 Tab */
+.aiw-admin .admin-tab.active {
+  background: var(--grad-gilded);
+  border-color: var(--gold-700);
+  color: #3a2708;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), var(--glow-candle);
+}
+
+/* 刷新按钮推到右侧 */
+.aiw-admin .admin-tabs .register-link { margin-left: auto; }
+
+/* ============================================================
+   Tab 面板显隐（JS 用 .active 切换）
+   ============================================================ */
+.aiw-admin .admin-tab-panel { display: none; }
+.aiw-admin .admin-tab-panel.active { display: block; }
+
+/* ============================================================
+   面板栅格：左·表单 | 右·数据表
+   ============================================================ */
+.aiw-admin .admin-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.7fr) minmax(0, 2fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* 班级 Tab 左列多个表单堆叠 */
+.aiw-admin .admin-form-stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* .admin-panel / .admin-data-card 已带 .ui-panel（暗底 + 双金框） */
+.aiw-admin .admin-panel,
+.aiw-admin .admin-data-card {
+  padding: var(--space-5);
+}
+
+.aiw-admin .admin-panel h2,
+.aiw-admin .admin-data-card h2 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.aiw-admin .panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.aiw-admin .panel-heading h2 { margin: 0; }
+
+/* ---- 表单 ---- */
+.aiw-admin .admin-form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.aiw-admin .admin-form .ui-field-label { margin-top: var(--space-2); }
+.aiw-admin .admin-form .ui-field-label:first-child { margin-top: 0; }
+
+/* 启用账号复选框 */
+.aiw-admin .inline-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  color: var(--text-mid);
+  font-size: 14px;
+  cursor: pointer;
+}
+.aiw-admin .inline-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold-500);
+  cursor: pointer;
+}
+
+.aiw-admin .admin-help-text {
+  margin: var(--space-2) 0 0;
+  color: var(--text-low);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* file input（暗殿） */
+.aiw-admin input[type="file"].ui-input {
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text-mid);
+}
+.aiw-admin input[type="file"].ui-input::file-selector-button {
+  margin-right: var(--space-3);
+  padding: 6px 14px;
+  border: var(--line-gold);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #3b2a18, #241708);
+  color: var(--gold-200);
+  font-family: var(--font-display);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ---- 列表筛选控件 ---- */
+.aiw-admin .admin-list-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.aiw-admin .admin-search-field,
+.aiw-admin .admin-filter-field {
+  display: grid;
+  gap: var(--space-1);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--gold-300);
+}
+
+/* ============================================================
+   数据表格（template 的 .admin-table）—— 可读性第一
+   暗底 · 金线表头 · 隔行微差 · 紧凑
+   ============================================================ */
+.aiw-admin .admin-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: var(--line-gold-faint);
+}
+
+.aiw-admin .admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-hi);
+  background: rgba(11, 7, 4, 0.35);
+}
+
+.aiw-admin .admin-table thead th {
+  position: sticky;
+  top: 0;
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--gold-200);
+  background: linear-gradient(180deg, var(--hall-700), var(--hall-800));
+  border-bottom: var(--line-gold);
+}
+
+.aiw-admin .admin-table tbody td {
+  padding: 8px 12px;
+  vertical-align: middle;
+  border-bottom: var(--line-gold-faint);
+  color: var(--text-mid);
+}
+
+/* 隔行微差，提升行扫读 */
+.aiw-admin .admin-table tbody tr:nth-child(even) td {
+  background: rgba(201, 154, 63, 0.045);
+}
+.aiw-admin .admin-table tbody tr:hover td {
+  background: rgba(201, 154, 63, 0.1);
+}
+.aiw-admin .admin-table tbody tr:last-child td { border-bottom: none; }
+
+/* 单元格内联输入 / 下拉（对齐 .ui-input--dark，但更紧凑） */
+.aiw-admin .admin-table td input,
+.aiw-admin .admin-table td select {
+  width: 100%;
+  min-width: 90px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--hall-900), var(--hall-800));
+  border: var(--line-gold-faint);
+  color: var(--text-hi);
+  caret-color: var(--gold-300);
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition: border-color var(--motion-base) var(--ease-soft),
+    box-shadow var(--motion-base) var(--ease-soft);
+}
+.aiw-admin .admin-table td input:focus,
+.aiw-admin .admin-table td select:focus {
+  border-color: var(--gold-400);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(201, 154, 63, 0.22);
+}
+
+/* 短输入（教师 ID，template .short-input） */
+.aiw-admin .admin-table td input.short-input { min-width: 64px; max-width: 90px; }
+
+/* 表格结构列（template class） */
+.aiw-admin .admin-table .status-column { width: 1%; white-space: nowrap; text-align: center; }
+.aiw-admin .admin-table .actions-column { width: 1%; white-space: nowrap; }
+.aiw-admin .admin-table .middle-cell { vertical-align: middle; }
+/* ID 首列偏窄、等宽 */
+.aiw-admin .admin-table td:first-child { color: var(--text-low); font-family: var(--font-mono); }
+
+/* ---- 鎏金班级码（template .class-code） ---- */
+.aiw-admin .class-code {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-600);
+  background: var(--grad-gilded);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #3a2708;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   行内操作按钮（template .actions / .account-actions；
+   JS createElement 的普通 Save 按钮 + 动态 .danger-button / .secondary-button）
+   ============================================================ */
+.aiw-admin .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* 基础小按钮（未带具体 class 的 Save / 保存） */
+.aiw-admin .actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-700);
+  background: var(--grad-gilded);
+  color: #3a2708;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), var(--elev-1);
+  transition: filter var(--motion-base) var(--ease-soft),
+    transform var(--motion-fast) var(--ease-soft);
+}
+.aiw-admin .actions button:hover { filter: brightness(1.08); }
+.aiw-admin .actions button:active { transform: translateY(1px); filter: brightness(0.96); }
+
+/* 蜡封危险按钮（Deactivate；JS 动态 .danger-button） */
+.aiw-admin .actions button.danger-button {
+  border-color: #4d1210;
+  background: linear-gradient(180deg, #a1302a, var(--seal-600));
+  color: #ffe9d8;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 210, 190, 0.25), var(--elev-1);
+}
+
+/* 暗木次按钮（Approve / Activate；JS 动态 .secondary-button） */
+.aiw-admin .actions button.secondary-button {
+  border: var(--line-gold);
+  background: linear-gradient(180deg, #3b2a18, #241708);
+  color: var(--gold-200);
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(240, 212, 137, 0.12), var(--elev-1);
+}
+
+/* ============================================================
+   状态徽记（JS innerHTML：.status-pill + .status-active/.status-inactive）
+   同样用于 batch summary
+   ============================================================ */
+.aiw-admin .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: var(--line-gold-faint);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.aiw-admin .status-pill.status-active {
+  border-color: rgba(102, 130, 58, 0.6);
+  background: rgba(157, 187, 98, 0.16);
+  color: var(--herb-500);
+}
+.aiw-admin .status-pill.status-inactive {
+  border-color: rgba(176, 58, 48, 0.6);
+  background: rgba(176, 58, 48, 0.16);
+  color: #e69a8f;
+}
+
+/* ============================================================
+   批量预览（JS 设 .valid-cell / .error-cell 于 td；.batch-summary 容器）
+   ============================================================ */
+.aiw-admin .batch-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.aiw-admin .batch-summary:empty { margin-bottom: 0; }
+
+.aiw-admin .admin-table td.valid-cell {
+  color: var(--herb-500);
+  font-family: var(--font-display);
+  white-space: nowrap;
+}
+.aiw-admin .admin-table td.error-cell {
+  color: #e69a8f;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   空态（template .placeholder）
+   ============================================================ */
+.aiw-admin .placeholder {
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--text-low);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(201, 154, 63, 0.05) 0 12px,
+      transparent 12px 24px);
+}
+
+/* ============================================================
+   分页（#admin-user-pagination + template：
+   .admin-pagination-content / .pagination-summary / .pagination-actions /
+   .pagination-page + data-user-page 按钮）
+   ============================================================ */
+.aiw-admin .admin-pagination { margin-top: var(--space-3); }
+.aiw-admin .admin-pagination:empty { margin-top: 0; }
+
+.aiw-admin .admin-pagination-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.aiw-admin .pagination-summary {
+  font-size: 13px;
+  color: var(--text-low);
+}
+
+.aiw-admin .pagination-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.aiw-admin .pagination-page {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-mid);
+}
+
+.aiw-admin .pagination-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: var(--line-gold);
+  background: linear-gradient(180deg, #3b2a18, #241708);
+  color: var(--gold-200);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(240, 212, 137, 0.12), var(--elev-1);
+  transition: filter var(--motion-base) var(--ease-soft),
+    transform var(--motion-fast) var(--ease-soft);
+}
+.aiw-admin .pagination-actions button:hover:not(:disabled) { filter: brightness(1.15); }
+.aiw-admin .pagination-actions button:active:not(:disabled) { transform: translateY(1px); }
+.aiw-admin .pagination-actions button:disabled {
+  filter: grayscale(0.5) brightness(0.6);
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 1080px) {
+  .aiw-admin .admin-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .aiw-admin { padding: var(--space-4) var(--space-3); }
+  .aiw-admin__header { align-items: flex-start; }
+  .aiw-admin .admin-list-controls { grid-template-columns: 1fr; }
+  .aiw-admin .admin-tabs .register-link { margin-left: 0; }
+}

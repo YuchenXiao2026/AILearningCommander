@@ -1,0 +1,482 @@
+/* ============================================================
+   pages/lesson.css · 课程页（古卷学院风，组件库驱动）
+   仅作用于 #lesson-screen / .aiw-lesson 作用域。
+   三栏：左·课程内容(羊皮纸) | 中·符文台(暗殿) | 右·智灵对话(暗殿)
+   ============================================================ */
+
+.aiw-lesson {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  overflow: auto;
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--hall-950), var(--hall-900) 45%, var(--hall-950));
+}
+
+.aiw-lesson.hidden { display: none; }
+
+/* 暗殿背景大图（lesson_workspace） */
+.aiw-lesson__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--img-lesson-bg, none);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.aiw-lesson__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255, 214, 138, 0.14), transparent 55%),
+    radial-gradient(100% 80% at 50% 120%, rgba(0, 0, 0, 0.6), transparent 60%);
+}
+
+/* ---------------------------------------------------------------
+   顶栏
+   --------------------------------------------------------------- */
+.aiw-lesson__topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+}
+
+.aiw-lesson__heading { min-width: 0; }
+
+.aiw-lesson__kicker {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--text-low);
+}
+
+.aiw-lesson__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.4vw, 26px);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aiw-lesson__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ---------------------------------------------------------------
+   三栏工作台
+   --------------------------------------------------------------- */
+.aiw-lesson__workbench {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr) minmax(0, 0.9fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+/* ---- 左：课程内容 ---- */
+.aiw-lesson__left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--space-3);
+}
+
+.aiw-lesson__tabs {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.aiw-lesson__tabs button {
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  border: var(--line-gold-faint);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--hall-700), var(--hall-800));
+  color: var(--text-mid);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) var(--ease-soft),
+    border-color var(--motion-fast) var(--ease-soft),
+    background var(--motion-fast) var(--ease-soft);
+}
+
+.aiw-lesson__tabs button:hover { color: var(--gold-200); }
+
+.aiw-lesson__tabs button.active {
+  background: var(--grad-gilded);
+  border-color: var(--gold-700);
+  color: #3a2708;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* 羊皮纸内容承载（长文可读性优先，深墨字） */
+.aiw-lesson__content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  color: var(--ink-700);
+}
+
+.aiw-lesson__content .lesson-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.aiw-lesson__content .lesson-card {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(106, 79, 48, 0.28);
+}
+
+.aiw-lesson__content .lesson-card:last-child { border-bottom: none; padding-bottom: 0; }
+
+.aiw-lesson__content h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  color: var(--ink-900);
+}
+
+.aiw-lesson__content p,
+.aiw-lesson__content li { line-height: 1.8; }
+
+.aiw-lesson__content ul,
+.aiw-lesson__content ol { margin: var(--space-2) 0 0; padding-left: 1.4em; }
+
+.aiw-lesson__content li { margin-bottom: 6px; }
+
+.aiw-lesson__content .story-card {
+  padding: var(--space-4);
+  border: 1px solid var(--paper-400);
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, var(--paper-200), var(--paper-300));
+  box-shadow: inset 0 0 18px rgba(140, 110, 60, 0.16);
+}
+
+.aiw-lesson__content .lesson-skill-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: var(--space-2);
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--grad-gilded);
+  border: 1px solid var(--gold-700);
+  color: #3a2708;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.aiw-lesson__content .lesson-bridge {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--gold-500);
+  background: rgba(201, 154, 63, 0.12);
+  color: var(--ink-900);
+  font-style: italic;
+}
+
+/* 内容区表单 / 按钮行 / 结果框（实验·反思 Tab） */
+.aiw-lesson__content .ui-input,
+.aiw-lesson__content textarea {
+  min-height: 120px;
+  margin-top: var(--space-2);
+  resize: vertical;
+}
+
+.aiw-lesson__content .lesson-button-row {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+}
+
+.aiw-lesson__content .lesson-result-box {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px dashed var(--paper-400);
+  border-radius: var(--radius-sm);
+  background: rgba(242, 231, 201, 0.6);
+  color: var(--ink-700);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.aiw-lesson__content .lesson-result-box.is-success {
+  border-style: solid;
+  border-color: var(--herb-700);
+  background: rgba(157, 187, 98, 0.18);
+  color: var(--ink-900);
+}
+
+.aiw-lesson__content .lesson-result-box.is-error {
+  border-style: solid;
+  border-color: var(--seal-400);
+  background: rgba(176, 58, 48, 0.14);
+  color: var(--seal-600);
+}
+
+/* 测验选项片 */
+.aiw-lesson__content .lesson-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.aiw-lesson__content .lesson-chip-grid button,
+.aiw-lesson__content .lesson-chip-grid > * {
+  padding: 10px 12px;
+  border: 1px solid var(--paper-400);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--paper-100), var(--paper-200));
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.aiw-lesson__content .lesson-chip-grid button:hover {
+  border-color: var(--gold-600);
+  box-shadow: 0 0 0 2px rgba(201, 154, 63, 0.22);
+}
+
+.aiw-lesson__content .lesson-chip-grid button.is-correct,
+.aiw-lesson__content .lesson-chip-grid button.selected-correct {
+  border-color: var(--herb-700);
+  background: rgba(157, 187, 98, 0.28);
+}
+
+.aiw-lesson__content .lesson-chip-grid button.is-wrong,
+.aiw-lesson__content .lesson-chip-grid button.selected-wrong {
+  border-color: var(--seal-400);
+  background: rgba(176, 58, 48, 0.18);
+}
+
+/* ---- 中：符文台（暗殿代码 / 预览） ---- */
+.aiw-lesson__effect {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--space-3);
+}
+
+.aiw-lesson__effect-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.aiw-lesson__effect-header .ui-panel__title { margin: 0; }
+
+.aiw-lesson__code-hint {
+  margin: 4px 0 0;
+  color: var(--text-low);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.aiw-lesson__code-actions {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.aiw-lesson__code-actions .code-save-status {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--text-low);
+}
+
+.aiw-lesson__code-actions .code-save-status[data-status="dirty"] { color: var(--amber-500); }
+.aiw-lesson__code-actions .code-save-status[data-status="saved"] { color: var(--herb-500); }
+
+/* 预览 / 编辑器容器 */
+.aiw-lesson__preview {
+  flex: 1;
+  min-height: 200px;
+  overflow: auto;
+  border: var(--line-gold-faint);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--hall-900), var(--hall-950));
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* 代码编辑器（由 code-editor.js 注入到 editor-slot / .lesson-effect） */
+.aiw-lesson__effect .code-editor-tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.aiw-lesson__effect .code-editor-tabs button {
+  padding: 6px 14px;
+  border: var(--line-gold-faint);
+  border-bottom: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: linear-gradient(180deg, var(--hall-700), var(--hall-800));
+  color: var(--text-mid);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.aiw-lesson__effect .code-editor-tabs button.active {
+  background: var(--hall-600);
+  color: var(--gold-200);
+  border-color: var(--gold-600);
+}
+
+.aiw-lesson__effect textarea,
+.aiw-lesson__effect .code-editor textarea {
+  width: 100%;
+  min-height: 220px;
+  padding: var(--space-3);
+  border: var(--line-gold-faint);
+  border-radius: var(--radius-md);
+  background: var(--hall-950);
+  color: var(--text-hi);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.aiw-lesson__feedback {
+  min-height: 20px;
+  color: var(--text-mid);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.aiw-lesson__feedback.is-success { color: var(--herb-500); }
+.aiw-lesson__feedback.is-error { color: var(--amber-500); }
+
+/* ---- 右：智灵对话 ---- */
+.aiw-lesson__ai {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--space-3);
+}
+
+.aiw-lesson__ai-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.aiw-lesson__mascot {
+  --mascot-size: 64px;
+  flex: none;
+}
+
+.aiw-lesson__ai-head .ui-panel__title { margin: 0; }
+
+.aiw-lesson__chat {
+  flex: 1;
+  min-height: 160px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: var(--line-gold-faint);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--hall-900), var(--hall-950));
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* 气泡：智灵(左·金) vs 研习者(右) */
+.aiw-lesson__chat .chat-message,
+.aiw-lesson__chat > * {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.aiw-lesson__chat .chat-message--ai,
+.aiw-lesson__chat .ai,
+.aiw-lesson__chat .assistant {
+  align-self: flex-start;
+  border: var(--line-gold-faint);
+  background: linear-gradient(180deg, var(--hall-700), var(--hall-800));
+  color: var(--text-hi);
+}
+
+.aiw-lesson__chat .chat-message--user,
+.aiw-lesson__chat .user,
+.aiw-lesson__chat .me {
+  align-self: flex-end;
+  border: 1px solid var(--gold-700);
+  background: var(--grad-gilded);
+  color: #3a2708;
+}
+
+.aiw-lesson__chat-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.aiw-lesson__chat-form textarea {
+  min-height: 56px;
+  max-height: 160px;
+  resize: vertical;
+}
+
+/* ---------------------------------------------------------------
+   响应式：窄屏堆叠
+   --------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .aiw-lesson__workbench {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .aiw-lesson__left,
+  .aiw-lesson__effect,
+  .aiw-lesson__ai { min-height: 320px; }
+  .aiw-lesson__content { max-height: 60vh; }
+}
+
+@media (max-width: 680px) {
+  .aiw-lesson { padding: var(--space-3); }
+  .aiw-lesson__topbar {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    text-align: center;
+  }
+  .aiw-lesson__actions { justify-content: center; }
+  .aiw-lesson__title { white-space: normal; }
+}

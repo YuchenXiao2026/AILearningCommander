@@ -1,0 +1,284 @@
+/* ============================================================
+   pages/student-classes.css · 学生班级页（古卷学院风，组件库驱动）
+   仅作用于 #student-classes-screen (.aiw-classes) 作用域。
+   左·加入班级(暗殿面板) | 右·我的班级(暗殿面板 + 羊皮纸班级卡)
+   注意：.student-class-card / .class-code / .student-class-actions /
+   .student-empty / .danger-button 由 student-classes.js 用 innerHTML
+   动态生成，class 名硬编码，此处只重皮不改名。
+   ============================================================ */
+
+.aiw-classes {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: start center;
+  padding: var(--space-6) var(--space-5);
+  overflow: auto;
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--hall-950), var(--hall-900) 45%, var(--hall-950));
+}
+
+/* screens.js 用 .hidden 切显隐；必须保留优先级 */
+.aiw-classes.hidden { display: none; }
+
+/* ---- 背景大图 + 金晕（复用入口大殿素材） ---- */
+.aiw-classes__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--img-auth-hall, none);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.aiw-classes__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255, 214, 138, 0.14), transparent 55%),
+    radial-gradient(90% 70% at 50% 120%, rgba(0, 0, 0, 0.6), transparent 60%);
+}
+
+/* ---- 漂浮金尘 ---- */
+.aiw-classes__dust {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 235, 180, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 70% 60%, rgba(255, 235, 180, 0.4), transparent),
+    radial-gradient(2px 2px at 40% 80%, rgba(255, 235, 180, 0.32), transparent),
+    radial-gradient(1px 1px at 85% 25%, rgba(255, 235, 180, 0.45), transparent);
+  animation: aiw-classes-dust 15s ease-in-out infinite alternate;
+  opacity: 0.55;
+}
+
+@keyframes aiw-classes-dust {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-16px); }
+}
+
+/* ---- 舞台 ---- */
+.aiw-classes__stage {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 100%);
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* ---- 顶栏 ---- */
+.aiw-classes__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.aiw-classes__kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--text-low);
+}
+
+.aiw-classes__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.08;
+}
+
+.aiw-classes__sub {
+  max-width: 560px;
+  margin: var(--space-3) 0 0;
+  color: var(--text-mid);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.register-link { flex-shrink: 0; }
+
+/* ---- 布局：加入 | 列表 ---- */
+.aiw-classes__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.aiw-classes__hint {
+  margin: 0 0 var(--space-4);
+  color: var(--text-mid);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* ---- 加入表单 ---- */
+.aiw-classes__form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.aiw-classes__join-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.aiw-classes__join-row .ui-input {
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+.aiw-classes__message {
+  min-height: 22px;
+  margin: var(--space-3) 0 0;
+  color: var(--amber-500);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.aiw-classes__list-heading { margin-bottom: var(--space-3); }
+
+/* ============================================================
+   动态卡片（student-classes.js innerHTML 注入，class 名不可改）
+   ============================================================ */
+
+/* 班级卡列表容器 */
+.aiw-classes .student-class-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+/* 空态：暗殿虚线框 */
+.aiw-classes .student-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  border: 2px dashed rgba(201, 154, 63, 0.4);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--text-low);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(201, 154, 63, 0.05) 0 12px,
+      transparent 12px 24px);
+}
+
+/* 班级卡：羊皮纸卡（对齐 .ui-card--parchment 语言） */
+.aiw-classes .student-class-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: linear-gradient(160deg, var(--paper-100), var(--paper-200) 55%, var(--paper-300));
+  border: 1px solid var(--paper-400);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 0 24px rgba(140, 110, 60, 0.18),
+    var(--elev-1);
+  color: var(--ink-700);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  transition:
+    transform var(--motion-base) var(--ease-soft),
+    box-shadow var(--motion-base) var(--ease-soft);
+}
+
+.aiw-classes .student-class-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 24px rgba(140, 110, 60, 0.18),
+    var(--glow-candle),
+    var(--elev-2);
+}
+
+.aiw-classes .student-class-card h3 {
+  margin: 0 0 var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid rgba(106, 79, 48, 0.35);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--ink-900);
+}
+
+.aiw-classes .student-class-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-500);
+}
+
+/* 鎏金班级码标签 */
+.aiw-classes .class-code {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-600);
+  background: var(--grad-gilded);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: #3a2708;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* 卡片操作区 */
+.aiw-classes .student-class-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+/* 蜡封危险按钮（退出班级，对齐 .ui-btn--seal） */
+.aiw-classes .danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 1px solid #4d1210;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #a1302a, var(--seal-600));
+  color: #ffe9d8;
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 210, 190, 0.25), var(--elev-1);
+  transition:
+    filter var(--motion-base) var(--ease-soft),
+    transform var(--motion-fast) var(--ease-soft);
+}
+
+.aiw-classes .danger-button:hover { filter: brightness(1.12); }
+.aiw-classes .danger-button:active { transform: translateY(1px); filter: brightness(0.94); }
+
+/* ---- 响应式 ---- */
+@media (max-width: 860px) {
+  .aiw-classes__layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .aiw-classes__header { align-items: flex-start; }
+  .aiw-classes__join-row { grid-template-columns: 1fr; }
+}

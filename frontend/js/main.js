@@ -1,5 +1,9 @@
 import { applyTranslations, initI18n } from "./i18n.js";
 import { initSettings } from "./settings.js";
+import { initIntro } from "./intro.js";
+
+// 开场过场页：立即启动，不等页面片段加载
+initIntro();
 
 const PAGE_PARTIALS = [
   "auth",

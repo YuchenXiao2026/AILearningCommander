@@ -1,0 +1,69 @@
+/* ============================================================
+   pages/intro.css · 开场过场页（纯图片，无任何操作/界面）
+   图片自带 "AI 魔法师 / 点击空白处进入学院" 文案。
+   行为：自动停留几秒 + 点击任意处可提前进入 → 淡出 → 显示登录页。
+   ============================================================ */
+
+.aiw-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;              /* 盖在一切之上 */
+  cursor: pointer;
+  background-color: var(--hall-950);
+  background-image: var(--img-intro-splash);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  animation: aiw-intro-in var(--motion-slow, 420ms) var(--ease-soft, ease) forwards;
+}
+
+/* 入场淡入 */
+@keyframes aiw-intro-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 离场淡出（JS 加 .is-leaving 触发） */
+.aiw-intro.is-leaving {
+  animation: aiw-intro-out 520ms var(--ease-soft, ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes aiw-intro-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* 彻底移除（动画结束后 JS 加 .is-hidden） */
+.aiw-intro.is-hidden {
+  display: none;
+}
+
+/* 轻微的漂浮金尘叠层，增强"活着"的感觉（图本身是静态的） */
+.aiw-intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 22% 32%, rgba(255, 235, 180, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 68% 58%, rgba(255, 235, 180, 0.4), transparent),
+    radial-gradient(2px 2px at 44% 78%, rgba(255, 235, 180, 0.3), transparent),
+    radial-gradient(1px 1px at 82% 24%, rgba(255, 235, 180, 0.45), transparent);
+  animation: aiw-intro-dust 9s ease-in-out infinite alternate;
+  opacity: 0.7;
+}
+
+@keyframes aiw-intro-dust {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-14px); }
+}
+
+/* 尊重"减少动态效果"的无障碍偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .aiw-intro,
+  .aiw-intro.is-leaving { animation: none; opacity: 1; }
+  .aiw-intro.is-leaving { opacity: 0; }
+  .aiw-intro::after { animation: none; }
+}

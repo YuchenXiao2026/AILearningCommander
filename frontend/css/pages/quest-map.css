@@ -1,0 +1,401 @@
+/* ============================================================
+   pages/quest-map.css · 探索地图页（古卷学院风，组件库驱动）
+   仅作用于 #quest-map-screen (.aiw-map) 作用域，不影响其他页面。
+   四卷 × 四阶 = 16 关，节点沿 S 形铺在暗殿探索背景上。
+   ============================================================ */
+
+.aiw-map {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px;
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--hall-950), var(--hall-900) 45%, var(--hall-950));
+  overflow: auto;
+}
+
+/* screens.js 用 .hidden 切显隐；必须保留优先级 */
+.aiw-map.hidden { display: none; }
+
+/* ---- 背景大图 + 金晕（--img-explore-bg 提供） ---- */
+.aiw-map__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--img-explore-bg, none);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.aiw-map__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255, 214, 138, 0.14), transparent 55%),
+    radial-gradient(90% 70% at 50% 120%, rgba(0, 0, 0, 0.6), transparent 60%);
+}
+
+/* ---- 漂浮金尘 ---- */
+.aiw-map__dust {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 28%, rgba(255, 235, 180, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 72% 58%, rgba(255, 235, 180, 0.45), transparent),
+    radial-gradient(2px 2px at 42% 82%, rgba(255, 235, 180, 0.35), transparent),
+    radial-gradient(1px 1px at 88% 22%, rgba(255, 235, 180, 0.5), transparent);
+  animation: aiw-map-dust 15s ease-in-out infinite alternate;
+  opacity: 0.5;
+}
+
+@keyframes aiw-map-dust {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-18px); }
+}
+
+/* 内容浮在背景之上 */
+.aiw-map__rail,
+.aiw-map__stage { position: relative; z-index: 1; }
+
+/* i18n 挂载点：视觉隐藏但保留在 DOM 中供 i18n.js 使用 */
+.aiw-map__i18n-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   左侧训练卷宗导航
+   ============================================================ */
+.aiw-map__rail-panel {
+  position: sticky;
+  top: 28px;
+  max-height: calc(100vh - 56px);
+  overflow: auto;
+}
+
+.aiw-map__rail-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  font-size: 10px;
+  color: var(--text-low);
+}
+
+.aiw-map__rail-title { font-size: 18px; margin-bottom: var(--space-4); }
+
+.aiw-map__nav { display: grid; gap: 18px; }
+
+.aiw-map__nav-vol { display: grid; gap: 4px; }
+
+.aiw-map__nav-vol-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--gold-300);
+  padding-bottom: 4px;
+  border-bottom: var(--line-gold-faint);
+  margin-bottom: 2px;
+}
+
+.aiw-map__link {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text-mid);
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: background var(--motion-fast) var(--ease-soft),
+              border-color var(--motion-fast) var(--ease-soft);
+}
+
+.aiw-map__link span {
+  font-family: var(--font-display);
+  color: var(--gold-400);
+  min-width: 24px;
+  font-size: 13px;
+}
+
+.aiw-map__link b { font-weight: 600; }
+
+.aiw-map__link:hover { background: rgba(201, 154, 63, 0.08); }
+
+.aiw-map__link.is-done { color: var(--text-hi); }
+.aiw-map__link.is-done span { color: var(--gold-200); }
+
+.aiw-map__link.is-active {
+  background: rgba(255, 226, 156, 0.1);
+  border-color: var(--gold-500);
+  color: var(--gold-100);
+}
+.aiw-map__link.is-active span { color: var(--aether-core); }
+
+.aiw-map__link.is-locked { color: var(--text-faint); cursor: not-allowed; }
+.aiw-map__link.is-locked span { color: var(--text-faint); }
+
+.aiw-map__link.is-trial b::after {
+  content: "⚑";
+  margin-left: 6px;
+  color: var(--seal-400);
+  font-size: 11px;
+}
+
+/* ============================================================
+   顶部栏：标题 + HUD + 端口切换 + 进度
+   ============================================================ */
+.aiw-map__topbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "heading hud"
+    "progress progress";
+  gap: 14px 20px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.aiw-map__heading { grid-area: heading; }
+
+.aiw-map__kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--text-low);
+}
+
+.aiw-map__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.08;
+}
+
+.aiw-map__sub {
+  margin: 6px 0 0;
+  font-family: var(--font-script);
+  letter-spacing: 0.22em;
+  color: var(--gold-200);
+  font-size: 18px;
+}
+
+.aiw-map__hud-cluster {
+  grid-area: hud;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.aiw-map__user {
+  font-family: var(--font-display);
+  color: var(--text-mid);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border: var(--line-gold-faint);
+  border-radius: 999px;
+  background: rgba(21, 14, 8, 0.5);
+}
+
+.aiw-map__ports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aiw-map__progress { grid-area: progress; max-width: 640px; }
+
+/* ============================================================
+   设置弹窗（结构原样保留，仅换皮）
+   ============================================================ */
+.aiw-map__settings {
+  position: fixed;
+  top: 96px;
+  right: 32px;
+  z-index: 40;
+  width: min(320px, calc(100vw - 48px));
+  display: grid;
+  gap: 8px;
+}
+
+.aiw-map__settings.hidden { display: none; }
+
+.aiw-map__settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aiw-map__settings-head .ui-panel__title { margin: 0; }
+
+.aiw-map__settings-close {
+  border: none;
+  background: transparent;
+  color: var(--gold-300);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.aiw-map__settings-close:hover { color: var(--gold-100); }
+
+.aiw-map__settings input[type="range"] { width: 100%; accent-color: var(--gold-500); }
+
+/* ============================================================
+   地图棋盘：16 关四卷 S 形路径
+   ============================================================ */
+.aiw-map__board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.aiw-map__scroll {
+  position: relative;
+  padding: 32px clamp(16px, 4vw, 56px) 48px;
+  border-radius: var(--radius-lg);
+  border: var(--line-gold);
+  background:
+    linear-gradient(180deg, rgba(21, 14, 8, 0.72), rgba(11, 7, 4, 0.82));
+  box-shadow: var(--elev-2);
+  overflow: hidden;
+}
+
+.aiw-map__scroll::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: var(--line-gold-faint);
+  border-radius: calc(var(--radius-lg) - 4px);
+  pointer-events: none;
+}
+
+.aiw-map__field {
+  position: relative;
+  display: grid;
+  gap: 40px;
+}
+
+/* 每一卷 */
+.aiw-map__vol { position: relative; }
+
+.aiw-map__vol-tag {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: var(--gold-300);
+  padding-bottom: 6px;
+  border-bottom: var(--line-gold-faint);
+}
+
+/* 一卷四关：网格 + S 形（奇数卷正序，偶数卷倒序） */
+.aiw-map__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 36px 12px;
+  position: relative;
+}
+
+/* 节点之间的鎏金连线（穿过整行） */
+.aiw-map__row::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 42px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-600) 12%, var(--gold-500) 50%, var(--gold-600) 88%, transparent);
+  opacity: 0.55;
+  z-index: 0;
+}
+
+/* 倒序行：视觉从右往左，配合 S 形走向 */
+.aiw-map__row--rtl { direction: rtl; }
+.aiw-map__row--rtl > .ui-node { direction: ltr; }
+
+.aiw-map__row .ui-node { position: relative; z-index: 1; }
+
+/* 交错抬升，弱化网格感、贴近手绘路径 */
+.aiw-map__row .ui-node:nth-child(2) { transform: translateY(18px); }
+.aiw-map__row .ui-node:nth-child(3) { transform: translateY(-10px); }
+.aiw-map__row .ui-node:nth-child(2):hover { transform: translateY(12px) scale(1.04); }
+.aiw-map__row .ui-node:nth-child(3):hover { transform: translateY(-16px) scale(1.04); }
+
+/* 智灵猫头鹰点缀 */
+.aiw-map__owl {
+  position: absolute;
+  right: 18px;
+  bottom: 8px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 学生引导卡（student-guide.js 注入） */
+.aiw-map__guide {
+  margin-top: 20px;
+}
+.aiw-map__guide[aria-hidden="true"]:empty { display: none; }
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 1080px) {
+  .aiw-map {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .aiw-map__rail-panel { position: static; max-height: none; }
+  .aiw-map__nav {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  .aiw-map__owl { display: none; }
+}
+
+@media (max-width: 720px) {
+  .aiw-map__topbar {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "heading"
+      "hud"
+      "progress";
+  }
+  .aiw-map__hud-cluster { justify-content: flex-start; }
+  .aiw-map__row { gap: 44px 8px; }
+  .aiw-map__row .ui-node { --node-size: 68px; }
+  .aiw-map__row .ui-node--trial { --node-size: 84px; }
+  .aiw-map__settings { top: auto; bottom: 16px; right: 16px; left: 16px; width: auto; }
+}
+
+@media (max-width: 460px) {
+  .aiw-map__row { grid-template-columns: repeat(2, 1fr); gap: 48px 8px; }
+  .aiw-map__row::before { display: none; }
+  .aiw-map__row .ui-node:nth-child(2),
+  .aiw-map__row .ui-node:nth-child(3) { transform: none; }
+}

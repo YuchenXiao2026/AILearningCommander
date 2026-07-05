@@ -18,6 +18,9 @@
 
 .aiw-auth.hidden { display: none; }
 
+/* 表单显隐：.hidden 必须压过 .aiw-auth__form 的 display:grid（同特异性、靠顺序会输） */
+.aiw-auth .aiw-auth__form.hidden { display: none; }
+
 /* 背景大图（素材到位后由 --img-auth-hall 提供） */
 .aiw-auth__bg {
   position: fixed;

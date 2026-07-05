@@ -25,9 +25,18 @@
     <link rel="stylesheet" href="css/admin.css">
 
     <!-- 页面级样式（新，逐页迁移中；置于最后以覆盖旧样式） -->
+    <link rel="stylesheet" href="css/pages/intro.css">
     <link rel="stylesheet" href="css/pages/auth.css">
+    <link rel="stylesheet" href="css/pages/quest-map.css">
+    <link rel="stylesheet" href="css/pages/lesson.css">
+    <link rel="stylesheet" href="css/pages/student-classes.css">
+    <link rel="stylesheet" href="css/pages/teacher-classes.css">
+    <link rel="stylesheet" href="css/pages/admin.css">
   </head>
   <body>
+    <!-- 开场过场页（纯图片，最先可见；main.js 会控制淡出进入） -->
+    <div id="intro-screen" class="aiw-intro" aria-hidden="true"></div>
+
     <main>
       <div id="app-root" data-pages-root></div>
 

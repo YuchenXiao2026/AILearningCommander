@@ -1,119 +1,195 @@
-      <section id="quest-map-screen" class="command-screen hidden">
-        <aside class="side-rail pixel-frame" aria-label="训练导航">
-          <div class="rail-main">
-            <div class="icon-stack" aria-hidden="true">
-              <span>🧭</span>
-              <span>📝</span>
-              <span>📫</span>
-              <span>🗏</span>
-              <span>⌛</span>
-              <span>📵</span>
-              <span>🔥</span>
-              <span>🗥</span>
-              <span>📈</span>
-              <span>🏌</span>
-            </div>
-            <nav class="level-list">
-              <a class="level-link active" href="#"><span>1.</span><b>把想法说清</b></a>
-              <a class="level-link locked" href="#"><span>2.</span><b>拆成小任务</b></a>
-              <a class="level-link locked" href="#"><span>3.</span><b>发现重复模式</b></a>
-              <a class="level-link locked" href="#"><span>4.</span><b>抽象出模型</b></a>
-              <a class="level-link locked" href="#"><span>7.</span><b>如果就打开</b></a>
-              <a class="level-link locked" href="#"><span>9.</span><b>函数只做一件事</b></a>
-              <a class="level-link locked" href="#"><span>11.</span><b>事件发出信号</b></a>
-              <a class="level-link locked highlight" href="#"><span>16.</span><b>先画再做</b></a>
-              <a class="level-link locked" href="#"><span>17.</span><b>HTML 搭骨架</b></a>
-              <a class="level-link locked" href="#"><span>21.</span><b>任务看板基</b></a>
-              <a class="level-link locked" href="#"><span>23.</span><b>发布前检查</b></a>
-              <a class="level-link locked" href="#"><span>24.</span><b>AI 学习助手</b></a>
+      <section id="quest-map-screen" class="command-screen hidden aiw-map">
+        <div class="aiw-map__bg" aria-hidden="true"></div>
+        <div class="aiw-map__dust" aria-hidden="true"></div>
+
+        <!-- 左侧训练导航（四卷 × 四阶 = 16 关） -->
+        <aside class="aiw-map__rail" aria-label="训练导航">
+          <div class="ui-panel aiw-map__rail-panel">
+            <p class="aiw-map__rail-kicker">Codex Arcanum</p>
+            <h2 class="ui-panel__title aiw-map__rail-title">训练卷宗</h2>
+            <nav class="aiw-map__nav">
+              <div class="aiw-map__nav-vol">
+                <span class="aiw-map__nav-vol-label">卷一 · 思维基石</span>
+                <a class="aiw-map__link is-done" href="#"><span>1.</span><b>把想法说清</b></a>
+                <a class="aiw-map__link is-done" href="#"><span>2.</span><b>拆成小任务</b></a>
+                <a class="aiw-map__link is-active" href="#"><span>3.</span><b>发现重复模式</b></a>
+                <a class="aiw-map__link is-locked is-trial" href="#"><span>4.</span><b>试炼 · 抽象建模</b></a>
+              </div>
+              <div class="aiw-map__nav-vol">
+                <span class="aiw-map__nav-vol-label">卷二 · 符文入门</span>
+                <a class="aiw-map__link is-locked" href="#"><span>5.</span><b>算法步骤</b></a>
+                <a class="aiw-map__link is-locked" href="#"><span>6.</span><b>变量命名</b></a>
+                <a class="aiw-map__link is-locked" href="#"><span>7.</span><b>如果就打开</b></a>
+                <a class="aiw-map__link is-locked is-trial" href="#"><span>8.</span><b>试炼 · 循环节奏</b></a>
+              </div>
+              <div class="aiw-map__nav-vol">
+                <span class="aiw-map__nav-vol-label">卷三 · 机关运转</span>
+                <a class="aiw-map__link is-locked" href="#"><span>9.</span><b>函数职责</b></a>
+                <a class="aiw-map__link is-locked" href="#"><span>10.</span><b>数据组织</b></a>
+                <a class="aiw-map__link is-locked" href="#"><span>11.</span><b>事件信号</b></a>
+                <a class="aiw-map__link is-locked is-trial" href="#"><span>12.</span><b>试炼 · 状态流转</b></a>
+              </div>
+              <div class="aiw-map__nav-vol">
+                <span class="aiw-map__nav-vol-label">卷四 · AI 协作</span>
+                <a class="aiw-map__link is-locked" href="#"><span>13.</span><b>页面结构</b></a>
+                <a class="aiw-map__link is-locked" href="#"><span>14.</span><b>样式系统</b></a>
+                <a class="aiw-map__link is-locked" href="#"><span>15.</span><b>交互反馈</b></a>
+                <a class="aiw-map__link is-locked is-trial" href="#"><span>16.</span><b>试炼 · 学习助手</b></a>
+              </div>
             </nav>
           </div>
         </aside>
 
-        <main class="command-stage">
-          <header class="title-band">
-            <div>
-              <p class="pixel-kicker">AI Commander</p>
-              <h1>AI 指挥官：24 阶进化</h1>
-              <h2>24-Stage Engineering Quest</h2>
+        <main class="aiw-map__stage">
+          <!-- 顶部：标题 + HUD + 端口切换 -->
+          <header class="aiw-map__topbar">
+            <div class="aiw-map__heading">
+              <p class="aiw-map__kicker">Academy of AI Wizards</p>
+              <h1 class="aiw-map__title ui-text-gilded">AI 指挥官 · 四卷进化</h1>
+              <p class="aiw-map__sub">Four Codices · Sixteen Trials</p>
             </div>
 
-            <div class="player-hud pixel-frame">
-              <span id="current-user">学生端口</span>
-              <div class="hud-row">
-                <span data-i18n="questMap.stats.xp">0 XP</span>
-                <span data-i18n="questMap.stats.streak">连击 0</span>
+            <div class="aiw-map__hud-cluster">
+              <span class="aiw-map__user"><span id="current-user">学生端口</span></span>
+
+              <!-- 可见 HUD：墨滴 + 数字 / 烛火 + 数字（无 XP 文字） -->
+              <div class="ui-hud aiw-map__hud">
+                <span class="ui-hud__stat">
+                  <svg class="ui-hud__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c3 5 6 8 6 12a6 6 0 1 1-12 0c0-4 3-7 6-12z"/></svg>
+                  <span class="ui-hud__value">0</span>
+                </span>
+                <span class="ui-hud__sep"></span>
+                <span class="ui-hud__stat">
+                  <svg class="ui-hud__icon ui-hud__icon--candle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2 3 4 4.5 4 7a4 4 0 1 1-8 0c0-2.5 2-4 4-7z"/><rect x="11" y="12" width="2" height="8"/></svg>
+                  <span class="ui-hud__value">0</span>
+                </span>
               </div>
-              <div class="pixel-bar"><i></i></div>
-              <div class="port-switch">
-                <button id="student-classes-button" class="hidden" type="button" data-i18n="studentClasses.shortTitle">班级</button>
-                <button id="class-overview-button" class="hidden" type="button" data-i18n="teacherClasses.shortTitle">教师</button>
-                <button id="admin-panel-button" class="hidden" type="button" data-i18n="admin.shortTitle">管理</button>
-                <button id="settings-button" class="settings-button" type="button" aria-expanded="false" aria-controls="settings-popup" data-i18n="questMap.settings.button">设置</button>
+
+              <!-- i18n 挂载点（供 i18n.js 使用；视觉隐藏，避免出现 XP 文字标签） -->
+              <span class="aiw-map__i18n-only" data-i18n="questMap.stats.xp">0 XP</span>
+              <span class="aiw-map__i18n-only" data-i18n="questMap.stats.streak">连击 0</span>
+
+              <div class="aiw-map__ports">
+                <button id="student-classes-button" class="ui-btn ui-btn--wood ui-btn--sm hidden" type="button" data-i18n="studentClasses.shortTitle">班级</button>
+                <button id="class-overview-button" class="ui-btn ui-btn--wood ui-btn--sm hidden" type="button" data-i18n="teacherClasses.shortTitle">教师</button>
+                <button id="admin-panel-button" class="ui-btn ui-btn--wood ui-btn--sm hidden" type="button" data-i18n="admin.shortTitle">管理</button>
+                <button id="settings-button" class="ui-btn ui-btn--wood ui-btn--sm" type="button" aria-expanded="false" aria-controls="settings-popup" data-i18n="questMap.settings.button">设置</button>
+                <button id="logout-button" class="ui-btn ui-btn--seal ui-btn--sm hidden" type="button" data-i18n="questMap.actions.logout">退出登录</button>
+                <button id="back-to-editor-button" class="ui-btn ui-btn--wood ui-btn--sm hidden" type="button">返回地图</button>
               </div>
-              <button id="logout-button" class="logout-button hidden" type="button" data-i18n="questMap.actions.logout">退出登录</button>
+            </div>
+
+            <!-- 学识进度（鎏金流光；无文字标签，仅进度条） -->
+            <div class="aiw-map__progress">
+              <div class="ui-meter"><div class="ui-meter__fill" style="--meter-fill:14%"></div></div>
             </div>
           </header>
 
-          <section id="settings-popup" class="settings-popup pixel-frame hidden" aria-label="设置" data-i18n-aria-label="questMap.settings.title">
-            <div class="settings-popup-head">
-              <h2 data-i18n="questMap.settings.title">设置</h2>
-              <button id="settings-close-button" type="button" aria-label="关闭设置" data-i18n-aria-label="questMap.settings.closeAriaLabel">×</button>
+          <!-- 设置弹窗（结构与 id 原样保留，仅换皮到 ui 组件） -->
+          <section id="settings-popup" class="settings-popup ui-panel hidden aiw-map__settings" aria-label="设置" data-i18n-aria-label="questMap.settings.title">
+            <div class="aiw-map__settings-head">
+              <h2 class="ui-panel__title" data-i18n="questMap.settings.title">设置</h2>
+              <button id="settings-close-button" class="aiw-map__settings-close" type="button" aria-label="关闭设置" data-i18n-aria-label="questMap.settings.closeAriaLabel">×</button>
             </div>
-            <label for="theme-preview-range" data-i18n="questMap.settings.theme">色彩深浅</label>
+            <label class="ui-field-label" for="theme-preview-range" data-i18n="questMap.settings.theme">色彩深浅</label>
             <input id="theme-preview-range" type="range" min="0" max="2" value="1">
-            <label for="music-volume-range" data-i18n="questMap.settings.music">音乐音量</label>
+            <label class="ui-field-label" for="music-volume-range" data-i18n="questMap.settings.music">音乐音量</label>
             <input id="music-volume-range" type="range" min="0" max="100" value="60">
-            <label for="language-select" data-i18n="questMap.settings.language">语言</label>
-            <select id="language-select">
+            <label class="ui-field-label" for="language-select" data-i18n="questMap.settings.language">语言</label>
+            <select id="language-select" class="ui-input ui-input--dark ui-select">
               <option value="zh-CN">简体中文</option>
               <option value="en">English</option>
               <option value="zh-TW">繁體中文</option>
             </select>
           </section>
 
-          <section class="hero-board pixel-frame" aria-label="AI 工程训练地图">
-            <div class="data-lines" aria-hidden="true"></div>
-            <div class="quest-map pixel-frame">
-              <div class="quest-map-head">
-                <strong>24 关 S 型训练地图</strong>
+          <!-- 地图区：16 关沿 S 形路径，铺在探索背景之上 -->
+          <section class="aiw-map__board" aria-label="AI 工程训练地图">
+            <div class="aiw-map__scroll">
+              <div class="aiw-map__field">
+                <!-- 卷一 · 思维基石 -->
+                <div class="aiw-map__vol">
+                  <span class="aiw-map__vol-tag">卷一 · 思维基石</span>
+                  <div class="aiw-map__row aiw-map__row--ltr">
+                    <button class="ui-node ui-node--done" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">1</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">需求表达</span>
+                    </button>
+                    <button class="ui-node ui-node--done" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">2</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">任务分解</span>
+                    </button>
+                    <button class="ui-node ui-node--active" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">3</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">模式识别</span>
+                    </button>
+                    <button class="ui-node ui-node--trial ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">4</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">试炼 · 抽象建模</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 卷二 · 符文入门 -->
+                <div class="aiw-map__vol">
+                  <span class="aiw-map__vol-tag">卷二 · 符文入门</span>
+                  <div class="aiw-map__row aiw-map__row--rtl">
+                    <button class="ui-node ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">5</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">算法步骤</span>
+                    </button>
+                    <button class="ui-node ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">6</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">变量命名</span>
+                    </button>
+                    <button class="ui-node ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">7</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">如果就打开</span>
+                    </button>
+                    <button class="ui-node ui-node--trial ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">8</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">试炼 · 循环节奏</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 卷三 · 机关运转 -->
+                <div class="aiw-map__vol">
+                  <span class="aiw-map__vol-tag">卷三 · 机关运转</span>
+                  <div class="aiw-map__row aiw-map__row--ltr">
+                    <button class="ui-node ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">9</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">函数职责</span>
+                    </button>
+                    <button class="ui-node ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">10</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">数据组织</span>
+                    </button>
+                    <button class="ui-node ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">11</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">事件信号</span>
+                    </button>
+                    <button class="ui-node ui-node--trial ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">12</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">试炼 · 状态流转</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 卷四 · AI 协作 -->
+                <div class="aiw-map__vol">
+                  <span class="aiw-map__vol-tag">卷四 · AI 协作</span>
+                  <div class="aiw-map__row aiw-map__row--rtl">
+                    <button class="ui-node ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">13</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">页面结构</span>
+                    </button>
+                    <button class="ui-node ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">14</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">样式系统</span>
+                    </button>
+                    <button class="ui-node ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">15</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">交互反馈</span>
+                    </button>
+                    <button class="ui-node ui-node--trial ui-node--locked" type="button">
+                      <span class="ui-node__disc"><span class="ui-node__num">16</span></span><span class="ui-node__overlay"></span><span class="ui-node__label">试炼 · 学习助手</span>
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div class="quest-path">
-                <span class="quest-connector horizontal row-1" aria-hidden="true"></span>
-                <span class="quest-connector horizontal row-2" aria-hidden="true"></span>
-                <span class="quest-connector horizontal row-3" aria-hidden="true"></span>
-                <span class="quest-connector horizontal row-4" aria-hidden="true"></span>
-                <span class="quest-connector vertical turn-1" aria-hidden="true"></span>
-                <span class="quest-connector vertical turn-2" aria-hidden="true"></span>
-                <span class="quest-connector vertical turn-3" aria-hidden="true"></span>
-                <button class="quest-node active" type="button"><b>1</b><small>需求表达</small></button>
-                <button class="quest-node locked" type="button"><b>2</b><small>任务分解</small></button>
-                <button class="quest-node locked" type="button"><b>3</b><small>模式识别</small></button>
-                <button class="quest-node locked" type="button"><b>4</b><small>抽象建模</small></button>
-                <button class="quest-node locked" type="button"><b>5</b><small>算法步骤</small></button>
-                <button class="quest-node locked" type="button"><b>6</b><small>变量命名</small></button>
-                <button class="quest-node locked" type="button"><b>7</b><small>如果就打开</small></button>
-                <button class="quest-node locked" type="button"><b>8</b><small>循环节奏</small></button>
-                <button class="quest-node locked" type="button"><b>9</b><small>函数职责</small></button>
-                <button class="quest-node locked" type="button"><b>10</b><small>数据组织</small></button>
-                <button class="quest-node locked" type="button"><b>11</b><small>事件信号</small></button>
-                <button class="quest-node locked" type="button"><b>12</b><small>状态流转</small></button>
-                <button class="quest-node locked" type="button"><b>13</b><small>页面结构</small></button>
-                <button class="quest-node locked" type="button"><b>14</b><small>样式系统</small></button>
-                <button class="quest-node locked" type="button"><b>15</b><small>交互反馈</small></button>
-                <button class="quest-node locked" type="button"><b>16</b><small>先画再做</small></button>
-                <button class="quest-node locked" type="button"><b>17</b><small>HTML 骨架</small></button>
-                <button class="quest-node locked" type="button"><b>18</b><small>CSS 皮肤</small></button>
-                <button class="quest-node locked" type="button"><b>19</b><small>JS 机关</small></button>
-                <button class="quest-node locked" type="button"><b>20</b><small>调试修复</small></button>
-                <button class="quest-node locked" type="button"><b>21</b><small>任务看板</small></button>
-                <button class="quest-node locked" type="button"><b>22</b><small>AI 协作</small></button>
-                <button class="quest-node locked" type="button"><b>23</b><small>发布检查</small></button>
-                <button class="quest-node locked" type="button"><b>24</b><small>学习助手</small></button>
-                <div class="map-runner" aria-hidden="true"><i></i><b></b></div>
-              </div>
+
+              <!-- 智灵猫头鹰点缀 -->
+              <span class="ui-mascot ui-mascot--owl ui-mascot--lg ui-mascot--float aiw-map__owl" aria-hidden="true"></span>
             </div>
-            <aside class="student-guide pixel-frame" id="studentGuide" aria-hidden="true"></aside>
+
+            <!-- 学生引导（student-guide.js 注入内容；id 保留） -->
+            <aside class="ui-card--parchment aiw-map__guide" id="studentGuide" aria-hidden="true"></aside>
           </section>
         </main>
       </section>

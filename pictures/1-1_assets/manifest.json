@@ -1,0 +1,282 @@
+{
+  "source": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1.png",
+  "background": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/1-1_base_no_characters_ui.png",
+  "mask": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/1-1_removed_mask.png",
+  "components": [
+    {
+      "name": "top_profile",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/top_profile.png",
+      "box": [
+        0,
+        0,
+        690,
+        205
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "title_logo",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/title_logo.png",
+      "box": [
+        700,
+        35,
+        1185,
+        185
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "coin_counter",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/coin_counter.png",
+      "box": [
+        1710,
+        20,
+        2025,
+        92
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "diamond_counter",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/diamond_counter.png",
+      "box": [
+        2045,
+        20,
+        2325,
+        92
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "top_inbox_reward",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/top_inbox_reward.png",
+      "box": [
+        2342,
+        18,
+        2428,
+        92
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "top_mail",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/top_mail.png",
+      "box": [
+        2460,
+        18,
+        2545,
+        92
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "top_settings",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/top_settings.png",
+      "box": [
+        2582,
+        18,
+        2670,
+        94
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "top_exit",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/top_exit.png",
+      "box": [
+        2694,
+        18,
+        2790,
+        94
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "left_nav_full",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/left_nav_full.png",
+      "box": [
+        25,
+        242,
+        215,
+        1302
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "left_task",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/left_task.png",
+      "box": [
+        35,
+        255,
+        205,
+        493
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "left_bag",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/left_bag.png",
+      "box": [
+        35,
+        500,
+        205,
+        690
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "left_role",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/left_role.png",
+      "box": [
+        35,
+        690,
+        205,
+        852
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "left_shop",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/left_shop.png",
+      "box": [
+        35,
+        850,
+        205,
+        1048
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "left_social",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/left_social.png",
+      "box": [
+        35,
+        1050,
+        205,
+        1292
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "btn_start_exploring",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/btn_start_exploring.png",
+      "box": [
+        2072,
+        303,
+        2728,
+        525
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "btn_anecdotes",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/btn_anecdotes.png",
+      "box": [
+        2072,
+        555,
+        2728,
+        780
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "btn_recruitment",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/btn_recruitment.png",
+      "box": [
+        2078,
+        808,
+        2395,
+        1223
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "btn_story",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/btn_story.png",
+      "box": [
+        2415,
+        808,
+        2730,
+        1223
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "bottom_chat",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/bottom_chat.png",
+      "box": [
+        860,
+        1360,
+        1855,
+        1536
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "bottom_guild",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/bottom_guild.png",
+      "box": [
+        2010,
+        1328,
+        2242,
+        1536
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "bottom_clues",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/bottom_clues.png",
+      "box": [
+        2230,
+        1328,
+        2438,
+        1536
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "bottom_codex_chibi",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/bottom_codex_chibi.png",
+      "box": [
+        2420,
+        1275,
+        2602,
+        1536
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "bottom_treasure",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/bottom_treasure.png",
+      "box": [
+        2595,
+        1328,
+        2814,
+        1536
+      ],
+      "mask": "rounded"
+    },
+    {
+      "name": "avatar_portrait",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/avatar_portrait.png",
+      "box": [
+        20,
+        28,
+        185,
+        188
+      ],
+      "mask": "ellipse"
+    },
+    {
+      "name": "central_character",
+      "file": "/Users/yuking/Desktop/AILearningCommander/pictures/1-1_assets/components/central_character.png",
+      "box": [
+        930,
+        265,
+        1815,
+        1395
+      ],
+      "mask": "manual_silhouette"
+    }
+  ]
+}
